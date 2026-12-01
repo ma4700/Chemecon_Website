@@ -4,7 +4,7 @@ The agent updates this at the end of each session (and includes it in its last c
 
 | # | Prompt | Status | Commits | Notes |
 |---|---|---|---|---|
-| 00 | Hello world (pipeline check) | todo | | |
+| 00 | Hello world (pipeline check) | done | c26c418..13c0f71 | Not yet deployed or tried in Pages CMS; needs a push and Pages source set to GitHub Actions. |
 | 01 | Plan | todo | | |
 | 02 | Extend scaffold | todo | | |
 | 03 | Design system | todo | | |
