@@ -1,0 +1,17 @@
+# Pages CMS configuration (pagescms.org/docs). Controls what editors can change.
+content:
+  - name: home
+    label: Homepage
+    type: file
+    path: content/_index.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: body
+        label: Body
+        type: rich-text
+        options:
+          # Save Markdown, not HTML: Hugo hides raw HTML in content by default.
+          format: markdown
