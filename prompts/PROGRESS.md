@@ -1,0 +1,20 @@
+# Progress
+
+The agent updates this at the end of each session (and includes it in its last commit).
+
+| # | Prompt | Status | Commits | Notes |
+|---|---|---|---|---|
+| 00 | Hello world (pipeline check) | todo | | |
+| 01 | Plan | todo | | |
+| 02 | Extend scaffold | todo | | |
+| 03 | Design system | todo | | |
+| 04 | Content types | todo | | |
+| 05 | Pages CMS | todo | | |
+| 06 | Migrate WordPress | todo | | |
+| 07 | Integrations, SEO, a11y | todo | | |
+| 08 | Guides | todo | | |
+| 09 | Pre-launch review | todo | | |
+
+## Fix-up prompt (reuse any time)
+> Read CLAUDE.md and prompts/PROGRESS.md. In the last session you made commits X..Y.
+> Problems I found: 1) … 2) … Fix each as its own small commit. Don't touch anything else.
