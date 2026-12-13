@@ -1,0 +1,24 @@
+{{/* Style guide (content/styleguide.md, a draft: only visible with `hugo server -D`).
+     Shows every section type from the page's own sections list (the hero gives the page its h1),
+     then the colours and type. */}}
+{{ define "main" }}
+{{ partial "sections.html" . }}
+<div class="section ground-white styleguide">
+  <div class="wrap">
+    <h2>{{ .Title }}</h2>
+    <p class="section__intro measure">{{ .Description }}</p>
+    <h3>Χρώματα</h3>
+    <ul class="styleguide__swatches">
+      {{- range slice "primary" "secondary" "accent" "cream" "surface" "bg" "ink" "muted" }}
+      <li><span class="styleguide__chip" style="background: var(--color-{{ . }})"></span><code>--color-{{ . }}</code></li>
+      {{- end }}
+    </ul>
+    <h3>Τυπογραφία</h3>
+    <p class="styleguide__sample" style="font-size: var(--t-h1); font-family: var(--font-heading); font-weight: 800; line-height: 1.1">Chemecon, we have good chemistry</p>
+    <h2>Επικεφαλίδα δεύτερου επιπέδου (h2)</h2>
+    <h3>Επικεφαλίδα τρίτου επιπέδου (h3)</h3>
+    <p class="measure">Κείμενο σώματος σε Roboto 17px. Από φοιτητές, για φοιτητές: σεμινάρια, επισκέψεις σε εταιρείες, networking events και το ChemExpo. <a href="#">Ένας σύνδεσμος</a> μέσα στο κείμενο.</p>
+    <p class="btn-row"><a class="btn btn--primary" href="#">Κύριο κουμπί</a><a class="btn btn--secondary" href="#">Δευτερεύον κουμπί</a></p>
+  </div>
+</div>
+{{ end }}
