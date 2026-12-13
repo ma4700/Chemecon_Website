@@ -14,7 +14,7 @@
         {{- with .icon }}
           {{- partial "image.html" (dict "src" . "alt" "" "sizes" "64px") -}}
         {{- else }}
-          {{- with resources.Get "images/logo/mark-hexagon-black.png" }}{{ with .Resize "96x webp" }}<img src="{{ .RelPermalink }}" alt="" width="48" height="{{ div (mul .Height 48) .Width }}">{{ end }}{{ end -}}
+          {{- with resources.Get "images/logo/mark-hexagon-black.png" }}{{ with .Resize "96x webp" }}<img src="{{ .RelPermalink }}" alt="" width="48" height="{{ div (mul .Height 48) .Width }}" loading="lazy" decoding="async">{{ end }}{{ end -}}
         {{- end }}
       </div>
       <h3 class="values__title">{{ .title }}</h3>
