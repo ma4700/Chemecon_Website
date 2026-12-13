@@ -50,12 +50,7 @@ components:
   alt:
     label: Εναλλακτικό κείμενο
     type: string
-    required: true
-    description: Τι δείχνει η φωτογραφία, σε μία πρόταση, για όσους δεν τη βλέπουν.
-  alt_optional:
-    label: Εναλλακτικό κείμενο
-    type: string
-    description: Τι δείχνει η φωτογραφία, σε μία πρόταση. Συμπληρώστε το αν ανεβάσετε φωτογραφία.
+    description: Χρειάζεται όταν βάλετε φωτογραφία. Τι δείχνει, σε μία πρόταση, για όσους δεν τη βλέπουν. Αν μείνει κενό, χρησιμοποιείται ο τίτλος.
   markdown:
     label: Κείμενο
     type: rich-text
@@ -387,7 +382,7 @@ components:
               - { name: title, label: Τίτλος, type: string }
               - { name: text, label: Κείμενο, type: text }
               - { name: image, label: Φωτογραφία, type: image }
-              - { name: alt, component: alt_optional }
+              - { name: alt, component: alt }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
@@ -529,7 +524,7 @@ content:
           label: '{fields.title}'
           search: title
       - { name: cover, label: Εξώφυλλο, type: image, description: Χωρίς φωτογραφία φαίνεται το εξάγωνο του Chemecon. }
-      - { name: cover_alt, component: alt_optional }
+      - { name: cover_alt, component: alt }
       - name: summary
         label: Σύνοψη
         type: text
@@ -575,9 +570,9 @@ content:
       - { name: venue, label: Χώρος, type: string }
       - { name: participants, label: Συμμετέχοντες, type: string, description: "Π.χ. 500+." }
       - { name: logo, label: Λογότυπο της χρονιάς, type: image }
-      - { name: logo_alt, component: alt_optional, description: "Π.χ. ChemExpo 2027. Αν μείνει κενό, γράφεται «ChemExpo» και η χρονιά." }
+      - { name: logo_alt, component: alt, description: "Π.χ. ChemExpo 2027. Αν μείνει κενό, γράφεται «ChemExpo» και η χρονιά." }
       - { name: cover, label: Εξώφυλλο, type: image }
-      - { name: cover_alt, component: alt_optional }
+      - { name: cover_alt, component: alt }
       - name: gallery
         label: Φωτογραφίες
         type: object
@@ -622,7 +617,7 @@ content:
             - Operations
             - Fundraising
       - { name: photo, label: Φωτογραφία, type: image, description: Χωρίς φωτογραφία φαίνονται τα αρχικά του ονόματος. }
-      - { name: photo_alt, component: alt_optional }
+      - { name: photo_alt, component: alt }
       - name: year
         label: Ακαδημαϊκή χρονιά
         type: string
