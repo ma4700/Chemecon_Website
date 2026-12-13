@@ -34,3 +34,5 @@ otherMembers: Άλλα μέλη
 logoOf: "Λογότυπο {{ .Name }}"
 pastSupporters: Παλαιότεροι υποστηρικτές
 pauseLogos: Παύση λογοτύπων
+readMore: Διαβάστε περισσότερα
+alsoComingUp: Έρχονται επίσης

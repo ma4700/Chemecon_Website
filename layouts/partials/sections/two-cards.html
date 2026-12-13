@@ -1,8 +1,24 @@
 {{/* Two cards side by side ("Τι τρέχει τώρα;"). Fields: title, cards (up to 2: title, text,
      images (1–4, each image + alt), button_label + button_link). Cards without a title are skipped.
-     (Filling an empty right-hand card from the next upcoming action comes with the actions type.) */}}
+     A right-hand card left without a title fills itself from the next upcoming action or ChemExpo
+     edition (or is hidden if there is none); the other upcoming items are listed under the cards. */}}
 {{- $s := .s -}}
-{{- $cards := first 2 (where ($s.cards | default slice) "title" "!=" nil) -}}
+{{- $given := $s.cards | default slice -}}
+{{- $cards := slice -}}
+{{- range first 2 $given -}}
+  {{- if .title -}}
+    {{- $cards = $cards | append (dict "title" .title "text" .text "images" .images "label" .button_label "url" (partial "link-url.html" .button_link)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $upcoming := partial "upcoming-items.html" . -}}
+{{- $rightGiven := and (gt (len $given) 1) (index $given 1).title -}}
+{{- if and (not $rightGiven) $upcoming -}}
+  {{- $p := index $upcoming 0 -}}
+  {{- $upcoming = after 1 $upcoming -}}
+  {{- $imgs := slice }}{{ with $p.Params.cover }}{{ $imgs = slice (dict "image" . "alt" ($p.Params.cover_alt | default "")) }}{{ end -}}
+  {{- $text := $p.Params.summary | default $p.Params.venue -}}
+  {{- $cards = $cards | append (dict "title" $p.LinkTitle "text" $text "images" $imgs "label" (T "readMore") "url" $p.RelPermalink "page" $p) -}}
+{{- end -}}
 {{- with $cards -}}
 <div class="wrap">
   {{ partial "section-head.html" (dict "title" $s.title) }}
@@ -18,15 +34,25 @@
       </div>
       {{- end }}
       <div class="two-cards__body">
+        {{- with .page }}<p class="two-cards__date">{{ partial "event-date.html" . }}</p>{{ end }}
         <h3>{{ .title }}</h3>
         {{- with .text }}<p>{{ . }}</p>{{ end }}
-        {{- $u := partial "link-url.html" .button_link }}
-        {{- if and .button_label $u }}
-        <p class="two-cards__action"><a class="btn btn--secondary" href="{{ $u }}">{{ .button_label }}</a></p>
+        {{- if and .label .url }}
+        <p class="two-cards__action"><a class="btn btn--secondary" href="{{ .url }}">{{ .label }}</a></p>
         {{- end }}
       </div>
     </article>
     {{- end }}
   </div>
+  {{- with $upcoming }}
+  <div class="upcoming">
+    <h3 class="upcoming__title">{{ T "alsoComingUp" }}</h3>
+    <ul class="upcoming__list">
+      {{- range . }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> <span>{{ partial "event-date.html" . }}</span></li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
 </div>
 {{- end -}}
