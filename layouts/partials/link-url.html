@@ -1,8 +1,12 @@
 {{/* Turns a link typed by an editor into a working URL. Site paths ("/team/") get the
-     site's base path so they work under a sub-path too; full URLs and mailto: pass through. */}}
+     site's base path so they work under a sub-path too; full URLs and mailto: pass through.
+     The words join-form, partner-form and newsletter stand for those addresses in Site settings
+     (data/site.yml); while that address is empty the result is empty, and callers hide the button. */}}
 {{- $link := . | default "" -}}
+{{- $named := dict "join-form" "join_form_url" "partner-form" "partner_form_url" "newsletter" "newsletter_url" -}}
+{{- with index $named $link }}{{ $link = index hugo.Data.site . | default "" }}{{ end -}}
 {{- $url := $link -}}
-{{- if not (or (hasPrefix $link "http://") (hasPrefix $link "https://") (hasPrefix $link "mailto:") (hasPrefix $link "#")) -}}
+{{- if not (or (eq $link "") (hasPrefix $link "http://") (hasPrefix $link "https://") (hasPrefix $link "mailto:") (hasPrefix $link "#")) -}}
   {{- $url = strings.TrimPrefix "/" $link | relURL -}}
 {{- end -}}
 {{- return $url -}}

@@ -7,12 +7,14 @@
     <h2>{{ . }}</h2>
     {{- with $s.text }}<p>{{ . }}</p>{{ end }}
   </div>
-  {{- $b1 := and $s.button_label $s.button_link -}}
-  {{- $b2 := and $s.button2_label $s.button2_link -}}
+  {{- $u1 := partial "link-url.html" $s.button_link -}}
+  {{- $u2 := partial "link-url.html" $s.button2_link -}}
+  {{- $b1 := and $s.button_label $u1 -}}
+  {{- $b2 := and $s.button2_label $u2 -}}
   {{- if or $b1 $b2 }}
   <div class="btn-row cta__actions">
-    {{- if $b1 }}<a class="btn btn--primary" href="{{ partial "link-url.html" $s.button_link }}">{{ $s.button_label }}</a>{{ end }}
-    {{- if $b2 }}<a class="btn btn--secondary" href="{{ partial "link-url.html" $s.button2_link }}">{{ $s.button2_label }}</a>{{ end }}
+    {{- if $b1 }}<a class="btn btn--primary" href="{{ $u1 }}">{{ $s.button_label }}</a>{{ end }}
+    {{- if $b2 }}<a class="btn btn--secondary" href="{{ $u2 }}">{{ $s.button2_label }}</a>{{ end }}
   </div>
   {{- end }}
 </div>

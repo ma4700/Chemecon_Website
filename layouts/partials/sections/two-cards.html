@@ -20,8 +20,9 @@
       <div class="two-cards__body">
         <h3>{{ .title }}</h3>
         {{- with .text }}<p>{{ . }}</p>{{ end }}
-        {{- if and .button_label .button_link }}
-        <p class="two-cards__action"><a class="btn btn--secondary" href="{{ partial "link-url.html" .button_link }}">{{ .button_label }}</a></p>
+        {{- $u := partial "link-url.html" .button_link }}
+        {{- if and .button_label $u }}
+        <p class="two-cards__action"><a class="btn btn--secondary" href="{{ $u }}">{{ .button_label }}</a></p>
         {{- end }}
       </div>
     </article>

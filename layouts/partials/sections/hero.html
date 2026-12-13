@@ -15,8 +15,9 @@
     <div class="hero__content">
       {{- if eq $.index 0 }}<h1 class="hero__title">{{ . }}</h1>{{ else }}<h2 class="hero__title">{{ . }}</h2>{{ end }}
       {{- with $s.subtitle }}<p class="hero__subtitle">{{ . }}</p>{{ end }}
-      {{- if and $s.button_label $s.button_link }}
-      <p class="hero__actions"><a class="btn btn--primary" href="{{ partial "link-url.html" $s.button_link }}">{{ $s.button_label }}</a></p>
+      {{- $u := partial "link-url.html" $s.button_link }}
+      {{- if and $s.button_label $u }}
+      <p class="hero__actions"><a class="btn btn--primary" href="{{ $u }}">{{ $s.button_label }}</a></p>
       {{- end }}
     </div>
   </div>
