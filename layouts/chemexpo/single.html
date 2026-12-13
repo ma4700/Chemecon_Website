@@ -1,0 +1,51 @@
+{{/* One ChemExpo edition: year and theme, the facts (when, where, how many), cover, text,
+     gallery, a link to the edition's own site, then the other editions. Same frame as an action;
+     every optional part disappears when empty. */}}
+{{ define "main" }}
+<article class="action">
+  <header class="action__head ground-white">
+    <div class="wrap">
+      <p class="action__meta">
+        {{- with site.GetPage "/chemexpo" }}<a class="tag" href="{{ .RelPermalink }}">ChemExpo {{ $.Params.year }}</a>{{ end -}}
+      </p>
+      <h1>{{ .Title }}</h1>
+      <dl class="facts">
+        {{- with partial "event-date.html" . }}<div><dt>{{ T "when" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+        {{- with .Params.venue }}<div><dt>{{ T "where" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+        {{- with .Params.participants }}<div><dt>{{ T "participants" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      </dl>
+    </div>
+  </header>
+  {{- with .Params.cover }}
+  <div class="wrap action__cover">
+    {{ partial "image.html" (dict "src" . "alt" ($.Params.cover_alt | default "") "fill" "1600x900" "eager" true "sizes" "(min-width: 1280px) 1200px, 100vw") }}
+  </div>
+  {{- end }}
+  {{- if or .Content .Params.external_url }}
+  <div class="section ground-white section--compact">
+    <div class="wrap">
+      {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+      {{- with .Params.external_url }}
+      <p class="action__link"><a class="btn btn--primary" href="{{ . }}">{{ T "editionSite" (dict "Year" $.Params.year) }}</a></p>
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+  {{- with where (.Params.gallery | default slice) "image" "!=" nil }}
+  <div class="section ground-white section--compact">
+    <div class="wrap">
+      <h2>{{ T "gallery" }}</h2>
+      <ul class="gallery">{{ range . }}<li>{{ partial "image.html" (dict "src" .image "alt" (.alt | default "") "fill" "1200x900" "sizes" "(min-width: 1024px) 33vw, 50vw") }}</li>{{ end }}</ul>
+    </div>
+  </div>
+  {{- end }}
+</article>
+{{- with first 3 (where (where site.RegularPages "Section" "chemexpo") "Permalink" "!=" .Permalink).ByDate.Reverse }}
+<section class="section ground-cream">
+  <div class="wrap">
+    <h2>{{ T "otherEditions" }}</h2>
+    <ul class="card-grid">{{ range . }}<li>{{ partial "action-card.html" . }}</li>{{ end }}</ul>
+  </div>
+</section>
+{{- end }}
+{{ end }}

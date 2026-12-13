@@ -25,3 +25,8 @@ pagination: Σελίδες
 newer: Νεότερες
 older: Παλαιότερες
 pageOf: "Σελίδα {{ .Page }} από {{ .Total }}"
+when: Πότε
+where: Πού
+participants: Συμμετέχοντες
+editionSite: "Ο ιστότοπος του ChemExpo {{ .Year }}"
+otherEditions: Άλλες διοργανώσεις
