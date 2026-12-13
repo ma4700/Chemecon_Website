@@ -18,6 +18,7 @@ actions: Δράσεις
 comingUp: Έρχονται σύντομα
 byCategory: Δράσεις ανά κατηγορία
 allActions: Όλες οι δράσεις
+noActionsYet: Δεν υπάρχουν ακόμα δράσεις σε αυτή την κατηγορία.
 moreInfo: Περισσότερες πληροφορίες
 moreIn: "Περισσότερα: {{ .Category }}"
 pagination: Σελίδες

@@ -1,0 +1,23 @@
+{{/* A category page (/actions/seminars/ etc.): its title and description, then its actions
+     newest first, 12 per page. Title, description and tile image come from
+     content/categories/<key>/_index.md. */}}
+{{ define "main" }}
+<div class="page-title ground-white">
+  <div class="wrap">
+    <p class="page-title__kicker"><a href="{{ with site.GetPage "/actions" }}{{ .RelPermalink }}{{ end }}">{{ T "actions" }}</a></p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.description }}<p class="page-title__lead">{{ . }}</p>{{ end }}
+  </div>
+</div>
+{{- $pag := .Paginate .Pages.ByDate.Reverse }}
+<section class="section ground-white">
+  <div class="wrap">
+    {{- with $pag.Pages }}
+    <ul class="card-grid">{{ range . }}<li>{{ partial "action-card.html" . }}</li>{{ end }}</ul>
+    {{- else }}
+    <p>{{ T "noActionsYet" }}</p>
+    {{- end }}
+    {{ partial "pagination.html" $pag }}
+  </div>
+</section>
+{{ end }}

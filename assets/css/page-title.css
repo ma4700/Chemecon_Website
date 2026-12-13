@@ -18,3 +18,14 @@
     font-size: clamp(2.75rem, 2rem + 1.5vw, 3.5rem);
   }
 }
+
+.page-title__kicker {
+  margin-bottom: var(--s-3);
+  font-weight: 500;
+}
+
+.page-title__lead {
+  max-width: var(--measure);
+  margin: var(--s-4) 0 0;
+  font-size: var(--t-lead);
+}
