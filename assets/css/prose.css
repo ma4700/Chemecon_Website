@@ -13,9 +13,21 @@
   margin-top: var(--s-7);
 }
 
+/* Bullets hang in the margin so list text stays on the same edge as paragraphs. */
 .prose ul,
 .prose ol {
-  padding-left: 1.25em;
+  padding-left: 0;
+  list-style-position: outside;
+}
+
+.prose li {
+  margin-left: 1.1em;
+}
+
+@media (min-width: 640px) {
+  .prose li {
+    margin-left: 0;
+  }
 }
 
 .prose li + li {
