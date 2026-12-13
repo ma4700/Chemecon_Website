@@ -1,0 +1,115 @@
+/* Action cards in a 1/2/3-column grid. The title link covers the card, so the whole card is
+   clickable; it lifts 2px and the photo zooms a little on hover. Cards without a cover show
+   a flat panel with the hexagon outline, never an empty box. */
+.card-grid {
+  display: grid;
+  gap: var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.action-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line, var(--color-line));
+  border-radius: var(--r-lg);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  transition: transform var(--m-out) var(--ease), box-shadow var(--m-out) var(--ease);
+}
+
+.action-card__media {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--color-cream);
+}
+
+.action-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms var(--ease);
+}
+
+.action-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--s-5);
+}
+
+.action-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin-bottom: var(--s-3);
+  color: var(--color-muted);
+  font-size: var(--t-small);
+}
+
+.action-card__title {
+  margin-bottom: var(--s-2);
+  color: var(--color-secondary);
+  font-size: 1.25rem;
+}
+
+.action-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The title link covers the whole card. */
+.action-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.action-card__summary {
+  margin: 0;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px var(--s-2);
+  border-radius: var(--r-sm);
+  background: var(--color-accent);
+  color: var(--color-secondary);
+  font-size: var(--t-label);
+  font-weight: 500;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .action-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+    transition-duration: var(--m-card);
+  }
+
+  .action-card:hover .action-card__media img {
+    transform: scale(1.03);
+    transition-duration: var(--m-image);
+  }
+}
+
+.action-card:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.action-card__title a:focus-visible {
+  outline: none;
+}
