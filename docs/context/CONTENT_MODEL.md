@@ -1,6 +1,7 @@
 # Content model
 
-> Status: DRAFT — confirm in prompt 01.
+> Status: confirmed in prompt 01 (changes in docs/PLAN.md section 3) and built in prompt 04.
+> Field names below are the front matter keys the CMS must use.
 > Principle: developers build the frame (header, footer, menu, colours, fonts) and a
 > **library of section types**. Editors build pages in Pages CMS by adding, reordering and
 > filling sections — a simple page builder (`block` field with `list: true`, see pagescms.org docs).
@@ -28,24 +29,24 @@ Missing optional fields never break the layout.
 
 ## Content types
 ### Page (`content/` sections, e.g. `/about/`, `/contact/`)
-title*, description (SEO), sections (list of blocks above), show_in_menu, menu parent, menu order.
+title*, description (SEO), sections (list of blocks above). The menu is edited in `data/menu.yml` only.
 Homepage = `content/_index.md`, same sections field.
 
 ### Action / post (`content/actions/` → `/actions/<slug>/`)
-title*, date*, category* (Σεμινάρια, Επισκέψεις, Networking Events, ChemDays, ChemExpo, Podcast, other — editable list), cover image + alt*, summary*, body (rich text), gallery, event_date (optional; while it is in the future the action counts as upcoming and shows under "Τι τρέχει τώρα;", after it passes the action moves to past lists on the daily rebuild).
-Category pages list actions newest first.
+title*, date* (publish date), categories* (one category key, e.g. `seminars`), cover + cover_alt*, summary*, body (rich text), gallery (image + alt each), external_link, event_date and event_end (optional; while the event date is in the future the action counts as upcoming and shows under "Τι τρέχει τώρα;", after it passes the action moves to past lists on the daily rebuild).
+Categories are `content/categories/<key>/_index.md`: title*, description, tile_image, weight, link (optional: the tile links there instead, as ChemExpo → `/chemexpo/`). Category pages (`/actions/<key>/`) list actions newest first.
 
-### Team member (`data/team/` or `content/team/`)
-name*, role*, team (General Coordinators, Coordinators, Marketing › Design/Social Media/IT/Videography, Actions, Operations, Fundraising), photo + alt, academic year*, alumni (bool).
+### Team member (`content/team/<slug>.md`, no page of its own, no feed)
+name*, role*, group* (one of `data/team.yml` groups: General Coordinators, Coordinators, Marketing – Design/Social Media/IT/Videography, Actions, Operations, Fundraising), photo + photo_alt, year* (academic year, e.g. 2026–27), alumni (bool), weight.
 Team page groups current members by team; alumni by year. (~50 current, ~120 alumni entries.)
 Photos and names are personal data: only with members' consent; easy to remove.
 
-### Sponsor (`data/sponsors/` — one file per sponsor or one list)
-name*, logo*, url, group* (Υποστηρικτές, Συνεργάτες, Printed Materials, Product Sponsors, Φορείς, Οργανισμοί, Χορηγοί Εμπειρίας, Χορηγοί Επικοινωνίας), featured (bool), active (bool / last year).
+### Sponsor (`content/supporters/<slug>.md`, no page of its own, no feed)
+name*, logo* (alt is made from the name), url, group* (one of `data/supporters.yml` groups, each with its anchor: Υποστηρικτές, Συνεργάτες, Printed Materials, Product Sponsors, Φορείς, Οργανισμοί, Χορηγοί Εμπειρίας, Χορηγοί Επικοινωνίας), featured (bool), active (bool), weight.
 Supporters page groups by group; homepage slider shows featured ones.
 
-### ChemExpo editions (`content/chemexpo/<year>/` or a list on one page)
-year*, title/theme*, date (first day; a future date makes the edition count as upcoming for the homepage card and list), date_end, venue, participants, logo, photos, external site URL.
+### ChemExpo editions (`content/chemexpo/<year>.md` → `/chemexpo/<year>/`)
+year*, title* (theme), date (first day; a future date makes the edition count as upcoming for the homepage card and list), date_end, venue, participants (text), logo + logo_alt, cover + cover_alt, gallery, external_url, body.
 
 ## Site-wide editable data
 - `data/site.yml`: name, tagline, email (shown as a mailto link; no contact form), one URL field per social network (Instagram, Facebook, Twitter/X, LinkedIn, YouTube, Spotify; empty fields are not shown), newsletter URL, join (member) form URL, become-partner form URL, footer text.
