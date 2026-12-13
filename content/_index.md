@@ -43,8 +43,7 @@ sections:
             alt: Προσωρινή εικόνα στη θέση φωτογραφίας από το Instagram
         button_label: Follow @chemecon_ntua
         button_link: https://www.instagram.com/chemecon_ntua/
-      # Left without a title, this card shows the next upcoming action or ChemExpo by itself.
-      - title: ""
+      # Only one card: the second slot shows the next upcoming action or ChemExpo by itself.
   - type: gallery
     background: grey
     title: We have good chemistry
