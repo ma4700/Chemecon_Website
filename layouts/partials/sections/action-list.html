@@ -1,0 +1,27 @@
+{{/* Actions as cards. Fields: title, intro, source (latest / upcoming / past / category),
+     category (its key, when source is category), count (default 6). Upcoming also lists
+     future ChemExpo editions. Renders nothing when no action matches. */}}
+{{- $s := .s -}}
+{{- $today := now.Format "2006-01-02" -}}
+{{- $all := (where site.RegularPages "Section" "actions").ByDate.Reverse -}}
+{{- $items := $all -}}
+{{- $src := $s.source | default "latest" -}}
+{{- if eq $src "upcoming" -}}
+  {{- $items = partial "upcoming-items.html" . -}}
+{{- else if eq $src "past" -}}
+  {{- $items = slice -}}
+  {{- range $all -}}
+    {{- $when := partial "event-span.html" . -}}
+    {{- if or (not $when.start) (lt ($when.end.Format "2006-01-02") $today) }}{{ $items = $items | append . }}{{ end -}}
+  {{- end -}}
+{{- else if eq $src "category" -}}
+  {{- $items = slice -}}
+  {{- with $s.category }}{{ with site.GetPage (printf "/categories/%s" .) }}{{ $items = .Pages.ByDate.Reverse }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $items = first (int ($s.count | default 6)) $items -}}
+{{- with $items -}}
+<div class="wrap">
+  {{ partial "section-head.html" (dict "title" $s.title "intro" $s.intro) }}
+  <ul class="card-grid">{{ range . }}<li>{{ partial "action-card.html" . }}</li>{{ end }}</ul>
+</div>
+{{- end -}}
