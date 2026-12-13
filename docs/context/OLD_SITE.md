@@ -1,7 +1,7 @@
 # Old site inventory (chemecon.org, reviewed 2026-12-13)
 
 - Platform: WordPress + Elementor on Plesk. Mostly Greek.
-- WordPress export: **not yet provided.** When provided it is kept **local only** (`docs/context/assets/old-site/` is in `.gitignore`) because exports contain commenter/user emails and IPs.
+- No WordPress export. Content is read from the public REST API, and the team from the public `/about/team/` page (prompt 06). Raw downloads stay **local only** (`docs/context/assets/old-site/` is in `.gitignore`).
 
 ## Pages today → new site (addresses confirmed by the maintainer in prompt 01b; old paths redirect via Hugo `aliases`)
 | Old URL | What's there | New URL / plan |
@@ -29,6 +29,6 @@
 - Social links: only Instagram at launch; Twitter/X and the others stay as empty fields until the team fills them in.
 
 ## Still needed from the team
-- WordPress export (Posts + Pages) and photos (team photo for hero, action photos).
+- Photos (team photo for hero, action photos).
 - Sticker files (easter eggs), SVG logos, font name.
 - Newsletter platform URL, YouTube and Spotify URLs.
