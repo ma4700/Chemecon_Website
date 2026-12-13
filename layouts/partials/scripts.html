@@ -1,4 +1,4 @@
 {{/* Site scripts: small, deferred, minified and fingerprinted. The site works without them. */}}
-{{- with resources.Get "js/menu.js" | js.Build (dict "minify" hugo.IsProduction) | fingerprint -}}
+{{- with resources.Get "js/main.js" | js.Build (dict "minify" hugo.IsProduction) | fingerprint -}}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
 {{- end -}}

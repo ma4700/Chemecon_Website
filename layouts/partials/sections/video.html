@@ -1,0 +1,26 @@
+{{/* Video, click to load: nothing is fetched from YouTube/Vimeo (no cookies) until the visitor
+     presses play. Fields: url (YouTube or Vimeo, required), title, poster + poster_alt.
+     Without JavaScript the play button is a plain link to the video. */}}
+{{- $s := .s -}}
+{{- with $s.url -}}
+{{- $url := . -}}
+{{- $embed := "" -}}
+{{- with findRESubmatch `(?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/)|youtu\.be/)([\w-]{11})` $url 1 -}}
+  {{- $embed = printf "https://www.youtube-nocookie.com/embed/%s?autoplay=1" (index (index . 0) 1) -}}
+{{- else -}}
+  {{- with findRESubmatch `vimeo\.com/(?:video/)?(\d+)` $url 1 -}}
+    {{- $embed = printf "https://player.vimeo.com/video/%s?autoplay=1&dnt=1" (index (index . 0) 1) -}}
+  {{- end -}}
+{{- end -}}
+<div class="wrap">
+  {{ partial "section-head.html" (dict "title" $s.title) }}
+  <div class="video">
+    <a class="video__poster" href="{{ $url }}"{{ with $embed }} data-video-embed="{{ . }}"{{ end }}
+      data-video-title="{{ $s.title | default (T "video") }}"{{ with $s.title }} aria-label="{{ T "playVideo" }}: {{ . }}"{{ end }}>
+      {{- with $s.poster }}{{ partial "image.html" (dict "src" . "alt" "" "fill" "1600x900" "sizes" "(min-width: 1280px) 1200px, 100vw") }}{{ end }}
+      <span class="video__play"><span class="video__icon" aria-hidden="true"></span>{{ T "playVideo" }}</span>
+    </a>
+    {{- with $embed }}<p class="video__note">{{ T "videoNote" }}</p>{{ end }}
+  </div>
+</div>
+{{- end -}}
