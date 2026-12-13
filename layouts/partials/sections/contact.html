@@ -1,0 +1,28 @@
+{{/* Contact details from data/site.yml: the email (a mailto link, no form) and the social
+     networks that have a URL. Fields: title, text. */}}
+{{- $s := .s -}}
+{{- $site := hugo.Data.site | default dict -}}
+{{- $social := $site.social | default dict -}}
+{{- $networks := slice (dict "key" "instagram" "label" "Instagram") (dict "key" "facebook" "label" "Facebook") (dict "key" "twitter" "label" "X (Twitter)") (dict "key" "linkedin" "label" "LinkedIn") (dict "key" "youtube" "label" "YouTube") (dict "key" "spotify" "label" "Spotify") -}}
+{{- $links := slice -}}
+{{- range $n := $networks }}{{ with index $social $n.key }}{{ $links = $links | append (dict "url" . "label" $n.label) }}{{ end }}{{ end -}}
+{{- if or $site.email $links -}}
+<div class="wrap contact">
+  <div class="contact__text">
+    {{- with $s.title }}<h2>{{ . }}</h2>{{ end }}
+    {{- with $s.text }}<p>{{ . }}</p>{{ end }}
+  </div>
+  <div class="contact__details">
+    {{- with $site.email }}
+    <p class="contact__label">{{ T "email" }}</p>
+    <p class="contact__email"><a href="mailto:{{ . }}">{{ . }}</a></p>
+    {{- end }}
+    {{- with $links }}
+    <p class="contact__label">{{ T "followUs" }}</p>
+    <ul class="contact__social">
+      {{- range . }}<li><a class="btn btn--secondary" href="{{ .url }}">{{ .label }}</a></li>{{ end }}
+    </ul>
+    {{- end }}
+  </div>
+</div>
+{{- end -}}
