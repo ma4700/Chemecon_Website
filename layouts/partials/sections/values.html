@@ -1,4 +1,4 @@
-{{/* Values / icons. Fields: title, intro, columns (2 | 3 | 4), items (icon + icon_alt, title, text).
+{{/* Values / icons. Fields: title, intro, columns (2 | 3 | 4), items (icon, title, text). The icon is decorative (empty alt): the title says it.
      Items without a title are skipped; an item without an icon gets the hexagon mark. */}}
 {{- $s := .s -}}
 {{- $items := where ($s.items | default slice) "title" "!=" nil -}}
