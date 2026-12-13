@@ -186,7 +186,7 @@ components:
           - name: cards
             label: Κάρτες
             type: object
-            description: Αριστερή και δεξιά κάρτα. Αν η δεύτερη μείνει χωρίς τίτλο, δείχνει μόνη της την επόμενη δράση ή το ChemExpo.
+            description: Αριστερή και δεξιά κάρτα. Όλα τα πεδία είναι προαιρετικά. Μια κάρτα χωρίς τίτλο δεν εμφανίζεται, εκτός από τη δεύτερη, που τότε δείχνει μόνη της την επόμενη δράση ή το ChemExpo.
             list:
               max: 2
               collapsible:
@@ -202,7 +202,7 @@ components:
                 list:
                   max: 4
                 fields:
-                  - { name: image, label: Φωτογραφία, type: image, required: true }
+                  - { name: image, label: Φωτογραφία, type: image }
                   - { name: alt, component: alt }
               - { name: button_label, label: Κείμενο κουμπιού, type: string }
               - { name: button_link, component: link }
