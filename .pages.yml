@@ -481,6 +481,73 @@ content:
         path: content/join.md
         format: yaml-frontmatter
         fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
+  # Actions: one file each in content/actions/, served at /actions/<file name>/. The editor types
+  # the file name on creation, because a Greek title doesn't make a readable URL.
+  - name: actions
+    label: Δράσεις
+    type: collection
+    path: content/actions
+    format: yaml-frontmatter
+    exclude: [_index.md]
+    subfolders: false
+    filename:
+      template: '{year}-{month}-{primary}.md'
+      field: create
+    view:
+      fields: [title, date, categories, event_date]
+      primary: title
+      sort: [date, title, event_date]
+      search: [title, summary]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Τίτλος, type: string, required: true }
+      - name: date
+        label: Ημερομηνία δημοσίευσης
+        type: date
+        required: true
+        description: Με αυτήν ταξινομούνται οι δράσεις, η νεότερη πρώτη.
+        options: { format: yyyy-MM-dd }
+      - name: event_date
+        label: Ημερομηνία δράσης
+        type: date
+        default: ""
+        description: Πότε γίνεται. Όσο είναι στο μέλλον, η δράση φαίνεται στο «Τι τρέχει τώρα;» και στο «Έρχονται σύντομα».
+        options: { format: yyyy-MM-dd }
+      - name: event_end
+        label: Τελευταία μέρα
+        type: date
+        default: ""
+        description: Μόνο για δράσεις πολλών ημερών.
+        options: { format: yyyy-MM-dd }
+      - name: categories
+        label: Κατηγορία
+        type: reference
+        required: true
+        options:
+          collection: categories
+          value: '{fields.key}'
+          label: '{fields.title}'
+          search: title
+      - { name: cover, label: Εξώφυλλο, type: image, description: Χωρίς φωτογραφία φαίνεται το εξάγωνο του Chemecon. }
+      - { name: cover_alt, component: alt_optional }
+      - name: summary
+        label: Σύνοψη
+        type: text
+        required: true
+        description: Μία-δύο προτάσεις για την κάρτα της δράσης.
+        options: { maxlength: 300 }
+      - { name: body, component: markdown }
+      - name: gallery
+        label: Φωτογραφίες
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Φωτογραφία, type: image, required: true }
+          - { name: alt, component: alt }
+      - name: external_link
+        label: Εξωτερικός σύνδεσμος
+        type: string
+        description: Π.χ. φόρμα εγγραφής ή το επεισόδιο στο Spotify (https://…). Γίνεται κουμπί «Περισσότερες πληροφορίες».
   # Action categories: one folder each (content/categories/<key>/_index.md); the folder name is
   # the category's key and its URL (/actions/<key>/).
   - name: categories
