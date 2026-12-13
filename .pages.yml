@@ -72,3 +72,53 @@ content:
         label: Υπογραφή υποσέλιδου
         type: string
         description: Π.χ. #Keep_Reacting
+  - name: menu
+    label: Μενού
+    type: file
+    path: data/menu.yml
+    fields:
+      - name: items
+        label: Στοιχεία μενού
+        type: object
+        description: Σύρετε για αλλαγή σειράς. Οι σύνδεσμοι σελίδων ξεκινούν με / (π.χ. /team/).
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}'
+        fields:
+          - name: label
+            label: Κείμενο
+            type: string
+            required: true
+          - name: link
+            label: Σύνδεσμος
+            type: string
+            required: true
+          - name: children
+            label: Υπομενού
+            type: object
+            description: Προαιρετικό. Εμφανίζεται κάτω από αυτό το στοιχείο.
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{label}'
+            fields:
+              - name: label
+                label: Κείμενο
+                type: string
+                required: true
+              - name: link
+                label: Σύνδεσμος
+                type: string
+                required: true
+      - name: button
+        label: Κουμπί "Join us"
+        type: object
+        description: Το κόκκινο κουμπί στο τέλος του μενού. Αν μείνει κενό, δεν εμφανίζεται.
+        fields:
+          - name: label
+            label: Κείμενο
+            type: string
+          - name: link
+            label: Σύνδεσμος
+            type: string
