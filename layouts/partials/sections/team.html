@@ -1,7 +1,8 @@
 {{/* The team, from content/team/. Fields: title, intro, show (current / alumni).
      Current: one block per group, in the order of data/team.yml (unknown groups last), members by
-     weight then name. Alumni: one collapsible block per academic year, newest first and open.
-     Years are typed with a plain hyphen (2024-25) and shown with a dash. */}}
+     weight then name; members with no or an unknown group go last. Alumni: one collapsible block
+     per academic year, newest first and open; "2024-25" and "2024–25" count as one year, shown
+     with a dash, and alumni without a year go in a last block. */}}
 {{- $s := .s -}}
 {{- $team := slice }}{{ with site.GetPage "/team" }}{{ $team = .Pages }}{{ end -}}
 {{- $alumni := eq $s.show "alumni" -}}
@@ -10,23 +11,37 @@
 <div class="wrap">
   {{ partial "section-head.html" (dict "title" $s.title "intro" $s.intro) }}
   {{- if $alumni }}
-    {{- range $i, $g := (.GroupByParam "year" "desc") }}
+    {{- $byYear := dict -}}{{- $years := slice -}}
+    {{- range $people }}
+      {{- $y := replace (string (.Params.year | default "")) "–" "-" | strings.TrimSpace -}}
+      {{- if not (in $years $y) }}{{ $years = $years | append $y }}{{ end -}}
+      {{- $byYear = merge $byYear (dict $y ((index $byYear $y | default slice) | append .)) -}}
+    {{- end }}
+    {{- $years = sort $years "value" "desc" -}}
+    {{- if in $years "" }}{{ $years = (complement (slice "") $years) | append "" }}{{ end -}}
+    {{- range $i, $y := $years }}
     <details class="team-year"{{ if eq $i 0 }} open{{ end }}>
-      <summary><h3>{{ replace $g.Key "-" "–" }}</h3></summary>
-      <ul class="members members--small">{{ range sort (sort $g.Pages "Params.name") "Weight" }}{{ partial "member-card.html" . }}{{ end }}</ul>
+      <summary><h3>{{ with $y }}{{ replace . "-" "–" }}{{ else }}{{ T "noYear" }}{{ end }}</h3></summary>
+      <ul class="members members--small">{{ range sort (sort (index $byYear $y) "Params.name") "Weight" }}{{ partial "member-card.html" . }}{{ end }}</ul>
     </details>
     {{- end }}
   {{- else }}
     {{- $order := (hugo.Data.team).groups | default slice -}}
-    {{- $groups := $order -}}
-    {{- range $people }}{{ if not (in $groups .Params.group) }}{{ $groups = $groups | append .Params.group }}{{ end }}{{ end -}}
-    {{- range $groups }}
+    {{- $other := slice -}}
+    {{- range $people }}{{ if not (in $order (.Params.group | default "")) }}{{ $other = $other | append . }}{{ end }}{{ end -}}
+    {{- range $order }}
       {{- with where $people "Params.group" . }}
       <div class="team-group">
-        <h3>{{ (index . 0).Params.group | default (T "otherMembers") }}</h3>
+        <h3>{{ (index . 0).Params.group }}</h3>
         <ul class="members">{{ range sort (sort . "Params.name") "Weight" }}{{ partial "member-card.html" . }}{{ end }}</ul>
       </div>
       {{- end }}
+    {{- end }}
+    {{- with $other }}
+      <div class="team-group">
+        <h3>{{ T "otherMembers" }}</h3>
+        <ul class="members">{{ range sort (sort . "Params.name") "Weight" }}{{ partial "member-card.html" . }}{{ end }}</ul>
+      </div>
     {{- end }}
   {{- end }}
 </div>
