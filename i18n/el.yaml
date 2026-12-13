@@ -1,0 +1,3 @@
+# Fixed interface text printed by the templates (not editable in the CMS).
+# Kept in one place so an English version could be added later as i18n/en.yaml.
+mainMenu: Κύριο μενού

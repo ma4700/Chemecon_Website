@@ -1,0 +1,24 @@
+{{/* Main menu from data/menu.yml: items with optional children, then the "Join us" button.
+     Styling and the mobile toggle come in the design-system step. */}}
+{{- $menu := hugo.Data.menu -}}
+{{- with $menu -}}
+<nav class="site-menu" aria-label="{{ T "mainMenu" }}">
+  <ul>
+    {{- range .items }}
+    <li>
+      <a href="{{ partial "link-url.html" .link }}">{{ .label }}</a>
+      {{- with .children }}
+      <ul>
+        {{- range . }}
+        <li><a href="{{ partial "link-url.html" .link }}">{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- with .button }}{{ if and .label .link }}
+  <a class="menu-button" href="{{ partial "link-url.html" .link }}">{{ .label }}</a>
+  {{- end }}{{ end }}
+</nav>
+{{- end -}}

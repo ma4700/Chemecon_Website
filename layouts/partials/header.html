@@ -2,4 +2,5 @@
 {{- $name := hugo.Data.site.name | default site.Title -}}
 <header class="site-header">
   <a class="site-name" href="{{ site.Home.RelPermalink }}">{{ $name }}</a>
+  {{ partial "menu.html" . }}
 </header>
