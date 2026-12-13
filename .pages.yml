@@ -598,11 +598,11 @@ content:
       default: { sort: name, order: asc }
     fields:
       - { name: name, label: Όνομα, type: string, required: true, description: Όπως θέλει το μέλος να φαίνεται. Μόνο με τη συγκατάθεσή του. }
-      - { name: role, label: Ρόλος, type: string, required: true, description: "Π.χ. Team Leader." }
+      - { name: role, label: Ρόλος, type: string, description: "Π.χ. Team Leader." }
       - name: group
         label: Ομάδα
         type: select
-        required: true
+        description: Χωρίς ομάδα, το μέλος φαίνεται στο «Άλλα μέλη».
         options:
           values:
             - General Coordinators
@@ -619,11 +619,7 @@ content:
       - name: year
         label: Ακαδημαϊκή χρονιά
         type: string
-        required: true
-        description: "Με παύλα, π.χ. 2026-27. Με αυτήν ομαδοποιούνται οι alumni."
-        pattern:
-          regex: '^[0-9]{4}-[0-9]{2}$'
-          message: "Γράψτε τη χρονιά έτσι: 2026-27."
+        description: "Π.χ. 2026-27. Με αυτήν ομαδοποιούνται οι alumni· χωρίς χρονιά πάνε στο «Χωρίς χρονιά»."
       - { name: alumni, label: Alumni, type: boolean, description: Τσεκάρετε όταν το μέλος φύγει από την ομάδα. }
       - { name: weight, label: Σειρά, type: number, default: 10, description: Μικρότερος αριθμός = πιο πάνω μέσα στην ομάδα. }
   # Supporters: one file each, no page of their own (timestamp file names). The group list must
