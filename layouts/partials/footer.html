@@ -31,13 +31,13 @@
       <div class="site-footer__cols">
         {{- with $s.email }}
         <div>
-          <h2 class="site-footer__head">{{ T "contact" }}</h2>
+          <h3 class="site-footer__head">{{ T "contact" }}</h3>
           <p><a href="mailto:{{ . }}">{{ . }}</a></p>
         </div>
         {{- end }}
         {{- with $links }}
         <div>
-          <h2 class="site-footer__head">{{ T "followUs" }}</h2>
+          <h3 class="site-footer__head">{{ T "followUs" }}</h3>
           <ul class="site-footer__list">
             {{- range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
           </ul>
@@ -45,7 +45,7 @@
         {{- end }}
         {{- with $join }}
         <div>
-          <h2 class="site-footer__head">{{ T "takePart" }}</h2>
+          <h3 class="site-footer__head">{{ T "takePart" }}</h3>
           <ul class="site-footer__list">
             {{- range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
           </ul>
