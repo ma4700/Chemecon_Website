@@ -20,18 +20,18 @@
 | Team members (editors) | Post news, update actions, sponsors, team |
 
 ## Languages
-- **Greek** site, with English brand terms kept as they are (Networking Events, ChemExpo, ChemDays, "We have good chemistry"). Second language: **TBD — ask maintainer** (prompt 01 open question).
-- Editor interface + editor guide: **TBD**, probably Greek.
+- **Greek** site, with English brand terms kept as they are (Networking Events, ChemExpo, ChemDays, "We have good chemistry"). **Greek only**; no second language for now. Interface strings are kept in `i18n/el.yaml` so English could be added later.
+- Editor interface + editor guide: **Greek**.
 
 ## Editors
 - Volunteer team (~50 people, changes every academic year), Marketing/IT/Design subteams do most edits. Non-programmers.
 - The maintainer wants the site to work like a simple page builder: the layout frame is built by developers, editors compose pages from predefined sections (see CONTENT_MODEL.md).
 
 ## Integrations
-- Contact: **info@chemecon.org**. Old site had a 4-field form (name, email, subject, message). New site: mailto, or a free form service — **TBD**.
+- Contact: **info@chemecon.org**. Old site had a 4-field form (name, email, subject, message). New site: a plain `mailto:` link only — no form, no form service.
 - Join / become partner: currently **Google Forms** — keep linking to them (URLs in `data/site.yml`).
 - Newsletter: separate platform — signup via its own link/embed (**URL TBD**).
-- Social: Facebook (facebook.com/chemecon), Instagram (instagram.com/chemecon_ntua), Twitter/X (twitter.com/chemecon), LinkedIn (linkedin.com/company/chemecon), YouTube, Spotify (podcast). Exact YouTube/Spotify URLs TBD.
+- Social: **Instagram only at launch** (instagram.com/chemecon_ntua). Facebook, Twitter/X, LinkedIn, YouTube and Spotify stay as empty fields in `data/site.yml`; the site shows only the ones filled in.
 - Each ChemExpo has its own external site (chemexpo2024.chemdays.gr etc.) — link to them.
 
 ## Constraints
