@@ -1,18 +1,20 @@
-{{/* Two cards side by side ("Τι τρέχει τώρα;"). Fields: title, cards (up to 2: title, text,
-     images (1–4, each image + alt), button_label + button_link). Cards without a title are skipped.
-     A right-hand card left without a title fills itself from the next upcoming action or ChemExpo
-     edition (or is hidden if there is none); the other upcoming items are listed under the cards. */}}
+{{/* Two cards side by side ("Τι τρέχει τώρα;"). Fields: title, cards (1 or 2: title, text,
+     images (1–4, each image + alt), button_label + button_link).
+     With 2 cards both show as entered. With only 1 (or none), the second slot fills itself from the
+     next upcoming action or ChemExpo edition, or stays hidden if there is none; the other upcoming
+     items are listed under the cards. A card is decided by count, not by empty fields, because
+     Pages CMS won't save an empty list item. */}}
 {{- $s := .s -}}
 {{- $given := $s.cards | default slice -}}
 {{- $cards := slice -}}
 {{- range first 2 $given -}}
-  {{- if .title -}}
-    {{- $cards = $cards | append (dict "title" .title "text" .text "images" .images "label" .button_label "url" (partial "link-url.html" .button_link)) -}}
+  {{- $imgs := where (where (.images | default slice) "image" "!=" nil) "image" "!=" "" -}}
+  {{- if or .title .text $imgs .button_label -}}
+    {{- $cards = $cards | append (dict "title" .title "text" .text "images" $imgs "label" .button_label "url" (partial "link-url.html" .button_link)) -}}
   {{- end -}}
 {{- end -}}
 {{- $upcoming := partial "upcoming-items.html" . -}}
-{{- $rightGiven := and (gt (len $given) 1) (index $given 1).title -}}
-{{- if and (not $rightGiven) $upcoming -}}
+{{- if and (lt (len $given) 2) $upcoming -}}
   {{- $p := index $upcoming 0 -}}
   {{- $upcoming = after 1 $upcoming -}}
   {{- $imgs := slice }}{{ with $p.Params.cover }}{{ $imgs = slice (dict "image" . "alt" ($p.Params.cover_alt | default "")) }}{{ end -}}
@@ -36,7 +38,7 @@
       {{- end }}
       <div class="two-cards__body">
         {{- with .page }}<p class="two-cards__date">{{ partial "event-date.html" . }}</p>{{ end }}
-        <h3>{{ .title }}</h3>
+        {{- with .title }}<h3>{{ . }}</h3>{{ end }}
         {{- with .text }}<p>{{ . }}</p>{{ end }}
         {{- if and .label .url }}
         <p class="two-cards__action"><a class="btn btn--secondary" href="{{ .url }}">{{ .label }}</a></p>
