@@ -1,0 +1,13 @@
+/* Stands in for a missing optional photo: a flat panel with the faint hexagon mark. */
+.placeholder-mark {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--color-surface);
+}
+
+.placeholder-mark img {
+  width: 30%;
+  max-width: 80px;
+  opacity: .2;
+}
