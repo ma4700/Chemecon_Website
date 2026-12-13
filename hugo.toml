@@ -3,3 +3,16 @@ baseURL = "/"
 title = "Chemecon"
 locale = "el"
 defaultContentLanguage = "el"
+
+# Actions are grouped by one category each (front matter "categories"). Category pages are
+# served at /actions/<category>/ to keep the old site's paths; there is no /categories/ list.
+disableKinds = ["taxonomy"]
+
+[taxonomies]
+  category = "categories"
+
+[permalinks.term]
+  categories = "/actions/:slug/"
+
+[pagination]
+  pagerSize = 12
