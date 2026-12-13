@@ -82,9 +82,18 @@
     padding-top: var(--s-9);
   }
 
+  /* Same 12-column lines as the text + image sections: brand in 1–5, links from column 7. */
   .site-footer__top {
-    grid-template-columns: 5fr 7fr;
-    gap: var(--s-8);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--s-5);
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / 6;
+  }
+
+  .site-footer__cols {
+    grid-column: 7 / 13;
   }
 }
 
