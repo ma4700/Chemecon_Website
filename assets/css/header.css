@@ -1,0 +1,59 @@
+/* Header bar: fixed, opaque, one hairline under it. The skip link appears over it on Tab.
+   Without JavaScript the header scrolls with the page so the open menu never covers content. */
+.skip-link {
+  position: fixed;
+  top: var(--s-2);
+  left: var(--s-2);
+  z-index: 100;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-sm);
+  background: var(--color-secondary);
+  color: #fff;
+  font-weight: 500;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.no-js .site-header {
+  position: static;
+}
+
+/* Room for the fixed header, so the page starts below it. */
+.js body {
+  padding-top: var(--nav);
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-5);
+  min-height: var(--nav);
+}
+
+.site-logo {
+  display: block;
+  flex-shrink: 0;
+}
+
+.site-logo img {
+  width: auto;
+  height: 32px;
+}
+
+@media (min-width: 640px) {
+  .site-logo img {
+    height: 40px;
+  }
+}
