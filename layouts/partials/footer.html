@@ -1,0 +1,31 @@
+{{/* Site footer: everything comes from data/site.yml. Empty settings (an unused social
+     network, a missing form link) are left out instead of showing an empty link. */}}
+{{- $s := hugo.Data.site -}}
+{{- $networks := slice
+  (dict "key" "instagram" "label" "Instagram")
+  (dict "key" "facebook" "label" "Facebook")
+  (dict "key" "twitter" "label" "X (Twitter)")
+  (dict "key" "linkedin" "label" "LinkedIn")
+  (dict "key" "youtube" "label" "YouTube")
+  (dict "key" "spotify" "label" "Spotify") -}}
+<footer class="site-footer">
+  {{- with $s.email }}
+  <p>{{ T "contact" }}: <a href="mailto:{{ . }}">{{ . }}</a></p>
+  {{- end }}
+  {{- $social := $s.social | default dict }}
+  {{- $links := slice }}
+  {{- range $n := $networks }}
+    {{- with index $social $n.key }}{{ $links = $links | append (dict "url" . "label" $n.label) }}{{ end }}
+  {{- end }}
+  {{- with $links }}
+  <p>{{ T "followUs" }}:
+    {{- range . }} <a href="{{ .url }}">{{ .label }}</a>{{ end }}
+  </p>
+  {{- end }}
+  {{- with $s.newsletter_url }}<p><a href="{{ . }}">{{ T "newsletter" }}</a></p>{{ end }}
+  {{- with $s.join_form_url }}<p><a href="{{ . }}">{{ T "joinForm" }}</a></p>{{ end }}
+  {{- with $s.partner_form_url }}<p><a href="{{ . }}">{{ T "partnerForm" }}</a></p>{{ end }}
+  {{- with $s.footer_text }}<p>{{ . }}</p>{{ end }}
+  {{- with $s.sign_off }}<p>{{ . }}</p>{{ end }}
+  <p>© {{ now.Year }} {{ $s.name | default site.Title }}</p>
+</footer>
