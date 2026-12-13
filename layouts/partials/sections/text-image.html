@@ -1,0 +1,16 @@
+{{/* Text with a photo beside it. Fields: title, body (rich text, required), image + alt
+     (required), image_position ("left" | "right"). Without an image it falls back to text only. */}}
+{{- $s := .s -}}
+{{- with $s.body -}}
+<div class="wrap text-image{{ if eq $s.image_position "left" }} text-image--left{{ end }}">
+  <div class="text-image__text">
+    {{- with $s.title }}<h2>{{ . }}</h2>{{ end }}
+    <div class="prose">{{ $.page.RenderString (dict "display" "block") . }}</div>
+  </div>
+  {{- with $s.image }}
+  <div class="text-image__media">
+    {{ partial "image.html" (dict "src" . "alt" ($s.alt | default "") "fill" "1200x900" "sizes" "(min-width: 1024px) 50vw, 100vw") }}
+  </div>
+  {{- end }}
+</div>
+{{- end -}}

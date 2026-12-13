@@ -1,0 +1,26 @@
+/* Text + image: stacked on phones (text first), side by side from 900px; the photo can sit left or right. */
+.text-image {
+  display: grid;
+  gap: var(--s-6);
+  align-items: center;
+}
+
+.text-image__text > h2 {
+  margin-bottom: var(--s-5);
+}
+
+.text-image__media img {
+  width: 100%;
+  border-radius: var(--r-lg);
+}
+
+@media (min-width: 900px) {
+  .text-image {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-8);
+  }
+
+  .text-image--left .text-image__media {
+    order: -1;
+  }
+}
