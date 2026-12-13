@@ -1,0 +1,17 @@
+/* Text section: one readable column; "wide" lets the text run in two columns on big screens. */
+.text-block > h2 {
+  max-width: 24ch;
+  margin-bottom: var(--s-6);
+}
+
+@media (min-width: 1024px) {
+  .text-block--wide .prose {
+    max-width: none;
+    columns: 2;
+    column-gap: var(--s-8);
+  }
+
+  .text-block--wide .prose > * {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,10 @@
+{{/* Text. Fields: title (optional), body (rich text, required), width ("normal" | "wide"). */}}
+{{- $s := .s -}}
+{{- with $s.body -}}
+<div class="wrap">
+  <div class="text-block{{ if eq $s.width "wide" }} text-block--wide{{ end }}">
+    {{- with $s.title }}<h2>{{ . }}</h2>{{ end }}
+    <div class="prose">{{ $.page.RenderString (dict "display" "block") . }}</div>
+  </div>
+</div>
+{{- end -}}
