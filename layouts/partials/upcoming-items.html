@@ -1,13 +1,13 @@
-{{/* Returns the upcoming items, soonest first: actions and ChemExpo editions whose event_date
-     (or event_end, for events over several days) is today or later. Decided at build time;
+{{/* Returns the upcoming items, soonest first: actions whose event_date (or event_end) and
+     ChemExpo editions whose date (or date_end) is today or later. Decided at build time;
      the nightly rebuild moves finished events out of "upcoming". */}}
 {{- $today := now.Format "2006-01-02" -}}
 {{- $items := slice -}}
 {{- range $p := where site.RegularPages "Section" "in" (slice "actions" "chemexpo") -}}
-  {{- with $p.Params.event_date -}}
-    {{- $start := (time.AsTime .).Format "2006-01-02" -}}
-    {{- $end := $start -}}
-    {{- with $p.Params.event_end }}{{ $end = (time.AsTime .).Format "2006-01-02" }}{{ end -}}
+  {{- $when := partial "event-span.html" $p -}}
+  {{- with $when.start -}}
+    {{- $start := .Format "2006-01-02" -}}
+    {{- $end := $when.end.Format "2006-01-02" -}}
     {{- if ge $end $today -}}
       {{- $items = $items | append (dict "page" $p "key" $start) -}}
     {{- end -}}

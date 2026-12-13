@@ -1,0 +1,17 @@
+{{/* When an item happens, as dict "start" "end" (times; start is nil if unknown).
+     Actions use event_date / event_end; a ChemExpo edition's date is its first day, date_end its last. */}}
+{{- $p := . -}}
+{{- $start := "" -}}{{- $end := "" -}}
+{{- if eq $p.Section "chemexpo" -}}
+  {{- if not $p.Date.IsZero }}{{ $start = $p.Date }}{{ end -}}
+  {{- $end = $p.Params.date_end -}}
+{{- else -}}
+  {{- with $p.Params.event_date }}{{ $start = time.AsTime . }}{{ end -}}
+  {{- $end = $p.Params.event_end -}}
+{{- end -}}
+{{- if $start -}}
+  {{- $last := $start -}}
+  {{- with $end }}{{ $last = time.AsTime . }}{{ end -}}
+  {{- return dict "start" $start "end" $last -}}
+{{- end -}}
+{{- return dict "start" nil "end" nil -}}
