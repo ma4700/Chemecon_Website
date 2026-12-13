@@ -1,0 +1,68 @@
+/* The one button pair: .btn--primary (filled red) and .btn--secondary (outline).
+   On navy and red grounds the section sets --btn-* so the colours stay readable. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-5);
+  border: 2px solid transparent;
+  border-radius: var(--r-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--m-out) var(--ease),
+    border-color var(--m-out) var(--ease),
+    color var(--m-out) var(--ease),
+    transform var(--m-out) var(--ease);
+}
+
+.btn--primary {
+  background: var(--btn-bg, var(--color-primary));
+  color: var(--btn-ink, #fff);
+}
+
+.btn--secondary {
+  border-color: var(--btn-line, var(--color-secondary));
+  background: transparent;
+  color: var(--btn-line, var(--color-secondary));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-1px);
+    transition-duration: var(--m-in);
+  }
+
+  .btn--primary:hover {
+    background: var(--btn-bg-hover, var(--color-primary-hover));
+  }
+
+  .btn--secondary:hover {
+    background: var(--btn-tint, rgb(23 49 73 / 8%));
+  }
+}
+
+.btn:active {
+  transform: translateY(1px) scale(.985);
+  transition-duration: var(--m-press);
+}
+
+/* Two buttons side by side, stacked full width on a phone. */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+@media (max-width: 639px) {
+  .btn-row .btn {
+    width: 100%;
+  }
+}
