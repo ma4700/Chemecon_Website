@@ -1,0 +1,5 @@
+{{/* Links written in text fields. Site paths ("/join/") get the site's base path, so they also work
+     while the site lives under a sub-folder (GitHub Pages). Everything else is left as written. */}}
+{{- $href := .Destination -}}
+{{- if strings.HasPrefix $href "/" }}{{ $href = partial "link-url.html" $href }}{{ end -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
