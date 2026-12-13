@@ -1,0 +1,23 @@
+{{/* Timeline (e.g. the association's history). Fields: title, items (year, title, text, image + alt).
+     Items need a year or a title; the newest goes wherever the editor puts it (no sorting). */}}
+{{- $s := .s -}}
+{{- $items := slice -}}
+{{- range $s.items | default slice }}{{ if or .year .title }}{{ $items = $items | append . }}{{ end }}{{ end -}}
+{{- with $items -}}
+<div class="wrap">
+  {{ partial "section-head.html" (dict "title" $s.title) }}
+  <ol class="timeline">
+    {{- range . }}
+    <li class="timeline__item">
+      {{- with .year }}<p class="timeline__year">{{ . }}</p>{{ end }}
+      <div class="timeline__body">
+        {{- with .title }}<h3>{{ . }}</h3>{{ end }}
+        {{- with .text }}<p>{{ . }}</p>{{ end }}
+        {{- $it := . }}
+        {{- with .image }}{{ partial "image.html" (dict "src" . "alt" ($it.alt | default "") "fill" "960x640" "sizes" "(min-width: 1024px) 480px, 100vw" "class" "timeline__img") }}{{ end }}
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+</div>
+{{- end -}}
