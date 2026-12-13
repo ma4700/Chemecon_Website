@@ -1,0 +1,8 @@
+{{/* Turns a link typed by an editor into a working URL. Site paths ("/team/") get the
+     site's base path so they work under a sub-path too; full URLs and mailto: pass through. */}}
+{{- $link := . | default "" -}}
+{{- $url := $link -}}
+{{- if not (or (hasPrefix $link "http://") (hasPrefix $link "https://") (hasPrefix $link "mailto:") (hasPrefix $link "#")) -}}
+  {{- $url = strings.TrimPrefix "/" $link | relURL -}}
+{{- end -}}
+{{- return $url -}}

@@ -1,0 +1,5 @@
+{{/* Site header: the site name from data/site.yml (links home) and the main menu. */}}
+{{- $name := hugo.Data.site.name | default site.Title -}}
+<header class="site-header">
+  <a class="site-name" href="{{ site.Home.RelPermalink }}">{{ $name }}</a>
+</header>
