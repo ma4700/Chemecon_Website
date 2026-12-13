@@ -1,8 +1,10 @@
 {{/* One action (or ChemExpo edition) as a card: cover, category, date, title, summary.
      The whole card is one link (the title's link stretches over it). Param: the page. */}}
 {{- $p := . -}}
-{{- $label := "" -}}
-{{- if eq $p.Section "chemexpo" -}}{{ $label = "ChemExpo" -}}
+{{- $label := "" -}}{{- $title := $p.LinkTitle -}}{{- $summary := $p.Params.summary -}}
+{{- if eq $p.Section "chemexpo" -}}
+  {{- /* An edition: "ChemExpo" tag, its theme as the title, its venue under it. */ -}}
+  {{- $label = "ChemExpo" -}}{{- $summary = $p.Params.venue -}}
 {{- else -}}{{ with $p.GetTerms "categories" }}{{ $label = (index . 0).LinkTitle }}{{ end -}}
 {{- end -}}
 <article class="action-card">
@@ -18,7 +20,7 @@
       {{- with $label }}<span class="tag">{{ . }}</span>{{ end }}
       <span>{{ partial "event-date.html" $p }}</span>
     </p>
-    <h3 class="action-card__title"><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h3>
-    {{- with $p.Params.summary }}<p class="action-card__summary">{{ . }}</p>{{ end }}
+    <h3 class="action-card__title"><a href="{{ $p.RelPermalink }}">{{ $title }}</a></h3>
+    {{- with $summary }}<p class="action-card__summary">{{ . }}</p>{{ end }}
   </div>
 </article>
