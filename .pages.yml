@@ -703,85 +703,75 @@ content:
         component: link
         label: Σύνδεσμος πλακιδίου
         description: Προαιρετικό. Αν συμπληρωθεί, το πλακίδιο πάει εκεί αντί για τη σελίδα της κατηγορίας (όπως το ChemExpo → /chemexpo/).
-  - name: site
-    label: Ρυθμίσεις ιστότοπου
-    type: file
-    path: data/site.yml
-    fields:
-      - name: name
-        label: Όνομα
-        type: string
-        required: true
-        description: Εμφανίζεται στην κεφαλίδα, στον τίτλο της καρτέλας και στο υποσέλιδο.
-      - name: slogan
-        label: Σύνθημα
-        type: string
-      - name: tagline
-        label: Υπότιτλος
-        type: string
-      - name: email
-        label: Email επικοινωνίας
-        type: string
-        required: true
-        description: Οι επισκέπτες το πατούν για να σας στείλουν email.
-      - name: social
-        label: Κοινωνικά δίκτυα
-        type: object
-        description: Ολόκληρη η διεύθυνση (https://…). Ό,τι μείνει κενό δεν εμφανίζεται.
+  # Site-wide settings: contact details, social links, forms, footer, and the menu.
+  - name: settings
+    label: Ρυθμίσεις
+    type: group
+    items:
+      - name: site
+        label: Ρυθμίσεις ιστότοπου
+        type: file
+        path: data/site.yml
         fields:
-          - { name: instagram, label: Instagram, type: string }
-          - { name: facebook, label: Facebook, type: string }
-          - { name: twitter, label: X (Twitter), type: string }
-          - { name: linkedin, label: LinkedIn, type: string }
-          - { name: youtube, label: YouTube, type: string }
-          - { name: spotify, label: Spotify, type: string }
-      - name: newsletter_url
-        label: Σύνδεσμος εγγραφής στο newsletter
-        type: string
-        description: Αν μείνει κενό, ο σύνδεσμος δεν εμφανίζεται.
-      - name: join_form_url
-        label: Φόρμα εγγραφής μέλους (Google Form)
-        type: string
-        description: Αν μείνει κενό, ο σύνδεσμος δεν εμφανίζεται.
-      - name: partner_form_url
-        label: Φόρμα για νέους συνεργάτες (Google Form)
-        type: string
-        description: Αν μείνει κενό, ο σύνδεσμος δεν εμφανίζεται.
-      - name: footer_text
-        label: Κείμενο υποσέλιδου
-        type: text
-        options:
-          maxlength: 300
-      - name: sign_off
-        label: Υπογραφή υποσέλιδου
-        type: string
-        description: Π.χ. #Keep_Reacting
-  - name: menu
-    label: Μενού
-    type: file
-    path: data/menu.yml
-    fields:
-      - name: items
-        label: Στοιχεία μενού
-        type: object
-        description: Σύρετε για αλλαγή σειράς. Οι σύνδεσμοι σελίδων ξεκινούν με / (π.χ. /team/).
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{label}'
-        fields:
-          - name: label
-            label: Κείμενο
+          - name: name
+            label: Όνομα
             type: string
             required: true
-          - name: link
-            label: Σύνδεσμος
+            description: Εμφανίζεται στην κεφαλίδα, στον τίτλο της καρτέλας και στο υποσέλιδο.
+          - name: slogan
+            label: Σύνθημα
+            type: string
+            description: Για τις κοινοποιήσεις σε κοινωνικά δίκτυα (θα χρησιμοποιηθεί σύντομα).
+          - name: tagline
+            label: Υπότιτλος
+            type: string
+            description: Για τις μηχανές αναζήτησης (θα χρησιμοποιηθεί σύντομα).
+          - name: email
+            label: Email επικοινωνίας
             type: string
             required: true
-          - name: children
-            label: Υπομενού
+            description: Οι επισκέπτες το πατούν για να σας στείλουν email.
+          - name: social
+            label: Κοινωνικά δίκτυα
             type: object
-            description: Προαιρετικό. Εμφανίζεται κάτω από αυτό το στοιχείο.
+            description: Ολόκληρη η διεύθυνση (https://…). Ό,τι μείνει κενό δεν εμφανίζεται.
+            fields:
+              - { name: instagram, label: Instagram, type: string }
+              - { name: facebook, label: Facebook, type: string }
+              - { name: twitter, label: X (Twitter), type: string }
+              - { name: linkedin, label: LinkedIn, type: string }
+              - { name: youtube, label: YouTube, type: string }
+              - { name: spotify, label: Spotify, type: string }
+          - name: newsletter_url
+            label: Σύνδεσμος εγγραφής στο newsletter
+            type: string
+            description: Αν μείνει κενό, ο σύνδεσμος δεν εμφανίζεται.
+          - name: join_form_url
+            label: Φόρμα εγγραφής μέλους (Google Form)
+            type: string
+            description: Αν μείνει κενό, ο σύνδεσμος δεν εμφανίζεται.
+          - name: partner_form_url
+            label: Φόρμα για νέους συνεργάτες (Google Form)
+            type: string
+            description: Αν μείνει κενό, ο σύνδεσμος δεν εμφανίζεται.
+          - name: footer_text
+            label: Κείμενο υποσέλιδου
+            type: text
+            options:
+              maxlength: 300
+          - name: sign_off
+            label: Υπογραφή υποσέλιδου
+            type: string
+            description: Π.χ. #Keep_Reacting
+      - name: menu
+        label: Μενού
+        type: file
+        path: data/menu.yml
+        fields:
+          - name: items
+            label: Στοιχεία μενού
+            type: object
+            description: Σύρετε για αλλαγή σειράς. Οι σύνδεσμοι σελίδων ξεκινούν με / (π.χ. /team/).
             list:
               collapsible:
                 collapsed: true
@@ -795,14 +785,31 @@ content:
                 label: Σύνδεσμος
                 type: string
                 required: true
-      - name: button
-        label: Κουμπί "Join us"
-        type: object
-        description: Το κόκκινο κουμπί στο τέλος του μενού. Αν μείνει κενό, δεν εμφανίζεται.
-        fields:
-          - name: label
-            label: Κείμενο
-            type: string
-          - name: link
-            label: Σύνδεσμος
-            type: string
+              - name: children
+                label: Υπομενού
+                type: object
+                description: Προαιρετικό. Εμφανίζεται κάτω από αυτό το στοιχείο.
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{label}'
+                fields:
+                  - name: label
+                    label: Κείμενο
+                    type: string
+                    required: true
+                  - name: link
+                    label: Σύνδεσμος
+                    type: string
+                    required: true
+          - name: button
+            label: Κουμπί "Join us"
+            type: object
+            description: Το κόκκινο κουμπί στο τέλος του μενού. Αν μείνει κενό, δεν εμφανίζεται.
+            fields:
+              - name: label
+                label: Κείμενο
+                type: string
+              - name: link
+                label: Σύνδεσμος
+                type: string
