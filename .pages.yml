@@ -1,4 +1,8 @@
 # Pages CMS configuration (pagescms.org/docs). Controls what editors can change.
+settings:
+  content:
+    # Keep keys the form doesn't describe, instead of deleting them on save.
+    merge: true
 content:
   - name: home
     label: Homepage
@@ -15,3 +19,56 @@ content:
         options:
           # Save Markdown, not HTML: Hugo hides raw HTML in content by default.
           format: markdown
+  - name: site
+    label: Ρυθμίσεις ιστότοπου
+    type: file
+    path: data/site.yml
+    fields:
+      - name: name
+        label: Όνομα
+        type: string
+        required: true
+        description: Εμφανίζεται στην κεφαλίδα, στον τίτλο της καρτέλας και στο υποσέλιδο.
+      - name: slogan
+        label: Σύνθημα
+        type: string
+      - name: tagline
+        label: Υπότιτλος
+        type: string
+      - name: email
+        label: Email επικοινωνίας
+        type: string
+        required: true
+        description: Οι επισκέπτες το πατούν για να σας στείλουν email.
+      - name: social
+        label: Κοινωνικά δίκτυα
+        type: object
+        description: Ολόκληρη η διεύθυνση (https://…). Ό,τι μείνει κενό δεν εμφανίζεται.
+        fields:
+          - { name: instagram, label: Instagram, type: string }
+          - { name: facebook, label: Facebook, type: string }
+          - { name: twitter, label: X (Twitter), type: string }
+          - { name: linkedin, label: LinkedIn, type: string }
+          - { name: youtube, label: YouTube, type: string }
+          - { name: spotify, label: Spotify, type: string }
+      - name: newsletter_url
+        label: Σύνδεσμος εγγραφής στο newsletter
+        type: string
+        description: Αν μείνει κενό, ο σύνδεσμος δεν εμφανίζεται.
+      - name: join_form_url
+        label: Φόρμα εγγραφής μέλους (Google Form)
+        type: string
+        description: Αν μείνει κενό, ο σύνδεσμος δεν εμφανίζεται.
+      - name: partner_form_url
+        label: Φόρμα για νέους συνεργάτες (Google Form)
+        type: string
+        description: Αν μείνει κενό, ο σύνδεσμος δεν εμφανίζεται.
+      - name: footer_text
+        label: Κείμενο υποσέλιδου
+        type: text
+        options:
+          maxlength: 300
+      - name: sign_off
+        label: Υπογραφή υποσέλιδου
+        type: string
+        description: Π.χ. #Keep_Reacting
