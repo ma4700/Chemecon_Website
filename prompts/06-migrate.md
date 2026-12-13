@@ -1,26 +1,37 @@
-# Prompt 06 — Migrate content from WordPress
+# Prompt 06 — Migrate content from the old WordPress site
 
-Read `CLAUDE.md`, `docs/PLAN.md`, `docs/context/OLD_SITE.md`, `prompts/PROGRESS.md`.
-Input: `docs/context/assets/old-site/wordpress-export.xml` (+ uploads folder if present).
+Read `CLAUDE.md`, `docs/PLAN.md`, `docs/context/OLD_SITE.md`, `prompts/PROGRESS.md`. Run `git pull` first.
 
 > The commits named below are milestones, not single commits. Split each into
 > small steps as described in CLAUDE.md (usually 5–60 lines per commit).
 
+Source: the old site's **public** REST API — no WordPress export, no login.
 
-1. `Add wordpress import script`
-   - `tools/wp-import/` — a small, readable script (Python standard library, or Node with
-     no/minimal deps) that converts the WXR export into our content types: front matter
-     matching the archetypes, HTML → Markdown, shortcodes stripped or mapped, images copied
-     into the upload folder and links rewritten, `aliases` added for old URLs.
-   - A `README.md` in that folder explaining how to re-run it. It is a one-off tool, kept
-     for transparency.
-2. Run it. Commit the output in separate commits by type, e.g.
-   `Import pages from old site`, `Import news posts (2019–2026)`,
-   `Import media library` (binary — keep it apart from text changes).
-   Only migrate what OLD_SITE.md says to keep.
-3. Review pass: open a sample of 10 imported items, fix formatting problems in the script
-   (not by hand-editing hundreds of files), re-run, commit as `fix(import): …`.
+## Privacy rules (strict)
+- Only these endpoints, paged with `per_page=100&page=N`:
+  `https://chemecon.org/wp-json/wp/v2/posts`, `/pages`, `/categories`, `/media`.
+- **Never** fetch `/users`, `/comments` or anything needing a login.
+- Raw downloads go to `docs/context/assets/old-site/` (git-ignored — check `.gitignore`
+  before downloading). Never commit them.
+- Drop the `author` field. Don't import comments. Skip the `test` page and other junk.
 
-Report: counts per type, items skipped and why, any broken images/links, and the
-old→new URL map. Delete the sample entries from prompt 04 that real content replaces.
-Update PROGRESS.md. Don't push.
+## Steps
+1. `Add WordPress import script`
+   - `tools/wp-import/` — a small, readable script (Python standard library, or Node with no
+     dependencies) that downloads the endpoints above into the ignored folder, then converts
+     posts into our action type (category mapped per CONTENT_MODEL.md, date, cover image from
+     `featured_media`, summary from `excerpt`, body HTML → Markdown, Elementor/shortcode junk
+     stripped) and adds `aliases` for old URLs.
+   - Downloads images used by imported content into the upload folder and rewrites links.
+   - `README.md` in that folder: how to re-run it. Kept for transparency.
+2. Run it. Commit output separately by type: `Import actions from old site`,
+   `Import images from old site` (binary — never mixed with code or text).
+   Pages (about, team, supporters, ChemExpo) are rebuilt by hand with sections — import their
+   text only where PLAN.md says so.
+3. Review 10 imported items, fix problems in the script (not by hand-editing many files),
+   re-run, commit as small fixes.
+4. Search the imported content for `@` and phone numbers; report anything that looks like
+   personal data instead of committing it.
+
+Report: counts per category, items skipped and why, broken images/links, old→new URL map.
+Delete sample entries that real content replaces. Update PROGRESS.md. Don't push.
