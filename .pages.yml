@@ -268,6 +268,34 @@ components:
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
+      - name: action-list
+        label: Λίστα δράσεων
+        fields:
+          - { name: title, label: Τίτλος, type: string }
+          - { name: intro, label: Εισαγωγή, type: text }
+          - name: source
+            label: Ποιες δράσεις
+            type: select
+            default: latest
+            options:
+              values:
+                - { value: latest, label: Οι πιο πρόσφατες }
+                - { value: upcoming, label: Όσες έρχονται (και το ChemExpo) }
+                - { value: past, label: Όσες έγιναν }
+                - { value: category, label: Μιας κατηγορίας }
+          - name: category
+            label: Κατηγορία
+            type: reference
+            description: Μόνο αν διαλέξατε «Μιας κατηγορίας».
+            options:
+              collection: categories
+              value: '{fields.key}'
+              label: '{fields.title}'
+              search: title
+          - { name: count, label: Πόσες, type: number, default: 6, options: { min: 1 } }
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
       - name: team
         label: Ομάδα
         fields:
@@ -453,6 +481,39 @@ content:
         path: content/join.md
         format: yaml-frontmatter
         fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
+  # Action categories: one folder each (content/categories/<key>/_index.md); the folder name is
+  # the category's key and its URL (/actions/<key>/).
+  - name: categories
+    label: Κατηγορίες δράσεων
+    type: collection
+    path: content/categories
+    format: yaml-frontmatter
+    filename: '{fields.key}/_index.md'
+    view:
+      layout: tree
+      node: _index.md
+      fields: [title, key, weight]
+      primary: title
+    fields:
+      - name: key
+        label: Κλειδί
+        type: string
+        required: true
+        description: Μία λέξη με λατινικά, π.χ. workshops. Γίνεται η διεύθυνση /actions/workshops/. Δεν αλλάζει αφού δημιουργηθεί η κατηγορία.
+        pattern:
+          regex: '^[a-z0-9-]+$'
+          message: Μόνο πεζά λατινικά, αριθμοί και παύλες.
+      - { name: title, label: Τίτλος, type: string, required: true }
+      - { name: description, label: Περιγραφή, type: text, description: Φαίνεται στην κορυφή της σελίδας της κατηγορίας. }
+      - name: tile_image
+        label: Φωτογραφία πλακιδίου
+        type: image
+        description: Φαίνεται στρογγυλή, με τον τίτλο από κάτω, οπότε δεν θέλει εναλλακτικό κείμενο.
+      - { name: weight, label: Σειρά, type: number, description: Μικρότερος αριθμός = πιο μπροστά. }
+      - name: link
+        component: link
+        label: Σύνδεσμος πλακιδίου
+        description: Προαιρετικό. Αν συμπληρωθεί, το πλακίδιο πάει εκεί αντί για τη σελίδα της κατηγορίας (όπως το ChemExpo → /chemexpo/).
   - name: site
     label: Ρυθμίσεις ιστότοπου
     type: file
