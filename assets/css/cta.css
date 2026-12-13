@@ -1,0 +1,21 @@
+/* Call-to-action band: heading and a line on the left, the buttons on the right (stacked on phones). */
+.cta {
+  display: grid;
+  gap: var(--s-6);
+  align-items: center;
+}
+
+.cta__text {
+  max-width: var(--measure);
+}
+
+.cta__text > :last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 900px) {
+  .cta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s-8);
+  }
+}
