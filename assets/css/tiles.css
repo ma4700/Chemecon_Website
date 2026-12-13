@@ -1,0 +1,63 @@
+/* Category tiles: round photos with the label under them (the sketch's "bubbles"), 2 per row on
+   phones, 3 on tablets, up to 6 on wide screens. The photo zooms a little on hover. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-6) var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--heading);
+  text-align: center;
+  text-decoration: none;
+}
+
+.tile__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.tile__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms var(--ease);
+}
+
+.tile__label {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .tile__media img {
+    transform: scale(1.03);
+    transition-duration: var(--m-image);
+  }
+
+  .tile:hover .tile__label {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+}

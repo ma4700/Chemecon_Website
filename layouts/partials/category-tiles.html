@@ -1,0 +1,26 @@
+{{/* The action categories as round tiles (photo + label), in the order of their "weight".
+     Each links to its category page, or to its "link" if one is set (ChemExpo → /chemexpo/).
+     Params: title, intro. Categories without a title page are skipped. */}}
+{{- $cats := slice -}}
+{{- with site.GetPage "/categories" -}}
+  {{- $cats = .Pages.ByWeight -}}
+{{- end -}}
+{{- with $cats -}}
+<div class="wrap">
+  {{ partial "section-head.html" (dict "title" $.title "intro" $.intro) }}
+  <ul class="tiles">
+    {{- range . }}
+    {{- $href := .RelPermalink }}
+    {{- with .Params.link }}{{ $href = partial "link-url.html" . }}{{ end }}
+    <li>
+      <a class="tile" href="{{ $href }}">
+        <span class="tile__media">
+          {{- with .Params.tile_image }}{{ partial "image.html" (dict "src" . "alt" "" "fill" "600x600" "sizes" "(min-width: 1024px) 180px, 40vw") }}{{ else }}{{ partial "placeholder-mark.html" . }}{{ end -}}
+        </span>
+        <span class="tile__label">{{ .Title }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</div>
+{{- end -}}
