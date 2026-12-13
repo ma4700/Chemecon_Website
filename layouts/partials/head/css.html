@@ -1,0 +1,8 @@
+{{/* Bundles assets/css/main.css and its imports into one minified, fingerprinted file.
+     Font files in static/fonts/ are left as plain URLs (externals). */}}
+{{- $opts := dict "minify" hugo.IsProduction "externals" (slice "*.woff2") -}}
+{{- with resources.Get "css/main.css" | css.Build $opts -}}
+  {{- with . | resources.Copy "css/main.css" | fingerprint -}}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{- end -}}
+{{- end -}}
