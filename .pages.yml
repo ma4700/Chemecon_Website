@@ -62,6 +62,106 @@ components:
     options:
       # Save Markdown, not HTML: Hugo hides raw HTML in content by default.
       format: markdown
+  sections:
+    label: Ενότητες
+    type: block
+    description: Οι ενότητες της σελίδας, από πάνω προς τα κάτω. Σύρετε για αλλαγή σειράς. Δείτε τον οδηγό «Ενότητες».
+    blockKey: type
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{index}. {title}'
+    blocks:
+      - name: hero
+        label: Hero (μεγάλη φωτογραφία)
+        fields:
+          - { name: title, label: Τίτλος, type: string, required: true }
+          - { name: subtitle, label: Υπότιτλος, type: string }
+          - { name: image, label: Φωτογραφία, type: image, required: true }
+          - { name: alt, component: alt }
+          - { name: button_label, label: Κείμενο κουμπιού, type: string }
+          - { name: button_link, component: link }
+          - name: overlay
+            label: Εμφάνιση
+            type: select
+            default: dark
+            options:
+              values:
+                - { value: dark, label: Γράμματα πάνω στη σκουρεμένη φωτογραφία }
+                - { value: none, label: "Γράμματα σε πλαίσιο, φωτογραφία χωρίς φίλτρο" }
+          - name: height
+            label: Ύψος
+            type: select
+            default: half
+            options:
+              values:
+                - { value: full, label: Όλη η οθόνη }
+                - { value: half, label: Μισή οθόνη }
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
+      - name: text
+        label: Κείμενο
+        fields:
+          - { name: title, label: Τίτλος, type: string }
+          - { name: body, component: markdown, required: true }
+          - name: width
+            label: Πλάτος
+            type: select
+            default: normal
+            options:
+              values:
+                - { value: normal, label: Κανονικό }
+                - { value: wide, label: Φαρδύ (δύο στήλες) }
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
+      - name: text-image
+        label: Κείμενο + εικόνα
+        fields:
+          - { name: title, label: Τίτλος, type: string }
+          - { name: body, component: markdown, required: true }
+          - { name: image, label: Φωτογραφία, type: image, required: true }
+          - { name: alt, component: alt }
+          - name: image_position
+            label: Θέση φωτογραφίας
+            type: select
+            default: right
+            options:
+              values:
+                - { value: right, label: Δεξιά }
+                - { value: left, label: Αριστερά }
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
+      - name: values
+        label: Αξίες / εικονίδια
+        fields:
+          - { name: title, label: Τίτλος, type: string }
+          - { name: intro, label: Εισαγωγή, type: text }
+          - name: columns
+            label: Στήλες
+            type: select
+            default: 4
+            options:
+              values: [2, 3, 4]
+          - name: items
+            label: Σημεία
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: icon
+                label: Εικονίδιο
+                type: image
+                description: Προαιρετικό. Χωρίς εικονίδιο μπαίνει το εξάγωνο του Chemecon. Είναι διακοσμητικό, οπότε δεν θέλει εναλλακτικό κείμενο.
+              - { name: title, label: Τίτλος, type: string, required: true }
+              - { name: text, label: Κείμενο, type: text }
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
 content:
   - name: home
     label: Homepage
