@@ -62,6 +62,17 @@ components:
     options:
       # Save Markdown, not HTML: Hugo hides raw HTML in content by default.
       format: markdown
+  page_title:
+    label: Τίτλος
+    type: string
+    required: true
+    description: Ο τίτλος της σελίδας και της καρτέλας του browser.
+  page_description:
+    label: Περιγραφή
+    type: text
+    description: Μία πρόταση για τις μηχανές αναζήτησης και τις κοινοποιήσεις.
+    options:
+      maxlength: 155
   sections:
     label: Ενότητες
     type: block
@@ -382,21 +393,66 @@ components:
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
 content:
-  - name: home
-    label: Homepage
-    type: file
-    path: content/_index.md
-    format: yaml-frontmatter
-    fields:
-      - name: title
-        label: Title
-        type: string
-      - name: body
-        label: Body
-        type: rich-text
-        options:
-          # Save Markdown, not HTML: Hugo hides raw HTML in content by default.
-          format: markdown
+  # The site's pages, one entry each. New pages also need a menu link, so they are added by
+  # the developer; editors change their texts and sections here.
+  - name: pages
+    label: Σελίδες
+    type: group
+    items:
+      - name: home
+        label: Αρχική
+        type: file
+        path: content/_index.md
+        format: yaml-frontmatter
+        fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
+      - name: about
+        label: Το Chemecon
+        type: file
+        path: content/about/_index.md
+        format: yaml-frontmatter
+        fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
+      - name: faq
+        label: Συχνές ερωτήσεις
+        type: file
+        path: content/about/faq.md
+        format: yaml-frontmatter
+        fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
+      - name: actions-page
+        label: Δράσεις (σελίδα)
+        type: file
+        path: content/actions/_index.md
+        format: yaml-frontmatter
+        fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
+      - name: chemexpo-page
+        label: ChemExpo (σελίδα)
+        type: file
+        path: content/chemexpo/_index.md
+        format: yaml-frontmatter
+        fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
+      - name: team-page
+        label: Η ομάδα (σελίδα)
+        type: file
+        path: content/team/_index.md
+        format: yaml-frontmatter
+        fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
+      - name: supporters-page
+        label: Υποστηρικτές (σελίδα)
+        type: file
+        path: content/supporters/_index.md
+        format: yaml-frontmatter
+        fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
+      - name: contact
+        label: Επικοινωνία
+        type: file
+        path: content/contact.md
+        format: yaml-frontmatter
+        fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
+      - name: join
+        label: Γίνε μέλος
+        type: file
+        path: content/join.md
+        format: yaml-frontmatter
+        fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
   - name: site
     label: Ρυθμίσεις ιστότοπου
     type: file
