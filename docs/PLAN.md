@@ -94,7 +94,8 @@ Fundraising), `photo` + `photo_alt`, `year`\* (academic year, e.g. 2026–27), `
 supporters" list), `weight`.
 
 ### ChemExpo edition (`content/chemexpo/<year>.md` → `/chemexpo/<year>/`)
-`year`\*, `title`\* (theme), `date`, `venue`, `participants` (text, e.g. "500+"), `logo` + alt,
+`year`\*, `title`\* (theme), `date` (first day; while it is in the future the edition counts as
+upcoming on the homepage), `date_end`, `venue`, `participants` (text, e.g. "500+"), `logo` + alt,
 `cover` + alt, `gallery`, `external_url`, body (rich text, optional).
 
 ### Site-wide data
@@ -118,7 +119,9 @@ supporters" list), `weight`.
 3. **`upcoming` (bool) is replaced by `event_date`.** An action is "upcoming" while its event date
    is in the future. The site rebuilds every night (prompt 02), so finished events drop off by
    themselves and nobody has to remember to untick a box. On the homepage, "Τι τρέχει τώρα;" keeps
-   its two hand-edited cards and lists the upcoming actions under them (section 5).
+   its two hand-edited cards (the right one fills itself from the next upcoming item when left
+   empty) and lists the other upcoming items under them (section 5). A ChemExpo edition whose date
+   is in the future also counts as upcoming.
 4. **ChemExpo editions get their own pages** (`/chemexpo/<year>/`), because each has a gallery and a
    history worth keeping. `/chemexpo/` lists them. The "ChemExpo" category tile links to
    `/chemexpo/`.
@@ -187,9 +190,11 @@ sections above, in that order, each an editable block in `content/_index.md`:
    `/actions/<category>/`. Editable: through the categories collection (image, label, order).
 4. Τι τρέχει τώρα;: two cards side by side (stacked on a phone). Left: "Instagram", 3–4 uploaded
    images + "Follow @chemecon_ntua". Right: the next big thing, e.g. "Coming soon: ChemExpo" with
-   image and button. Under the two cards, a compact list of actions whose event date is still in
-   the future (automatic; hidden when there are none). Editable: every field of both cards; this
-   is the section the guide teaches first.
+   image and button. If editors leave the right card empty, it fills itself from the next upcoming
+   item (the earliest future event date among actions and ChemExpo editions); if there is none, the
+   card is hidden. Under the two cards, a compact list of the other upcoming items (the one shown in
+   the card is left out; hidden when there are none). Editable: every field of both cards; this is
+   the section the guide teaches first.
 5. "We have good chemistry": horizontal photo strip from actions (scroll-snap, no autoplay).
    Editable: images + alt.
 6. Sponsors: CSS marquee of featured logos, pauses on hover/focus, static grid under reduced motion.
