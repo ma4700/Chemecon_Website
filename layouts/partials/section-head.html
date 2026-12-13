@@ -1,0 +1,7 @@
+{{/* Section heading and optional intro line. Params: title, intro. Renders nothing if both are empty. */}}
+{{- if or .title .intro -}}
+<div class="section__head">
+  {{- with .title }}<h2>{{ . }}</h2>{{ end }}
+  {{- with .intro }}<p class="section__intro">{{ . }}</p>{{ end }}
+</div>
+{{- end -}}

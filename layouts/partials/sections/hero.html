@@ -1,0 +1,23 @@
+{{/* Hero. Fields: image + alt, title (required), subtitle, button_label + button_link,
+     overlay ("dark": photo dimmed under the words | "none": words on a solid panel),
+     height ("full" | "half"). The first section of a page uses h1, later ones h2. */}}
+{{- $s := .s -}}
+{{- with $s.title -}}
+{{- $overlay := cond (eq $s.overlay "none") "none" "dark" -}}
+<div class="hero hero--{{ cond (eq $s.height "half") "half" "full" }} hero--{{ $overlay }}" data-enter>
+  {{- with $s.image }}
+  <div class="hero__media">
+    {{ partial "image.html" (dict "src" . "alt" ($s.alt | default "") "eager" (eq $.index 0) "sizes" "100vw") }}
+  </div>
+  {{- end }}
+  <div class="wrap hero__inner">
+    <div class="hero__content">
+      {{- if eq $.index 0 }}<h1 class="hero__title">{{ . }}</h1>{{ else }}<h2 class="hero__title">{{ . }}</h2>{{ end }}
+      {{- with $s.subtitle }}<p class="hero__subtitle">{{ . }}</p>{{ end }}
+      {{- if and $s.button_label $s.button_link }}
+      <p class="hero__actions"><a class="btn btn--primary" href="{{ partial "link-url.html" $s.button_link }}">{{ $s.button_label }}</a></p>
+      {{- end }}
+    </div>
+  </div>
+</div>
+{{- end -}}

@@ -1,0 +1,93 @@
+/* Hero: a full-width photo with the headline on it. "dark" dims the whole photo evenly;
+   "none" keeps the photo as it is and puts the words on a solid navy panel. Without a photo
+   the hero is a plain navy band. The words arrive once on load (motion.css). */
+.section--hero {
+  padding: 0;
+}
+
+.hero {
+  --heading: #fff;
+  --ink: #fff;
+  --focus: #fff;
+  --btn-bg: var(--color-primary);
+  --btn-ink: #fff;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(420px, 70svh, 760px);
+  overflow: hidden;
+  background: var(--color-secondary);
+  color: #fff;
+}
+
+.hero--full {
+  min-height: max(480px, calc(100svh - var(--nav)));
+}
+
+.hero--half {
+  min-height: clamp(360px, 55svh, 560px);
+}
+
+.hero__media,
+.hero__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__media img {
+  object-fit: cover;
+}
+
+.hero--dark .hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(23 49 73 / 62%);
+}
+
+.hero__inner {
+  position: relative;
+  padding-block: var(--s-9) var(--s-8);
+}
+
+.hero__content {
+  max-width: 820px;
+}
+
+.hero--none .hero__content {
+  max-width: 640px;
+  padding: var(--s-6);
+  border-radius: var(--r-lg);
+  background: var(--color-secondary);
+}
+
+.hero__title {
+  margin-bottom: var(--s-5);
+  font-size: var(--t-h1);
+}
+
+.hero--half .hero__title {
+  font-size: var(--t-h2);
+}
+
+.hero__subtitle {
+  max-width: 40ch;
+  margin-bottom: var(--s-6);
+  font-size: var(--t-lead);
+}
+
+.hero__actions {
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .hero__inner {
+    padding-bottom: var(--s-9);
+  }
+
+  .hero--none .hero__content {
+    padding: var(--s-7);
+  }
+}
