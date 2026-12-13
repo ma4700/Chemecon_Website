@@ -20,15 +20,6 @@
   list-style-position: outside;
 }
 
-.prose li {
-  margin-left: 1.1em;
-}
-
-@media (min-width: 640px) {
-  .prose li {
-    margin-left: 0;
-  }
-}
 
 .prose li + li {
   margin-top: var(--s-2);
