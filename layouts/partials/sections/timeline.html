@@ -14,7 +14,7 @@
         {{- with .title }}<h3>{{ . }}</h3>{{ end }}
         {{- with .text }}<p>{{ . }}</p>{{ end }}
         {{- $it := . }}
-        {{- with .image }}{{ partial "image.html" (dict "src" . "alt" ($it.alt | default "") "fill" "960x640" "sizes" "(min-width: 1024px) 480px, 100vw" "class" "timeline__img") }}{{ end }}
+        {{- with .image }}{{ partial "image.html" (dict "src" . "alt" ($it.alt | default $it.title | default $s.title | default "") "fill" "960x640" "sizes" "(min-width: 1024px) 480px, 100vw" "class" "timeline__img") }}{{ end }}
       </div>
     </li>
     {{- end }}

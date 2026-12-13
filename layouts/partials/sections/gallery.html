@@ -11,7 +11,7 @@
   <ul class="gallery{{ if $strip }} gallery--strip{{ end }}"
     {{- if $strip }} tabindex="0" aria-label="{{ $s.title | default (T "gallery") }}"{{ end }}>
     {{- range . }}
-    <li>{{ partial "image.html" (dict "src" .image "alt" (.alt | default "") "fill" "1200x900" "sizes" (cond $strip "(min-width: 1024px) 30vw, 80vw" "(min-width: 1024px) 33vw, 50vw")) }}</li>
+    <li>{{ partial "image.html" (dict "src" .image "alt" (.alt | default $s.title | default "") "fill" "1200x900" "sizes" (cond $strip "(min-width: 1024px) 30vw, 80vw" "(min-width: 1024px) 33vw, 50vw")) }}</li>
     {{- end }}
   </ul>
 </div>

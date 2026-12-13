@@ -24,12 +24,13 @@
   {{ partial "section-head.html" (dict "title" $s.title) }}
   <div class="two-cards">
     {{- range . }}
+    {{- $card := . }}
     <article class="two-cards__card">
       {{- $imgs := first 4 (where (.images | default slice) "image" "!=" nil) }}
       {{- with $imgs }}
       <div class="two-cards__media two-cards__media--{{ len . }}">
         {{- range . }}
-        {{ partial "image.html" (dict "src" .image "alt" (.alt | default "") "fill" (cond (eq (len $imgs) 1) "1200x750" "800x800") "sizes" (index (dict "1" "(min-width: 900px) 45vw, 100vw" "2" "(min-width: 900px) 23vw, 50vw" "3" "(min-width: 900px) 15vw, 33vw" "4" "(min-width: 900px) 23vw, 50vw") (string (len $imgs)))) }}
+        {{ partial "image.html" (dict "src" .image "alt" (.alt | default $card.title | default $s.title | default "") "fill" (cond (eq (len $imgs) 1) "1200x750" "800x800") "sizes" (index (dict "1" "(min-width: 900px) 45vw, 100vw" "2" "(min-width: 900px) 23vw, 50vw" "3" "(min-width: 900px) 15vw, 33vw" "4" "(min-width: 900px) 23vw, 50vw") (string (len $imgs)))) }}
         {{- end }}
       </div>
       {{- end }}

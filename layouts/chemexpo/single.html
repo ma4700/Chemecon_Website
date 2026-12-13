@@ -21,7 +21,7 @@
   </header>
   {{- with .Params.cover }}
   <div class="wrap action__cover">
-    {{ partial "image.html" (dict "src" . "alt" ($.Params.cover_alt | default "") "fill" "1600x900" "eager" true "sizes" "(min-width: 1280px) 1200px, 100vw") }}
+    {{ partial "image.html" (dict "src" . "alt" ($.Params.cover_alt | default $.Title) "fill" "1600x900" "eager" true "sizes" "(min-width: 1280px) 1200px, 100vw") }}
   </div>
   {{- end }}
   {{- if or .Content .Params.external_url }}
@@ -38,7 +38,7 @@
   <div class="section ground-white section--compact">
     <div class="wrap">
       <h2>{{ T "gallery" }}</h2>
-      <ul class="gallery">{{ range . }}<li>{{ partial "image.html" (dict "src" .image "alt" (.alt | default "") "fill" "1200x900" "sizes" "(min-width: 1024px) 33vw, 50vw") }}</li>{{ end }}</ul>
+      <ul class="gallery">{{ range . }}<li>{{ partial "image.html" (dict "src" .image "alt" (.alt | default $.Title) "fill" "1200x900" "sizes" "(min-width: 1024px) 33vw, 50vw") }}</li>{{ end }}</ul>
     </div>
   </div>
   {{- end }}
