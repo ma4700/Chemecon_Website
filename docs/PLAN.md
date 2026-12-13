@@ -84,7 +84,7 @@ the tiles).
 ### Team member (`content/team/<slug>.md`, no page of its own)
 `name`\*, `role`\*, `group`\* (select: General Coordinators, Coordinators, Marketing – Design,
 Marketing – Social Media, Marketing – IT, Marketing – Videography, Actions, Operations,
-Fundraising), `photo` + `photo_alt`, `year`\* (academic year, e.g. 2026–27), `alumni` (bool),
+Fundraising), `photo` + `photo_alt`, `year`\* (academic year, e.g. 2026-27), `alumni` (bool),
 `weight` (order inside a group).
 
 ### Sponsor (`content/supporters/<slug>.md`, no page of its own)

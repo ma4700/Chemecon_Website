@@ -4,6 +4,6 @@ sample: true
 name: Γιώργος Δείγμα
 role: Coordinator
 group: Coordinators
-year: 2024–25
+year: 2024-25
 alumni: true
 ---

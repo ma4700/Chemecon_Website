@@ -6,7 +6,7 @@ role: ""
 group: ""
 photo: ""
 photo_alt: ""
-# Academic year, e.g. 2026–27.
+# Academic year, e.g. 2026-27.
 year: ""
 alumni: false
 # Order inside the group: smaller comes first.

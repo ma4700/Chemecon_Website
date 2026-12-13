@@ -37,7 +37,7 @@ title*, date* (publish date), categories* (one category key, e.g. `seminars`), c
 Categories are `content/categories/<key>/_index.md`: title*, description, tile_image, weight, link (optional: the tile links there instead, as ChemExpo → `/chemexpo/`). Category pages (`/actions/<key>/`) list actions newest first.
 
 ### Team member (`content/team/<slug>.md`, no page of its own, no feed)
-name*, role*, group* (one of `data/team.yml` groups: General Coordinators, Coordinators, Marketing – Design/Social Media/IT/Videography, Actions, Operations, Fundraising), photo + photo_alt, year* (academic year, e.g. 2026–27), alumni (bool), weight.
+name*, role*, group* (one of `data/team.yml` groups: General Coordinators, Coordinators, Marketing – Design/Social Media/IT/Videography, Actions, Operations, Fundraising), photo + photo_alt, year* (academic year, e.g. 2026-27), alumni (bool), weight.
 Team page groups current members by team; alumni by year. (~50 current, ~120 alumni entries.)
 Photos and names are personal data: only with members' consent; easy to remove.
 

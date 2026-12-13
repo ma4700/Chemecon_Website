@@ -1,6 +1,7 @@
 {{/* The team, from content/team/. Fields: title, intro, show (current / alumni).
      Current: one block per group, in the order of data/team.yml (unknown groups last), members by
-     weight then name. Alumni: one collapsible block per academic year, newest first and open. */}}
+     weight then name. Alumni: one collapsible block per academic year, newest first and open.
+     Years are typed with a plain hyphen (2024-25) and shown with a dash. */}}
 {{- $s := .s -}}
 {{- $team := slice }}{{ with site.GetPage "/team" }}{{ $team = .Pages }}{{ end -}}
 {{- $alumni := eq $s.show "alumni" -}}
@@ -11,7 +12,7 @@
   {{- if $alumni }}
     {{- range $i, $g := (.GroupByParam "year" "desc") }}
     <details class="team-year"{{ if eq $i 0 }} open{{ end }}>
-      <summary><h3>{{ $g.Key }}</h3></summary>
+      <summary><h3>{{ replace $g.Key "-" "–" }}</h3></summary>
       <ul class="members members--small">{{ range sort (sort $g.Pages "Params.name") "Weight" }}{{ partial "member-card.html" . }}{{ end }}</ul>
     </details>
     {{- end }}
