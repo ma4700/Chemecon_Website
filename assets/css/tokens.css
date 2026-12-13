@@ -1,0 +1,84 @@
+/* Design tokens: every colour, size and timing the site uses. Values come from
+   docs/context/DESIGN.md; change them here, never in component files. */
+:root {
+  /* Brand palette (DESIGN.md) */
+  --color-primary: #7F0707;       /* red: buttons, links, accents */
+  --color-primary-hover: #5E0505; /* red one step toward the ink, for hover */
+  --color-secondary: #173149;     /* navy: footer, dark sections, headings */
+  --color-accent: #B6C0DD;        /* lavender: soft grounds, tags */
+  --color-cream: #F1E4D1;
+  --color-surface: #ECE7E5;       /* light grey */
+  --color-bg: #FFFFFF;
+  --color-ink: #231F20;
+  --color-muted: #4F494B;         /* dates, labels: 4.8:1 or more on every light ground */
+  --color-line: rgb(35 31 32 / 14%);
+
+  /* Fonts (self-hosted, Greek + Latin) */
+  --font-heading: "Roboto Slab", Rockwell, "Courier New", serif;
+  --font-body: "Roboto", system-ui, "Segoe UI", Arial, sans-serif;
+
+  /* Type scale: fluid between a 390px phone and a 1440px screen */
+  --t-h1: clamp(2.5rem, 1.6rem + 3.7vw, 4.5rem);
+  --t-h2: clamp(1.875rem, 1.45rem + 1.75vw, 2.75rem);
+  --t-h3: clamp(1.25rem, 1.15rem + .4vw, 1.5rem);
+  --t-lead: clamp(1.125rem, 1.05rem + .3vw, 1.3125rem);
+  --t-body: 1.0625rem;  /* 17px */
+  --t-small: .9375rem;  /* 15px */
+  --t-label: .8125rem;  /* 13px, never smaller */
+  --lh-tight: 1.15;
+  --lh-body: 1.65;
+  --measure: 62ch;
+
+  /* Spacing scale: use only these */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* Layout */
+  --wrap: 1200px;
+  --gut: var(--s-5);           /* side margin; grows at the breakpoints below */
+  --nav: 64px;                 /* header height */
+  --section-pad: var(--s-9);   /* vertical padding of a normal section */
+  --section-pad-compact: var(--s-7);
+
+  /* Shapes */
+  --r-sm: 8px;    /* controls, buttons */
+  --r-md: 12px;   /* panels */
+  --r-lg: 16px;   /* cards, photos */
+  --r-pill: 999px;
+  --shadow-hover: 0 12px 24px rgb(23 49 73 / 10%);
+
+  /* Motion (see motion.css) */
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-card: 180ms;
+  --m-image: 600ms;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-enter: cubic-bezier(.22, 1, .36, 1);
+
+  /* Breakpoints (media queries cannot read custom properties; these are for reference):
+     640px = phone → tablet, 1024px = tablet → desktop, 1100px = full menu fits. */
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gut: var(--s-7);
+    --nav: 72px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gut: 80px;
+    --section-pad: var(--s-10);
+    --section-pad-compact: var(--s-8);
+  }
+}
