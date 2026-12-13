@@ -555,12 +555,11 @@ content:
       sort: [date, year]
       default: { sort: date, order: desc }
     fields:
-      - { name: year, label: Χρονιά, type: number, required: true, description: Γίνεται και η διεύθυνση /chemexpo/<χρονιά>/. }
+      - { name: year, label: Χρονιά, type: number, required: true, description: "Υποχρεωτικό: γίνεται το όνομα του αρχείου και η διεύθυνση /chemexpo/<χρονιά>/." }
       - { name: title, label: Θέμα, type: string, required: true, description: "Π.χ. Pioneering the Future." }
       - name: date
         label: Ημερομηνία
         type: date
-        required: true
         description: Η πρώτη μέρα. Όσο είναι στο μέλλον, η διοργάνωση φαίνεται στο «Τι τρέχει τώρα;».
         options: { format: yyyy-MM-dd }
       - { name: date_end, label: Τελευταία μέρα, type: date, default: "", description: Μόνο αν κρατά πάνω από μία μέρα., options: { format: yyyy-MM-dd } }
