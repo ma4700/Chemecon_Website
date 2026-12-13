@@ -119,8 +119,8 @@ upcoming on the homepage), `date_end`, `venue`, `participants` (text, e.g. "500+
 3. **`upcoming` (bool) is replaced by `event_date`.** An action is "upcoming" while its event date
    is in the future. The site rebuilds every night (prompt 02), so finished events drop off by
    themselves and nobody has to remember to untick a box. On the homepage, "Τι τρέχει τώρα;" keeps
-   its two hand-edited cards (the right one fills itself from the next upcoming item when left
-   empty) and lists the other upcoming items under them (section 5). A ChemExpo edition whose date
+   its hand-edited cards (with only one card entered, the second slot fills itself from the next
+   upcoming item) and lists the other upcoming items under them (section 5). A ChemExpo edition whose date
    is in the future also counts as upcoming.
 4. **ChemExpo editions get their own pages** (`/chemexpo/<year>/`), because each has a gallery and a
    history worth keeping. `/chemexpo/` lists them. The "ChemExpo" category tile links to
@@ -190,9 +190,9 @@ sections above, in that order, each an editable block in `content/_index.md`:
    `/actions/<category>/`. Editable: through the categories collection (image, label, order).
 4. Τι τρέχει τώρα;: two cards side by side (stacked on a phone). Left: "Instagram", 3–4 uploaded
    images + "Follow @chemecon_ntua". Right: the next big thing, e.g. "Coming soon: ChemExpo" with
-   image and button. If editors leave the right card empty, it fills itself from the next upcoming
-   item (the earliest future event date among actions and ChemExpo editions); if there is none, the
-   card is hidden. Under the two cards, a compact list of the other upcoming items (the one shown in
+   image and button. If editors enter only one card, the second slot fills itself from the next
+   upcoming item (the earliest future event date among actions and ChemExpo editions); if there is
+   none, it is hidden. (Decided by the number of cards: Pages CMS won't save an empty list item.) Under the two cards, a compact list of the other upcoming items (the one shown in
    the card is left out; hidden when there are none). Editable: every field of both cards; this is
    the section the guide teaches first.
 5. "We have good chemistry": horizontal photo strip from actions (scroll-snap, no autoplay).
@@ -293,8 +293,8 @@ or card loops. Adapted to our palette, fonts and the page-builder model:
 13. **Domain:** final site at the root of chemecon.org; until then GitHub Pages under
     `/Chemecon_Website/`. All links work in both.
 
-14. **"Τι τρέχει τώρα;" card:** the two cards stay hand-edited. An empty right card fills itself from
-    the next upcoming item (earliest future event date); with none, it is hidden. The upcoming list
+14. **"Τι τρέχει τώρα;" card:** the cards stay hand-edited. With only one card entered, the second
+    slot fills itself from the next upcoming item (earliest future event date); with none, it is hidden. The upcoming list
     underneath leaves out the item shown in the card.
 15. **Old content source:** no WordPress export. Actions come from the old site's public REST API
     (prompt 06). Team and alumni (name, role, team, year, photo) come only from the public page

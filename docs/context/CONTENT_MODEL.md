@@ -15,7 +15,7 @@
 | Text + image | title, rich text*, image*, alt* | image left/right |
 | Values / icons | title, items: icon/image, title, short text | 2/3/4 columns |
 | Category tiles | title, items: image, label, link | — |
-| Two cards ("what's happening now") | two items: title, text, image, button label + link. If the second card is left empty it fills itself from the next upcoming item (earliest future event date of actions and ChemExpo editions), or is hidden when there is none; the upcoming list under the cards leaves that item out | — |
+| Two cards ("what's happening now") | 1 or 2 items: title, text, image, button label + link. With only one item the second slot fills itself from the next upcoming item (earliest future event date of actions and ChemExpo editions), or is hidden when there is none; the upcoming list under the cards leaves that item out | — |
 | Gallery | title, images (+alt) | grid / scrolling strip |
 | Cards (list of actions/posts) | title, source: latest, upcoming, past or one category (no hand-picked items), count | — |
 | Sponsors | title, group(s) to show, featured only (bool) | slider / grid |
