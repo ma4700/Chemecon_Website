@@ -3,6 +3,14 @@ settings:
   content:
     # Keep keys the form doesn't describe, instead of deleting them on save.
     merge: true
+# Uploads go to assets/uploads so Hugo can resize them; content stores /uploads/<file>,
+# which layouts/partials/image.html maps back to assets/uploads. Images only, URL-safe names.
+media:
+  input: assets/uploads
+  output: /uploads
+  categories: [image]
+  rename: safe
+  maxsize: 10MB
 content:
   - name: home
     label: Homepage
