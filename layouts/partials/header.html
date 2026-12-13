@@ -1,6 +1,16 @@
-{{/* Site header: the site name from data/site.yml (links home) and the main menu. */}}
+{{/* Site header: skip link, the logo (links home; its alt text is the site name from
+     data/site.yml), the menu button for small screens and the main menu. */}}
 {{- $name := hugo.Data.site.name | default site.Title -}}
+<a class="skip-link" href="#main">{{ T "skipToContent" }}</a>
 <header class="site-header">
-  <a class="site-name" href="{{ site.Home.RelPermalink }}">{{ $name }}</a>
-  {{ partial "menu.html" . }}
+  <div class="wrap site-header__bar">
+    <a class="site-logo" href="{{ site.Home.RelPermalink }}">
+      {{- partial "logo.html" (dict "variant" "color" "alt" $name "height" 40) -}}
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+      <span class="menu-toggle__icon" aria-hidden="true"></span>
+      <span class="menu-toggle__label">{{ T "menu" }}</span>
+    </button>
+    {{ partial "menu.html" . }}
+  </div>
 </header>

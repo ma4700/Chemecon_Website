@@ -1,14 +1,16 @@
 {{/* Main menu from data/menu.yml: items with optional children, then the "Join us" button.
-     Styling and the mobile toggle come in the design-system step. */}}
+     The current page gets aria-current; the menu button in header.html opens it on phones. */}}
 {{- $menu := hugo.Data.menu -}}
+{{- $here := .RelPermalink -}}
 {{- with $menu -}}
-<nav class="site-menu" aria-label="{{ T "mainMenu" }}">
-  <ul>
+<nav class="site-menu" id="site-menu" aria-label="{{ T "mainMenu" }}">
+  <ul class="site-menu__list">
     {{- range .items }}
-    <li>
-      <a href="{{ partial "link-url.html" .link }}">{{ .label }}</a>
+    {{- $url := partial "link-url.html" .link }}
+    <li class="site-menu__item{{ if .children }} has-children{{ end }}">
+      <a href="{{ $url }}"{{ if eq $url $here }} aria-current="page"{{ end }}>{{ .label }}</a>
       {{- with .children }}
-      <ul>
+      <ul class="site-menu__sub">
         {{- range . }}
         <li><a href="{{ partial "link-url.html" .link }}">{{ .label }}</a></li>
         {{- end }}
@@ -18,7 +20,7 @@
     {{- end }}
   </ul>
   {{- with .button }}{{ if and .label .link }}
-  <a class="menu-button" href="{{ partial "link-url.html" .link }}">{{ .label }}</a>
+  <a class="btn btn--primary site-menu__button" href="{{ partial "link-url.html" .link }}">{{ .label }}</a>
   {{- end }}{{ end }}
 </nav>
 {{- end -}}

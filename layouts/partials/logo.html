@@ -1,0 +1,8 @@
+{{/* The Chemecon logo as an image. Params: variant ("color" on light grounds, "white" on
+     navy/red), alt, height (CSS pixels shown; the file is made at twice that for sharp screens). */}}
+{{- $variant := .variant | default "color" -}}
+{{- $height := .height | default 44 -}}
+{{- with resources.Get (printf "images/logo/logo-horizontal-%s.png" $variant) -}}
+  {{- $img := .Resize (printf "x%d png" (mul $height 2)) -}}
+  <img src="{{ $img.RelPermalink }}" alt="{{ $.alt }}" width="{{ div $img.Width 2 }}" height="{{ $height }}">
+{{- end -}}
