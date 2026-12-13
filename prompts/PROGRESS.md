@@ -6,8 +6,8 @@ The agent updates this at the end of each session (and includes it in its last c
 |---|---|---|---|---|
 | 00 | Hello world (pipeline check) | done | c26c418..13c0f71 | Not yet deployed or tried in Pages CMS; needs a push and Pages source set to GitHub Actions. |
 | 01 | Plan | done | 0a4c14e | |
-| 01b | Decisions | done | e5b8249..0dd9c78 | Decisions recorded in docs/PLAN.md section 7; three new open questions there. |
-| 02 | Extend scaffold | todo | | |
+| 01b | Decisions | done | e5b8249..145ad71 | Decisions 1–16 in docs/PLAN.md section 7. |
+| 02 | Extend scaffold | done | 482315e..41c7116 | Header, menu and footer read data/site.yml and data/menu.yml (unstyled until 03). Check nested submenus in Pages CMS. |
 | 03 | Design system | todo | | |
 | 04 | Content types | todo | | |
 | 05 | Pages CMS | todo | | |
