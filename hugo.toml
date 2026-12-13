@@ -1,3 +1,5 @@
+# Hugo configuration. The site is Greek only; interface strings live in i18n/el.yaml.
 baseURL = "/"
-title = "Hello world"
-locale = "en"
+title = "Chemecon"
+locale = "el"
+defaultContentLanguage = "el"
