@@ -1,0 +1,15 @@
+{{/* Page not found, in Greek, with a way back home and to the actions.
+     (Later: a good spot for one of the team's stickers as an easter egg.) */}}
+{{ define "main" }}
+<section class="section ground-white not-found">
+  <div class="wrap">
+    <p class="not-found__code" aria-hidden="true">404</p>
+    <h1>{{ T "notFoundTitle" }}</h1>
+    <p class="not-found__text">{{ T "notFoundText" }}</p>
+    <p class="btn-row">
+      <a class="btn btn--primary" href="{{ site.Home.RelPermalink }}">{{ T "backHome" }}</a>
+      {{- with site.GetPage "/actions" }}<a class="btn btn--secondary" href="{{ .RelPermalink }}">{{ T "seeActions" }}</a>{{ end }}
+    </p>
+  </div>
+</section>
+{{ end }}

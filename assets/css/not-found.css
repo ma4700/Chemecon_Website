@@ -1,0 +1,19 @@
+/* The 404 page: a big faint number over the message. */
+.not-found {
+  min-height: 60vh;
+}
+
+.not-found__code {
+  margin: 0;
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: clamp(5rem, 3rem + 10vw, 10rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.not-found__text {
+  max-width: var(--measure);
+  margin-bottom: var(--s-6);
+  font-size: var(--t-lead);
+}
