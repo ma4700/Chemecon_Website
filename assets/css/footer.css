@@ -1,0 +1,95 @@
+/* Footer on the navy ground: logo, short text and the sign-off set large on the left,
+   link columns on the right; the legal line under a hairline. */
+.site-footer {
+  --link: #fff;
+  --focus: #fff;
+  padding-block: var(--s-8) var(--s-6);
+  background: var(--color-secondary);
+  color: #fff;
+}
+
+.site-footer__top {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.site-footer__logo {
+  display: inline-block;
+  margin-bottom: var(--s-5);
+}
+
+.site-footer__logo img {
+  width: auto;
+  height: 40px;
+}
+
+.site-footer__text {
+  max-width: 40ch;
+  color: var(--color-accent);
+}
+
+.site-footer__sign-off {
+  margin: var(--s-6) 0 0;
+  font-family: var(--font-heading);
+  font-size: var(--t-h2);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.site-footer__cols {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.site-footer__head {
+  margin-bottom: var(--s-3);
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: var(--t-small);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.site-footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a:not(.site-footer__logo) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration-color: rgb(255 255 255 / 40%);
+}
+
+.site-footer__legal {
+  margin: var(--s-7) 0 0;
+  padding-top: var(--s-5);
+  border-top: 1px solid rgb(255 255 255 / 20%);
+  color: var(--color-accent);
+  font-size: var(--t-label);
+}
+
+@media (min-width: 768px) {
+  .site-footer__cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer {
+    padding-top: var(--s-9);
+  }
+
+  .site-footer__top {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--s-8);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-footer a:hover {
+    text-decoration-color: #fff;
+  }
+}
