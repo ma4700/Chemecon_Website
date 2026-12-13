@@ -29,7 +29,11 @@
   margin-top: var(--s-6);
 }
 
-/* An action with no text or photos ends on its cover: keep it off the next band. */
+/* An action with no text or photos ends on its cover or title: keep it off the next band. */
+.action__head:last-child {
+  padding-bottom: var(--section-pad);
+}
+
 .action__cover:last-child {
   margin-bottom: var(--section-pad);
 }
