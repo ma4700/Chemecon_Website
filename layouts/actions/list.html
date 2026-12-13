@@ -1,0 +1,29 @@
+{{/* /actions/: title, the page's own sections (an optional intro), what's coming up, the
+     category tiles, then every action newest first, 12 per page. */}}
+{{ define "main" }}
+<div class="page-title ground-white">
+  <div class="wrap"><h1>{{ .Title }}</h1></div>
+</div>
+{{ partial "sections.html" . }}
+{{- $pag := .Paginate (where site.RegularPages "Section" "actions").ByDate.Reverse }}
+{{- if eq $pag.PageNumber 1 }}
+  {{- with partial "upcoming-items.html" . }}
+  <section class="section ground-cream">
+    <div class="wrap">
+      <h2>{{ T "comingUp" }}</h2>
+      <ul class="card-grid">{{ range . }}<li>{{ partial "action-card.html" . }}</li>{{ end }}</ul>
+    </div>
+  </section>
+  {{- end }}
+  {{- with partial "category-tiles.html" (dict "title" (T "byCategory")) }}
+  <section class="section ground-white">{{ . }}</section>
+  {{- end }}
+{{- end }}
+<section class="section ground-white">
+  <div class="wrap">
+    <h2>{{ T "allActions" }}</h2>
+    <ul class="card-grid">{{ range $pag.Pages }}<li>{{ partial "action-card.html" . }}</li>{{ end }}</ul>
+    {{ partial "pagination.html" $pag }}
+  </div>
+</section>
+{{ end }}
