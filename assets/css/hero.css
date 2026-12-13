@@ -9,8 +9,10 @@
   --heading: #fff;
   --ink: #fff;
   --focus: #fff;
-  --btn-bg: var(--color-primary);
-  --btn-ink: #fff;
+  /* Like the navy and red grounds: a red button would vanish on the dimmed photo. */
+  --btn-bg: #fff;
+  --btn-ink: var(--color-secondary);
+  --btn-bg-hover: var(--color-cream);
   position: relative;
   display: flex;
   align-items: flex-end;
