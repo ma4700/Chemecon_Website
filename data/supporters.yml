@@ -1,0 +1,20 @@
+# The supporter groups, in the order the supporters page shows them. "anchor" is the part after #
+# in links to the group (the menu links to /supporters/#partners etc.); keep it if you rename a group.
+# A supporter's "group" must be one of these names exactly (the CMS offers them as a list).
+groups:
+  - name: Υποστηρικτές
+    anchor: supporters
+  - name: Συνεργάτες
+    anchor: partners
+  - name: Printed Materials
+    anchor: printed-materials
+  - name: Product Sponsors
+    anchor: product-sponsors
+  - name: Φορείς
+    anchor: foreis
+  - name: Οργανισμοί
+    anchor: organisations
+  - name: Χορηγοί Εμπειρίας
+    anchor: experience-sponsors
+  - name: Χορηγοί Επικοινωνίας
+    anchor: communication-sponsors
