@@ -162,6 +162,101 @@ components:
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
+      - name: category-tiles
+        label: Πλακίδια κατηγοριών
+        fields:
+          - { name: title, label: Τίτλος, type: string }
+          - name: intro
+            label: Εισαγωγή
+            type: text
+            description: Τα πλακίδια βγαίνουν μόνα τους από τις Κατηγορίες δράσεων.
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
+      - name: two-cards
+        label: Δύο κάρτες («Τι τρέχει τώρα;»)
+        fields:
+          - { name: title, label: Τίτλος, type: string }
+          - name: cards
+            label: Κάρτες
+            type: object
+            description: Αριστερή και δεξιά κάρτα. Αν η δεύτερη μείνει χωρίς τίτλο, δείχνει μόνη της την επόμενη δράση ή το ChemExpo.
+            list:
+              max: 2
+              collapsible:
+                collapsed: true
+                summary: '{index}. {title}'
+            fields:
+              - { name: title, label: Τίτλος, type: string }
+              - { name: text, label: Κείμενο, type: text }
+              - name: images
+                label: Φωτογραφίες
+                type: object
+                description: 1 έως 4.
+                list:
+                  max: 4
+                fields:
+                  - { name: image, label: Φωτογραφία, type: image, required: true }
+                  - { name: alt, component: alt }
+              - { name: button_label, label: Κείμενο κουμπιού, type: string }
+              - { name: button_link, component: link }
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
+      - name: gallery
+        label: Φωτογραφίες
+        fields:
+          - { name: title, label: Τίτλος, type: string }
+          - name: layout
+            label: Διάταξη
+            type: select
+            default: grid
+            options:
+              values:
+                - { value: grid, label: Πλέγμα }
+                - { value: strip, label: Λωρίδα που κυλάει οριζόντια }
+          - name: images
+            label: Φωτογραφίες
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Φωτογραφία, type: image, required: true }
+              - { name: alt, component: alt }
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
+      - name: sponsors
+        label: Χορηγοί
+        fields:
+          - { name: title, label: Τίτλος, type: string }
+          - { name: intro, label: Εισαγωγή, type: text }
+          - name: groups
+            label: Ομάδες
+            type: select
+            description: Ποιες ομάδες να φανούν, με αυτή τη σειρά. Κενό = όλες.
+            options:
+              multiple: true
+              values:
+                - Υποστηρικτές
+                - Συνεργάτες
+                - Printed Materials
+                - Product Sponsors
+                - Φορείς
+                - Οργανισμοί
+                - Χορηγοί Εμπειρίας
+                - Χορηγοί Επικοινωνίας
+          - { name: featured_only, label: Μόνο οι προβεβλημένοι, type: boolean }
+          - name: layout
+            label: Διάταξη
+            type: select
+            default: grid
+            options:
+              values:
+                - { value: grid, label: Πλέγμα ανά ομάδα }
+                - { value: slider, label: Κυλιόμενη λωρίδα }
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
 content:
   - name: home
     label: Homepage
