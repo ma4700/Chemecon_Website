@@ -1,0 +1,18 @@
+{{/* Counters (e.g. "500+ participants"). Fields: title, items (number, label). Only items with
+     a number are shown; with none filled in, the whole section is left out (the old site showed zeros). */}}
+{{- $s := .s -}}
+{{- $items := slice -}}
+{{- range $s.items | default slice }}{{ if and .number (ne (string .number) "0") }}{{ $items = $items | append . }}{{ end }}{{ end -}}
+{{- with $items -}}
+<div class="wrap">
+  {{ partial "section-head.html" (dict "title" $s.title) }}
+  <dl class="counters">
+    {{- range . }}
+    <div class="counters__item">
+      <dt class="counters__label">{{ .label }}</dt>
+      <dd class="counters__number">{{ .number }}</dd>
+    </div>
+    {{- end }}
+  </dl>
+</div>
+{{- end -}}
