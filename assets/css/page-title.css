@@ -1,6 +1,6 @@
 /* Title band for pages that don't open with a hero. */
 .page-title {
-  padding-block: var(--s-8) 0;
+  padding-block: var(--s-8);
 }
 
 .page-title h1 {
