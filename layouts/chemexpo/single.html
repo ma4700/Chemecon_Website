@@ -1,4 +1,4 @@
-{{/* One ChemExpo edition: year and theme, the facts (when, where, how many), cover, text,
+{{/* One ChemExpo edition: logo, year and theme, the facts (when, where, how many), cover, text,
      gallery, a link to the edition's own site, then the other editions. Same frame as an action;
      every optional part disappears when empty. */}}
 {{ define "main" }}
@@ -8,6 +8,9 @@
       <p class="action__meta">
         {{- with site.GetPage "/chemexpo" }}<a class="tag" href="{{ .RelPermalink }}">ChemExpo {{ $.Params.year }}</a>{{ end -}}
       </p>
+      {{- with .Params.logo }}{{ with resources.Get (strings.TrimPrefix "/" .) }}{{ with .Resize "x160 webp" }}
+      <img class="edition-logo" src="{{ .RelPermalink }}" alt="{{ $.Params.logo_alt | default (printf "ChemExpo %v" $.Params.year) }}" width="{{ div .Width 2 }}" height="80">
+      {{- end }}{{ end }}{{ end }}
       <h1>{{ .Title }}</h1>
       <dl class="facts">
         {{- with partial "event-date.html" . }}<div><dt>{{ T "when" }}</dt><dd>{{ . }}</dd></div>{{ end }}

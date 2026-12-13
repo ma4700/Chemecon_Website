@@ -21,3 +21,14 @@
   font-size: 1.25rem;
   font-weight: 700;
 }
+
+/* An edition's own logo, above its title. */
+.edition-logo {
+  width: auto;
+  height: 64px;
+  margin-bottom: var(--s-5);
+}
+
+@media (min-width: 640px) {
+  .edition-logo { height: 80px; }
+}
