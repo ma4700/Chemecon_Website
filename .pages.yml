@@ -515,7 +515,7 @@ content:
       - name: categories
         label: Κατηγορία
         type: reference
-        required: true
+        description: Χωρίς κατηγορία η δράση φαίνεται μόνο στη λίστα «Όλες οι δράσεις».
         options:
           collection: categories
           value: '{fields.key}'
@@ -526,7 +526,6 @@ content:
       - name: summary
         label: Σύνοψη
         type: text
-        required: true
         description: Μία-δύο προτάσεις για την κάρτα της δράσης.
         options: { maxlength: 300 }
       - { name: body, component: markdown }
