@@ -18,9 +18,11 @@ Expected commits:
    - Logo, main menu from `data/menu.yml`, accessible mobile menu (button +
      `aria-expanded`, works without JS as a fallback), skip link.
    - Footer: contact, social links, newsletter link, legal line — all from `data/site.yml`.
-3. `Add reusable section partials`
-   - Partials for the building blocks PLAN.md needs (e.g. hero, card, card grid,
-     call-to-action band, image+text). Each with a 1–2 line comment on its parameters.
+3. `Add section library`
+   - Build the section types from CONTENT_MODEL.md as partials in `layouts/partials/sections/`,
+     driven by a `sections` list in front matter, with the background/spacing options.
+     (prompt 05 exposes them in the CMS.)
+   - Each partial starts with a 1–2 line comment on its parameters.
    - A hidden dev-only page (`content/styleguide.md`, `build.render: never` in production
      or excluded via `draft`) showing every partial and colour — useful to future maintainers.
 

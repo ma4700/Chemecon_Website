@@ -1,37 +1,39 @@
 # Brief
 
-> Status: TEMPLATE — to be filled from the files the maintainer supplies.
-
 ## The organisation
-- Name: {{ORG_NAME}}
-- What it does (2–3 sentences):
-- Where: Athens, Greece (confirm)
-- Legal form / registration line for the footer (if any):
+- Name: **Chemecon** — slogan on the current site: "Chemical Engineers Connected"; tagline "Από φοιτητές, για φοιτητές" (by students, for students); sign-off "#Keep_Reacting"; new headline for the homepage: **"Chemecon, we have good chemistry"**.
+- A volunteer, non-profit, non-political association of chemical engineering students at NTUA (National Technical University of Athens). Started in 2013 as a course project, a legal association since 2017. About 50 active volunteers per year, from first-year students to PhD candidates.
+- Mission: bridge the gap between chemical engineering students and their future profession. It runs seminars, workshops, industry visits, networking events, a podcast (ChemEng Talks) and a yearly conference, ChemExpo (300–500+ participants).
+- Funded mainly by cash and in-kind sponsorships; membership is a symbolic fee.
 
-## Goals of the website (in priority order)
-1.
-2.
-3.
+## Goals of the website (priority order)
+1. Show what Chemecon is and does, so students join as members/volunteers.
+2. Show the actions and ChemExpo, so companies want to become partners/sponsors.
+3. Thank and show the sponsors (they expect visible logos).
+4. Keep "what's happening now" current without a developer.
 
-## Audiences and what each comes for
-| Audience | Top task on the site |
+## Audiences
+| Audience | Top task |
 |---|---|
-| | |
+| Chemical engineering students | See upcoming actions, join as member/volunteer |
+| Companies / sponsors | Understand reach and past actions, become a partner |
+| Team members (editors) | Post news, update actions, sponsors, team |
 
 ## Languages
-- Primary: {{el / en}}
-- Second language: {{none / en / el}} — if yes, which content must be translated?
+- **Greek** site, with English brand terms kept as they are (Networking Events, ChemExpo, ChemDays, "We have good chemistry"). Second language: **TBD — ask maintainer** (prompt 01 open question).
+- Editor interface + editor guide: **TBD**, probably Greek.
 
 ## Editors
-- Roughly how many people edit, how often, what they post (news, events, …)
-- Language of the editing interface and the editor guide: {{Greek / English}}
+- Volunteer team (~50 people, changes every academic year), Marketing/IT/Design subteams do most edits. Non-programmers.
+- The maintainer wants the site to work like a simple page builder: the layout frame is built by developers, editors compose pages from predefined sections (see CONTENT_MODEL.md).
 
 ## Integrations
-- Newsletter: hosted on a separate platform ({{name}}) — signup via that platform's embedded form/link. The site has no server-side code.
-- Email: separate platform, untouched by this project.
-- Donations: {{none / link to provider}}
-- Contact: {{mailto link / form service}}
+- Contact: **info@chemecon.org**. Old site had a 4-field form (name, email, subject, message). New site: mailto, or a free form service — **TBD**.
+- Join / become partner: currently **Google Forms** — keep linking to them (URLs in `data/site.yml`).
+- Newsletter: separate platform — signup via its own link/embed (**URL TBD**).
+- Social: Facebook (facebook.com/chemecon), Instagram (instagram.com/chemecon_ntua), Twitter/X (twitter.com/chemecon), LinkedIn (linkedin.com/company/chemecon), YouTube, Spotify (podcast). Exact YouTube/Spotify URLs TBD.
+- Each ChemExpo has its own external site (chemexpo2024.chemdays.gr etc.) — link to them.
 
 ## Constraints
-- Free tooling only. Static site. EU/GDPR: no trackers, no third-party cookies.
-- Deadline:
+- Free tooling, static site, EU/GDPR: no trackers, no third-party cookies. Embeds (Instagram, YouTube) only via click-to-load or plain links.
+- Repo is public: no personal data in `docs/`.

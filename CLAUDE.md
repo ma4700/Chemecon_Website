@@ -8,6 +8,7 @@ code, (2) a future developer can read the repo and its history and understand it
 ## Read first, every session
 - `docs/context/BRIEF.md` — who the org is, goals, audience, languages
 - `docs/context/DESIGN.md` — palette, type, tone, references (THIS OVERRIDES the taste skill's own palette/font picks)
+- `docs/context/HOMEPAGE.md` — menu and homepage the team asked for (sketch in `assets/sketches/`)
 - `docs/context/CONTENT_MODEL.md` — content types, fields, URLs
 - `docs/context/OLD_SITE.md` — what exists today and what must be migrated
 - `docs/PLAN.md` — the agreed build plan (created in prompt 01)
@@ -39,6 +40,9 @@ It's a nonprofit, not a tech product: no shaders, no scroll-jacking, no
 gratuitous animation. Respect `prefers-reduced-motion`.
 
 ## Editor-friendliness rules
+- Pages are built by editors from a **section library** (CONTENT_MODEL.md). Every section
+  type = one partial in `layouts/partials/sections/`, one block in `.pages.yml`, one page in
+  `docs/guide/`. Add all three together or not at all.
 - Everything an editor might change (menus, footer text, contact info, social
   links, homepage sections, partner logos) lives in **content or `data/` files
   exposed in `.pages.yml`** — never hard-coded in templates.

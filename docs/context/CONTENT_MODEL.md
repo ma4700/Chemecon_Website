@@ -1,33 +1,58 @@
 # Content model
 
-> Status: DRAFT proposal — confirm against the old site inventory before prompt 04.
-> Rule: each type = one folder in `content/`, one archetype, one `.pages.yml` collection.
+> Status: DRAFT — confirm in prompt 01.
+> Principle: developers build the frame (header, footer, menu, colours, fonts) and a
+> **library of section types**. Editors build pages in Pages CMS by adding, reordering and
+> filling sections — a simple page builder (`block` field with `list: true`, see pagescms.org docs).
+> Editors never choose free colours or fonts; only the options each section allows.
 
-## Types
+## Section library (each = one Hugo partial + one CMS block + one guide page)
+| Section | Fields | Options |
+|---|---|---|
+| Hero | image*, alt*, title*, subtitle, button label + link | overlay dark/none |
+| Text | rich text* | width normal/wide |
+| Text + image | title, rich text*, image*, alt* | image left/right |
+| Values / icons | title, items: icon/image, title, short text | 2/3/4 columns |
+| Category tiles | title, items: image, label, link | — |
+| Two cards ("what's happening now") | two items: title, text, image, button label + link | — |
+| Gallery | title, images (+alt) | grid / scrolling strip |
+| Cards (list of actions/posts) | title, source: a category or manual picks, count | — |
+| Sponsors | title, group(s) to show, featured only (bool) | slider / grid |
+| Call-to-action band | title, text, button label + link | — |
+| Video | YouTube/Vimeo URL*, caption | click-to-load (no cookies until clicked) |
+| FAQ | items: question, answer | — |
+| Timeline | items: year, title, text, image | — |
+| Counters | items: number, label | — |
+Every section also has: background (white/cream/grey/lavender/navy/red), spacing (normal/compact).
+Missing optional fields never break the layout.
 
-### Page (`content/pages/` → `/<slug>/`)
-Generic pages: About, Contact, Join us, …
-Fields: title*, description (SEO, ≤160 chars), hero image + alt, body, show_in_menu (bool), menu_order.
+## Content types
+### Page (`content/` sections, e.g. `/about/`, `/contact/`)
+title*, description (SEO), sections (list of blocks above), show_in_menu, menu parent, menu order.
+Homepage = `content/_index.md`, same sections field.
 
-### News / post (`content/news/` → `/news/<slug>/`)
-Fields: title*, date*, summary*, cover image + alt*, body*, tags, draft (bool).
-List page paginated, newest first.
+### Action / post (`content/actions/` → `/actions/<slug>/`)
+title*, date*, category* (Σεμινάρια, Επισκέψεις, Networking Events, ChemDays, ChemExpo, Podcast, other — editable list), cover image + alt*, summary*, body (rich text), gallery, upcoming (bool) for "Τι τρέχει τώρα".
+Category pages list actions newest first.
 
-### Event (`content/events/` → `/events/<slug>/`)  ← only if the org runs events
-Fields: title*, start*, end, location, registration_url, cover + alt, body.
-Listing splits "upcoming" / "past" at build time (note: a static site only
-re-sorts when it rebuilds — the deploy workflow runs on a daily schedule for this).
+### Team member (`data/team/` or `content/team/`)
+name*, role*, team (General Coordinators, Coordinators, Marketing › Design/Social Media/IT/Videography, Actions, Operations, Fundraising), photo + alt, academic year*, alumni (bool).
+Team page groups current members by team; alumni by year. (~50 current, ~120 alumni entries.)
+Photos and names are personal data: only with members' consent; easy to remove.
 
-### Team member (`content/team/`) ← only if wanted
-Fields: name*, role*, photo + alt, short bio, order.
+### Sponsor (`data/sponsors/` — one file per sponsor or one list)
+name*, logo*, url, group* (Υποστηρικτές, Συνεργάτες, Printed Materials, Product Sponsors, Φορείς, Οργανισμοί, Χορηγοί Εμπειρίας, Χορηγοί Επικοινωνίας), featured (bool), active (bool / last year).
+Supporters page groups by group; homepage slider shows featured ones.
 
-## Site-wide editable data (`data/` + `.pages.yml` "file" entries)
-- `data/site.yml`: org name, tagline, contact email, phone, address, social links, newsletter signup URL, donate URL
-- `data/menu.yml`: main menu items (label, link), footer links
-- `content/_index.md` front matter: homepage sections (hero text, CTA, featured items)
+### ChemExpo editions (`content/chemexpo/<year>/` or a list on one page)
+year*, title/theme*, date, venue, participants, logo, photos, external site URL.
+
+## Site-wide editable data
+- `data/site.yml`: name, tagline, email, social links, newsletter URL, join (member) form URL, become-partner form URL, footer text.
+- `data/menu.yml`: menu items (label, link, children), "Join us" button.
 
 ## Media
-- Uploads go to `static/uploads/` or `assets/uploads/` (decide in prompt 04: `assets/` allows resizing; Pages CMS must point to the same folder).
+`assets/uploads/` (Hugo can resize) — Pages CMS `media.input`/`output` must match.
 
 ## URLs
-- Preserve old WordPress URLs where they had traffic; otherwise add Hugo `aliases` so old links redirect. List in `OLD_SITE.md`.
+Keep old paths where possible (see OLD_SITE.md); `aliases` for the rest.
