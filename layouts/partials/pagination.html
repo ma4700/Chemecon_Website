@@ -1,0 +1,9 @@
+{{/* Previous / next links for long lists (12 per page, set in hugo.toml). Param: the paginator. */}}
+{{- $pg := . -}}
+{{- if gt $pg.TotalPages 1 -}}
+<nav class="pagination" aria-label="{{ T "pagination" }}">
+  {{- with $pg.Prev }}<a class="btn btn--secondary" href="{{ .URL }}" rel="prev">{{ T "newer" }}</a>{{ end }}
+  <span class="pagination__status">{{ T "pageOf" (dict "Page" $pg.PageNumber "Total" $pg.TotalPages) }}</span>
+  {{- with $pg.Next }}<a class="btn btn--secondary" href="{{ .URL }}" rel="next">{{ T "older" }}</a>{{ end }}
+</nav>
+{{- end -}}

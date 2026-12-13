@@ -1,0 +1,13 @@
+/* Previous / next under long lists. */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  margin-top: var(--s-7);
+}
+
+.pagination__status {
+  color: var(--muted, var(--color-muted));
+}
