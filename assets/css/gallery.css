@@ -1,0 +1,38 @@
+/* Gallery: a 2/3-column grid, or a sideways strip that snaps photo by photo and starts on
+   the page's left content edge. The strip can be scrolled with the keyboard (it takes focus). */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: var(--r-md);
+}
+
+@media (min-width: 1024px) {
+  .gallery:not(.gallery--strip) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-5);
+  }
+}
+
+.gallery--strip {
+  display: flex;
+  gap: var(--s-4);
+  overflow-x: auto;
+  padding-inline: max(var(--gut), calc((100vw - var(--wrap)) / 2));
+  padding-bottom: var(--s-4);
+  scroll-padding-inline: max(var(--gut), calc((100vw - var(--wrap)) / 2));
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--muted) transparent;
+}
+
+.gallery--strip > li {
+  flex: 0 0 min(80vw, 420px);
+  scroll-snap-align: start;
+}
