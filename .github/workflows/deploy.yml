@@ -1,10 +1,14 @@
-# Builds the site with Hugo and publishes it to GitHub Pages on every push to main.
+# Builds the site with Hugo and publishes it to GitHub Pages on every push to main,
+# and once a night so date-based lists (upcoming / past actions) stay current.
 # Adapted from Hugo's official guide (gohugo.io: Host and deploy > GitHub Pages).
 name: Build and deploy
 
 on:
   push:
     branches: [main]
+  schedule:
+    # 03:00 UTC = 05:00 or 06:00 in Athens.
+    - cron: "0 3 * * *"
   workflow_dispatch:
 
 env:
