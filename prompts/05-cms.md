@@ -1,27 +1,40 @@
-# Prompt 05 — Pages CMS
+# Prompt 05 — Pages CMS for the whole site
 
-Read `CLAUDE.md`, `docs/PLAN.md`, `docs/context/CONTENT_MODEL.md`, `prompts/PROGRESS.md`.
-Fetch and read the current Pages CMS configuration docs (pagescms.org/docs) before writing
-config — don't rely on memory for the `.pages.yml` syntax.
+Read `CLAUDE.md`, `docs/PLAN.md`, `docs/context/CONTENT_MODEL.md`, the current `.pages.yml`,
+the archetypes and `prompts/PROGRESS.md`. Run `git pull` first.
 
 > The commits named below are milestones, not single commits. Split each into
 > small steps as described in CLAUDE.md (usually 5–60 lines per commit).
 
+Before writing config, read the current Pages CMS docs (don't use memory):
+pagescms.org/docs → Configuration overview, Collections and files, Media, Fields
+(string, text, rich-text, image, select, boolean, date, object, block), Collection views.
 
-Commit: `Configure pages cms for editors`
-- `.pages.yml` at the repo root:
-  - `media` pointing at the upload folder chosen in prompt 04 (input + output paths
-    so Hugo and the CMS agree).
-  - One `collection` per content type, fields mirroring the archetypes exactly
-    (same names, same required-ness), labels and descriptions in the editors' language
-    (BRIEF.md), sensible list view (title + date), sorted newest first where dated.
-  - `file` entries for `data/site.yml`, `data/menu.yml`, and the homepage `content/_index.md`.
-  - Rich-text field for bodies; image fields with a required alt text next to them.
-- Cross-check: for every archetype field there's a CMS field and vice versa. List the mapping
-  in the session summary.
+Goal: editors can change everything on the site from Pages CMS, in Greek, without
+seeing code. The CMS must write exactly the front matter / data the templates read.
 
-Then `Add cms field reference` → `docs/guide/` stub (see prompt 08) listing
-each collection and what each field does.
+## Milestones
+1. `Configure media library` — `media` input/output matching the upload folder in PLAN.md.
+   Images only (+ pdf if PLAN needs it), URL-safe renaming.
+2. `Add page builder to CMS` — the `sections` field as a `block` list, one block per
+   section type in the library, field names identical to the partials. Every block has the
+   background and spacing options. Image fields always paired with a required alt text.
+3. One collection per content type, labels and help text in Greek:
+   - Σελίδες (pages, incl. the homepage `content/_index.md` as a file entry)
+   - Δράσεις (actions: event date, category select, cover + alt, summary, body, gallery),
+     list view sorted by date, newest first
+   - ChemExpo (editions)
+   - Ομάδα (team members: team select, role, year, alumni)
+   - Υποστηρικτές (sponsors: group select, logo + alt, url, featured, active)
+4. `Add site settings to CMS` — `data/site.yml` (email, socials, form links, footer text)
+   and `data/menu.yml` (menu items, children) as file entries, in Greek.
+5. Cross-check: for every archetype/template field there is a CMS field and vice versa,
+   and every rich-text field saves Markdown (not HTML). Report the mapping as a table.
+6. Remove anything from the old hello-world `.pages.yml` that no longer matches.
 
-Tell me the steps I need to do by hand at pagescms.org (log in with GitHub, install
-the GitHub app on this repo only, invite editors). Update PROGRESS.md. Don't push.
+Test locally that each archetype still builds with every optional field empty.
+Update `docs/guide/` with a short field reference (Greek) per collection.
+Update PROGRESS.md. Don't push.
+
+End with the steps I must do in the Pages CMS web app to check it (which collection to
+open, what to change, what I should then see after `git pull` + `hugo server`).
