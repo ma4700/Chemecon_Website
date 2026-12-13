@@ -1,0 +1,141 @@
+/* Supporter logos: tiles in a grid, grouped with headings, or a slowly moving strip.
+   The strip moves only with JS on and reduced motion off, pauses on hover, focus or its
+   button, and is otherwise a plain wrapped row. */
+.logo-group + .logo-group {
+  margin-top: var(--s-8);
+}
+
+.logo-group {
+  scroll-margin-top: calc(var(--nav) + var(--s-5));
+}
+
+.logo-group h3 {
+  margin-bottom: var(--s-5);
+}
+
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logo-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 96px;
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--card);
+  text-decoration: none;
+  transition: box-shadow var(--m-out) var(--ease), transform var(--m-out) var(--ease);
+}
+
+.logo-tile img {
+  width: auto;
+  max-width: 100%;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+.logo-tile__name {
+  color: var(--heading);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.logo-tile:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+}
+
+.logo-past {
+  margin-top: var(--s-5);
+}
+
+.logo-past summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.logo-grid--past {
+  margin-top: var(--s-3);
+}
+
+.marquee {
+  overflow: hidden;
+}
+
+.marquee__track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marquee__track li {
+  width: 180px;
+}
+
+.marquee__copy {
+  display: none;
+}
+
+.marquee__toggle {
+  min-height: 44px;
+  margin-top: var(--s-4);
+  padding: 0 var(--s-4);
+  border: 1px solid var(--line, var(--color-line));
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-small);
+  cursor: pointer;
+}
+
+.marquee__toggle[aria-pressed="true"] {
+  background: var(--card);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Gap as a right margin on every item, so the two copies are exactly half the track each. */
+  .js .marquee__track {
+    flex-wrap: nowrap;
+    gap: 0;
+    width: max-content;
+    animation: marquee 60s linear infinite;
+  }
+
+  .js .marquee__track li {
+    flex: none;
+    margin-right: var(--s-4);
+  }
+
+  .js .marquee__copy {
+    display: block;
+  }
+
+  .js .marquee:hover .marquee__track,
+  .js .marquee:focus-within .marquee__track,
+  .js .marquee.is-paused .marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}

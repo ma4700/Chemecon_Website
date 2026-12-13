@@ -31,3 +31,6 @@ participants: Συμμετέχοντες
 editionSite: "Ο ιστότοπος του ChemExpo {{ .Year }}"
 otherEditions: Άλλες διοργανώσεις
 otherMembers: Άλλα μέλη
+logoOf: "Λογότυπο {{ .Name }}"
+pastSupporters: Παλαιότεροι υποστηρικτές
+pauseLogos: Παύση λογοτύπων

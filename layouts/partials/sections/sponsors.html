@@ -1,0 +1,48 @@
+{{/* Supporters' logos, from content/supporters/. Fields: title, intro, groups (names; empty = all,
+     in the order of data/supporters.yml), featured_only, layout (grid / slider).
+     Grid: one block per group with its anchor id, past supporters folded under it.
+     Slider: one moving strip of the active ones (see marquee.js); still under reduced motion. */}}
+{{- $s := .s -}}
+{{- $all := slice }}{{ with site.GetPage "/supporters" }}{{ $all = .Pages }}{{ end -}}
+{{- if $s.featured_only }}{{ $all = where $all "Params.featured" true }}{{ end -}}
+{{- $defs := (hugo.Data.supporters).groups | default slice -}}
+{{- $names := $s.groups | default (apply $defs "index" "." "name") -}}
+{{- $shown := where $all "Params.group" "in" $names -}}
+{{- $active := where $shown "Params.active" "ne" false -}}
+{{- $sorted := sort (sort $active "Params.name") "Weight" -}}
+{{- if $shown -}}
+<div class="wrap">
+  {{ partial "section-head.html" (dict "title" $s.title "intro" $s.intro) }}
+  {{- if eq $s.layout "slider" }}
+    {{- with $sorted }}
+    <div class="marquee" data-marquee>
+      <ul class="marquee__track">
+        {{- range . }}<li>{{ partial "supporter-logo.html" . }}</li>{{ end }}
+        {{- /* A second copy makes the loop seamless; screen readers and Tab skip it. */}}
+        {{- range . }}<li class="marquee__copy" aria-hidden="true" inert>{{ partial "supporter-logo.html" . }}</li>{{ end }}
+      </ul>
+      <button class="marquee__toggle" type="button" aria-pressed="false" hidden>{{ T "pauseLogos" }}</button>
+    </div>
+    {{- end }}
+  {{- else }}
+    {{- range $names }}
+      {{- $name := . -}}
+      {{- $anchor := anchorize . }}{{ range $defs }}{{ if eq .name $name }}{{ $anchor = .anchor }}{{ end }}{{ end -}}
+      {{- $now := where $sorted "Params.group" $name -}}
+      {{- $past := sort (where (where $shown "Params.group" $name) "Params.active" false) "Params.name" -}}
+      {{- if or $now $past }}
+      <div class="logo-group" id="{{ $anchor }}">
+        {{- if gt (len $names) 1 }}<h3>{{ $name }}</h3>{{ end }}
+        {{- with $now }}<ul class="logo-grid">{{ range . }}<li>{{ partial "supporter-logo.html" . }}</li>{{ end }}</ul>{{ end }}
+        {{- with $past }}
+        <details class="logo-past">
+          <summary>{{ T "pastSupporters" }}</summary>
+          <ul class="logo-grid logo-grid--past">{{ range . }}<li>{{ partial "supporter-logo.html" . }}</li>{{ end }}</ul>
+        </details>
+        {{- end }}
+      </div>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+</div>
+{{- end -}}

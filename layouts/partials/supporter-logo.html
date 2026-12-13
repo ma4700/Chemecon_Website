@@ -1,0 +1,17 @@
+{{/* One supporter's logo (or, with no logo yet, their name), linked to their site if there is one.
+     Param: the supporter's page. Alt text is made from the name. */}}
+{{- $p := . -}}
+{{- $name := $p.Params.name | default $p.Title -}}
+{{- $img := "" -}}
+{{- with $p.Params.logo }}{{ with resources.Get (strings.TrimPrefix "/" .) }}{{ $img = .Resize "x128 webp" }}{{ end }}{{ end -}}
+{{- $inner := "" -}}
+{{- if $img -}}
+  {{- $inner = printf `<img src="%s" alt="%s" width="%d" height="64" loading="lazy" decoding="async">` $img.RelPermalink (htmlEscape (T "logoOf" (dict "Name" $name))) (div $img.Width 2) -}}
+{{- else -}}
+  {{- $inner = printf `<span class="logo-tile__name">%s</span>` (htmlEscape $name) -}}
+{{- end -}}
+{{- with $p.Params.url -}}
+<a class="logo-tile" href="{{ . }}" rel="noopener">{{ $inner | safeHTML }}</a>
+{{- else -}}
+<span class="logo-tile">{{ $inner | safeHTML }}</span>
+{{- end -}}
