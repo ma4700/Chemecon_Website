@@ -1,0 +1,49 @@
+/* Values / icons: a grid of short points, each with an icon (or the hexagon mark). 1 column on
+   phones, 2 on tablets, the chosen 2/3/4 on wide screens. Icons are decorative (alt=""). */
+.values {
+  display: grid;
+  gap: var(--s-7) var(--s-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.values__icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--card);
+}
+
+.values__icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.ground-navy .values__icon img,
+.ground-red .values__icon img {
+  filter: invert(1);
+}
+
+.values__title {
+  margin-bottom: var(--s-2);
+}
+
+.values__text {
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .values--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .values--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
