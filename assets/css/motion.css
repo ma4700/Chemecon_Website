@@ -1,0 +1,61 @@
+/* The only motion on the site: the hero's words arrive once on load, and links, buttons and
+   linked photos answer the pointer (in their own files). Everything rests under reduced motion. */
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes enter-settle {
+  from {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] .hero__title,
+  [data-enter] .hero__subtitle,
+  [data-enter] .hero__actions {
+    animation: enter-rise 700ms var(--ease-enter) both;
+  }
+
+  [data-enter] .hero__subtitle { animation-delay: 150ms; }
+  [data-enter] .hero__actions { animation-delay: 300ms; }
+
+  [data-enter] .hero__media img {
+    animation: enter-settle 1100ms var(--ease-enter) both;
+  }
+}
+
+/* A photo that is a link zooms a little inside its frame. */
+.zoom {
+  display: block;
+  overflow: hidden;
+}
+
+.zoom img {
+  transition: transform 400ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .zoom:hover img {
+    transform: scale(1.03);
+    transition-duration: var(--m-image);
+  }
+}
+
+/* Under reduced motion, hover changes still show but happen at once. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --m-in: 1ms;
+    --m-out: 1ms;
+    --m-press: 1ms;
+    --m-card: 1ms;
+    --m-image: 1ms;
+  }
+
+  .zoom:hover img {
+    transform: none;
+  }
+}
