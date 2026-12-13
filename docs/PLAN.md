@@ -330,6 +330,21 @@ link.
 - **The logo strip moves only when the logos overflow the screen**, with a pause button (WCAG 2.2.2).
 - **Links in text** (`/join/`) get the base path through a render hook, so they work under the sub-folder.
 
+### Technical decisions from prompt 05 (Pages CMS)
+- **One `sections` block list** (component in `.pages.yml`, `blockKey: type`) used by every page;
+  each block is named after its partial and lists exactly the fields that partial reads.
+- **Pages are fixed file entries** under «Σελίδες»; a new page also needs a menu link, so a developer adds it.
+- **Category picker**: a reference field stores the category's `key` field (equal to its folder name),
+  since Pages CMS can only store a value from the entry's fields or path.
+- **File names**: actions ask the editor for a file name on creation (it becomes the URL; Greek titles
+  don't make readable ones); ChemExpo uses the year; team and supporters use a timestamp (no URL).
+- **Academic years use a plain hyphen** (2026-27), checked by a pattern; the page shows a dash.
+- **Alt text**: required next to required images and in image lists; optional (with help text)
+  next to optional images; no alt field for decorative images (value icons, video poster, category
+  tiles, supporter logos whose alt comes from the name).
+- **`settings.content.merge: true`** keeps developer keys the forms don't show (`aliases`,
+  `cascade`, `outputs`, `build`, `sample`).
+
 ## 8. Commit plan, prompts 02–09
 
 Each line is roughly one small commit; bigger ones split further when built.

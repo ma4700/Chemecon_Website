@@ -34,7 +34,7 @@ Homepage = `content/_index.md`, same sections field.
 
 ### Action / post (`content/actions/` → `/actions/<slug>/`)
 title*, date* (publish date), categories* (one category key, e.g. `seminars`), cover + cover_alt*, summary*, body (rich text), gallery (image + alt each), external_link, event_date and event_end (optional; while the event date is in the future the action counts as upcoming and shows under "Τι τρέχει τώρα;", after it passes the action moves to past lists on the daily rebuild).
-Categories are `content/categories/<key>/_index.md`: title*, description, tile_image, weight, link (optional: the tile links there instead, as ChemExpo → `/chemexpo/`). Category pages (`/actions/<key>/`) list actions newest first.
+Categories are `content/categories/<key>/_index.md`: key* (same as the folder; the CMS stores it in actions), title*, description, tile_image, weight, link (optional: the tile links there instead, as ChemExpo → `/chemexpo/`). Category pages (`/actions/<key>/`) list actions newest first.
 
 ### Team member (`content/team/<slug>.md`, no page of its own, no feed)
 name*, role*, group* (one of `data/team.yml` groups: General Coordinators, Coordinators, Marketing – Design/Social Media/IT/Videography, Actions, Operations, Fundraising), photo + photo_alt, year* (academic year, e.g. 2026-27), alumni (bool), weight.
