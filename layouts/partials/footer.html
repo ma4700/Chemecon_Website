@@ -23,7 +23,7 @@
     <div class="site-footer__top">
       <div class="site-footer__brand">
         <a class="site-footer__logo" href="{{ site.Home.RelPermalink }}">
-          {{- partial "logo.html" (dict "variant" "white" "alt" $name "height" 40) -}}
+          {{- partial "logo.html" (dict "variant" "white" "alt" $name "height" 40 "lazy" true) -}}
         </a>
         {{- with $s.footer_text }}<p class="site-footer__text">{{ . }}</p>{{ end }}
         {{- with $s.sign_off }}<p class="site-footer__sign-off">{{ . }}</p>{{ end }}

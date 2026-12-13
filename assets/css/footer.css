@@ -22,7 +22,13 @@
 
 .site-footer__logo img {
   width: auto;
-  height: 40px;
+  height: 32px;
+}
+
+@media (min-width: 640px) {
+  .site-footer__logo img {
+    height: 40px;
+  }
 }
 
 .site-footer__text {

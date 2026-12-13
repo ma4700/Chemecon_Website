@@ -1,8 +1,19 @@
 {{/* The Chemecon logo as an image. Params: variant ("color" on light grounds, "white" on
-     navy/red), alt, height (CSS pixels shown; the file is made at twice that for sharp screens). */}}
+     navy/red), alt, height (largest CSS height shown, 40 by default; phones show 32),
+     lazy (true below the fold). Made at 1x and 2x of both heights for sharp screens. */}}
 {{- $variant := .variant | default "color" -}}
-{{- $height := .height | default 44 -}}
+{{- $height := .height | default 40 -}}
 {{- with resources.Get (printf "images/logo/logo-horizontal-%s.png" $variant) -}}
-  {{- $img := .Resize (printf "x%d png" (mul $height 2)) -}}
-  <img src="{{ $img.RelPermalink }}" alt="{{ $.alt }}" width="{{ div $img.Width 2 }}" height="{{ $height }}">
+  {{- $set := slice -}}
+  {{- $orig := . -}}
+  {{- range $h := (slice 32 $height 64 (mul $height 2)) | uniq -}}
+    {{- $r := $orig.Resize (printf "x%d png" $h) -}}
+    {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+  {{- end -}}
+  {{- $main := $orig.Resize (printf "x%d png" $height) -}}
+  {{- $phoneW := div (mul $orig.Width 32) $orig.Height -}}
+  <img src="{{ $main.RelPermalink }}" srcset="{{ delimit $set ", " }}"
+    sizes="(min-width: 640px) {{ $main.Width }}px, {{ $phoneW }}px"
+    alt="{{ $.alt }}" width="{{ $main.Width }}" height="{{ $height }}"
+    {{- if $.lazy }} loading="lazy"{{ end }} decoding="async">
 {{- end -}}
