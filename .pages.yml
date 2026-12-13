@@ -587,6 +587,52 @@ content:
           - { name: alt, component: alt }
       - { name: external_url, label: Ιστότοπος της διοργάνωσης, type: string, description: "Ολόκληρη η διεύθυνση (https://…). Γίνεται κουμπί." }
       - { name: body, component: markdown }
+  # Team members: one file each, no page of their own. The file name is just a timestamp, since
+  # members have no URL. The group list must match data/team.yml.
+  - name: team
+    label: Ομάδα
+    type: collection
+    path: content/team
+    format: yaml-frontmatter
+    exclude: [_index.md]
+    subfolders: false
+    filename: 'member-{year}{month}{day}-{hour}{minute}{second}.md'
+    view:
+      fields: [name, role, group, year, alumni]
+      primary: name
+      sort: [name, year, group]
+      search: [name, role]
+      default: { sort: name, order: asc }
+    fields:
+      - { name: name, label: Όνομα, type: string, required: true, description: Όπως θέλει το μέλος να φαίνεται. Μόνο με τη συγκατάθεσή του. }
+      - { name: role, label: Ρόλος, type: string, required: true, description: "Π.χ. Team Leader." }
+      - name: group
+        label: Ομάδα
+        type: select
+        required: true
+        options:
+          values:
+            - General Coordinators
+            - Coordinators
+            - Marketing – Design
+            - Marketing – Social Media
+            - Marketing – IT
+            - Marketing – Videography
+            - Actions
+            - Operations
+            - Fundraising
+      - { name: photo, label: Φωτογραφία, type: image, description: Χωρίς φωτογραφία φαίνονται τα αρχικά του ονόματος. }
+      - { name: photo_alt, component: alt_optional }
+      - name: year
+        label: Ακαδημαϊκή χρονιά
+        type: string
+        required: true
+        description: "Με παύλα, π.χ. 2026-27. Με αυτήν ομαδοποιούνται οι alumni."
+        pattern:
+          regex: '^[0-9]{4}-[0-9]{2}$'
+          message: "Γράψτε τη χρονιά έτσι: 2026-27."
+      - { name: alumni, label: Alumni, type: boolean, description: Τσεκάρετε όταν το μέλος φύγει από την ομάδα. }
+      - { name: weight, label: Σειρά, type: number, default: 10, description: Μικρότερος αριθμός = πιο πάνω μέσα στην ομάδα. }
   # Action categories: one folder each (content/categories/<key>/_index.md); the folder name is
   # the category's key and its URL (/actions/<key>/).
   - name: categories
