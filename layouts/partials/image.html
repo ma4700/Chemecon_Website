@@ -1,0 +1,26 @@
+{{/* Responsive image from an editor upload. Params: src (as Pages CMS saves it, e.g.
+     "/uploads/photo.jpg", read from assets/uploads/), alt (required; empty = decorative),
+     sizes, fill (optional crop, e.g. "1600x900"), eager (true for the hero), class.
+     Missing or unknown files render nothing, so a section never shows a broken image. */}}
+{{- $src := .src | default "" -}}
+{{- $path := strings.TrimPrefix "/" $src -}}
+{{- with and $path (resources.Get $path) -}}
+  {{- $orig := . -}}
+  {{- if $.fill -}}{{ $orig = .Fill (printf "%s webp q78 Smart" $.fill) }}{{- end -}}
+  {{- $set := slice -}}
+  {{- $fallback := "" -}}
+  {{- range $w := slice 480 800 1200 1600 2000 -}}
+    {{- if le $w $orig.Width -}}
+      {{- $r := $orig.Resize (printf "%dx webp q78" $w) -}}
+      {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $w) -}}
+      {{- if or (not $fallback) (le $w 1200) }}{{ $fallback = $r }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $fallback }}{{ $fallback = $orig.Resize (printf "%dx webp q78" $orig.Width) }}{{ $set = slice (printf "%s %dw" $fallback.RelPermalink $orig.Width) }}{{ end -}}
+  <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $set ", " }}"
+    sizes="{{ $.sizes | default "100vw" }}"
+    width="{{ $orig.Width }}" height="{{ $orig.Height }}"
+    alt="{{ $.alt | default "" }}"
+    {{- with $.class }} class="{{ . }}"{{ end }}
+    {{- if $.eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+{{- end -}}
