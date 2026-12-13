@@ -11,6 +11,57 @@ media:
   categories: [image]
   rename: safe
   maxsize: 10MB
+# Reusable field definitions (pagescms.org/docs/configuration/components). The page builder
+# below is one "sections" block list; every block name is a partial in
+# layouts/partials/sections/ and its fields are the names that partial reads.
+components:
+  background:
+    label: Φόντο
+    type: select
+    description: Το χρώμα της ενότητας. Τα γράμματα αλλάζουν χρώμα μόνα τους.
+    default: white
+    options:
+      values:
+        - { value: white, label: Λευκό }
+        - { value: cream, label: Κρεμ }
+        - { value: grey, label: Γκρι }
+        - { value: lavender, label: Λεβάντα }
+        - { value: navy, label: Μπλε σκούρο }
+        - { value: red, label: Κόκκινο }
+  spacing:
+    label: Απόσταση
+    type: select
+    default: normal
+    options:
+      values:
+        - { value: normal, label: Κανονική }
+        - { value: compact, label: Μικρότερη }
+  anchor:
+    label: Άγκυρα
+    type: string
+    description: Προαιρετικό. Μία λέξη με λατινικά (π.χ. partners), ώστε ένας σύνδεσμος /σελίδα/#partners να πηγαίνει εδώ.
+    pattern:
+      regex: '^[a-z0-9-]*$'
+      message: Μόνο πεζά λατινικά, αριθμοί και παύλες.
+  link:
+    label: Σύνδεσμος κουμπιού
+    type: string
+    description: Σελίδα του site (/join/), άλλο site (https://…), email (mailto:…) ή join-form / partner-form / newsletter για τις φόρμες των Ρυθμίσεων.
+  alt:
+    label: Εναλλακτικό κείμενο
+    type: string
+    required: true
+    description: Τι δείχνει η φωτογραφία, σε μία πρόταση, για όσους δεν τη βλέπουν.
+  alt_optional:
+    label: Εναλλακτικό κείμενο
+    type: string
+    description: Τι δείχνει η φωτογραφία, σε μία πρόταση. Συμπληρώστε το αν ανεβάσετε φωτογραφία.
+  markdown:
+    label: Κείμενο
+    type: rich-text
+    options:
+      # Save Markdown, not HTML: Hugo hides raw HTML in content by default.
+      format: markdown
 content:
   - name: home
     label: Homepage
