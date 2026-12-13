@@ -717,8 +717,7 @@ content:
           - name: email
             label: Email επικοινωνίας
             type: string
-            required: true
-            description: Οι επισκέπτες το πατούν για να σας στείλουν email.
+            description: Οι επισκέπτες το πατούν για να σας στείλουν email. Αν μείνει κενό, δεν εμφανίζεται.
           - name: social
             label: Κοινωνικά δίκτυα
             type: object
