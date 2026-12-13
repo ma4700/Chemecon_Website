@@ -1,0 +1,11 @@
+{{/* ChemExpo editions as cards, newest first. Fields: title, intro, count (empty = all).
+     Renders nothing while there are no editions. */}}
+{{- $s := .s -}}
+{{- $eds := (where site.RegularPages "Section" "chemexpo").ByDate.Reverse -}}
+{{- with $s.count }}{{ $eds = first (int .) $eds }}{{ end -}}
+{{- with $eds -}}
+<div class="wrap">
+  {{ partial "section-head.html" (dict "title" $s.title "intro" $s.intro) }}
+  <ul class="card-grid">{{ range . }}<li>{{ partial "action-card.html" . }}</li>{{ end }}</ul>
+</div>
+{{- end -}}
