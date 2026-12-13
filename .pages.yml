@@ -534,7 +534,7 @@ content:
         type: object
         list: true
         fields:
-          - { name: image, label: Φωτογραφία, type: image, required: true }
+          - { name: image, label: Φωτογραφία, type: image }
           - { name: alt, component: alt }
       - name: external_link
         label: Εξωτερικός σύνδεσμος
@@ -574,7 +574,7 @@ content:
         type: object
         list: true
         fields:
-          - { name: image, label: Φωτογραφία, type: image, required: true }
+          - { name: image, label: Φωτογραφία, type: image }
           - { name: alt, component: alt }
       - { name: external_url, label: Ιστότοπος της διοργάνωσης, type: string, description: "Ολόκληρη η διεύθυνση (https://…). Γίνεται κουμπί." }
       - { name: body, component: markdown }
