@@ -1,10 +1,12 @@
 {{/* Responsive image from an editor upload. Params: src (as Pages CMS saves it, e.g.
      "/uploads/photo.jpg", read from assets/uploads/), alt (required; empty = decorative),
-     sizes, fill (optional crop, e.g. "1600x900"), eager (true for the hero), class.
+     sizes, fill (optional crop, e.g. "1600x900"), eager (true for the hero), class,
+     phone_fill (optional portrait crop for phones under 640px, e.g. "4x5", for the hero).
      Missing or unknown files render nothing, so a section never shows a broken image. */}}
 {{- $src := .src | default "" -}}
 {{- $path := strings.TrimPrefix "/" $src -}}
 {{- with and $path (resources.Get $path) -}}
+  {{- $source := . -}}
   {{- $orig := . -}}
   {{- if $.fill -}}{{ $orig = .Fill (printf "%s webp q78 Smart" $.fill) }}{{- end -}}
   {{- $set := slice -}}
@@ -17,10 +19,25 @@
     {{- end -}}
   {{- end -}}
   {{- if not $fallback }}{{ $fallback = $orig.Resize (printf "%dx webp q78" $orig.Width) }}{{ $set = slice (printf "%s %dw" $fallback.RelPermalink $orig.Width) }}{{ end -}}
+  {{- /* Optional phone crop: same photo, cut to a portrait ratio so a tall phone box isn't
+         filled by blowing up the middle of a wide image. */ -}}
+  {{- $phoneSet := slice -}}
+  {{- with $.phone_fill -}}
+    {{- $ratio := split . "x" -}}
+    {{- range $w := slice 640 960 1280 -}}
+      {{- $h := div (mul $w (int (index $ratio 1))) (int (index $ratio 0)) -}}
+      {{- if and (le $w $source.Width) (le $h $source.Height) -}}
+        {{- $r := $source.Fill (printf "%dx%d webp q78 Smart" $w $h) -}}
+        {{- $phoneSet = $phoneSet | append (printf "%s %dw" $r.RelPermalink $w) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $phoneSet }}<picture><source media="(max-width: 639px)" srcset="{{ delimit $phoneSet ", " }}" sizes="100vw">{{ end -}}
   <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $set ", " }}"
     sizes="{{ $.sizes | default "100vw" }}"
     width="{{ $orig.Width }}" height="{{ $orig.Height }}"
     alt="{{ $.alt | default "" }}"
     {{- with $.class }} class="{{ . }}"{{ end }}
     {{- if $.eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+  {{- if $phoneSet }}</picture>{{ end -}}
 {{- end -}}
