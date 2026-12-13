@@ -13,8 +13,9 @@ social:
   spotify: ""
 # TODO: newsletter signup link, when the team has it.
 newsletter_url: ""
-# TODO: the Google Forms links for membership and for becoming a partner.
-join_form_url: ""
+# Membership form, as linked from the old site's /members/ page.
+join_form_url: https://docs.google.com/forms/d/e/1FAIpQLSdTbh0KcUSMU_Q2ClGXeF4Flzr5Z2sC-g81cF3zPVaaStvbwA/viewform
+# TODO: the Google Form for becoming a partner, when the team has it.
 partner_form_url: ""
 footer_text: Εθελοντικός, μη κερδοσκοπικός σύλλογος φοιτητών Χημικών Μηχανικών του ΕΜΠ.
 sign_off: "#Keep_Reacting"
