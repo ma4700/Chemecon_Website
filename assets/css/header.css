@@ -43,8 +43,10 @@
 }
 
 .site-logo {
-  display: block;
+  display: inline-flex;
   flex-shrink: 0;
+  align-items: center;
+  min-height: 44px;
 }
 
 .site-logo img {

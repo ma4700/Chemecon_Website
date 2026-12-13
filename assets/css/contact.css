@@ -10,6 +10,12 @@
   font-size: var(--t-small);
 }
 
+.contact__email a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .contact__email {
   margin-bottom: var(--s-6);
   font-family: var(--font-heading);

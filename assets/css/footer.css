@@ -14,8 +14,10 @@
 }
 
 .site-footer__logo {
-  display: inline-block;
-  margin-bottom: var(--s-5);
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-bottom: var(--s-4);
 }
 
 .site-footer__logo img {
