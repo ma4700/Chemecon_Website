@@ -1,0 +1,31 @@
+{{/* Two cards side by side ("Τι τρέχει τώρα;"). Fields: title, cards (up to 2: title, text,
+     images (1–4, each image + alt), button_label + button_link). Cards without a title are skipped.
+     (Filling an empty right-hand card from the next upcoming action comes with the actions type.) */}}
+{{- $s := .s -}}
+{{- $cards := first 2 (where ($s.cards | default slice) "title" "!=" nil) -}}
+{{- with $cards -}}
+<div class="wrap">
+  {{ partial "section-head.html" (dict "title" $s.title) }}
+  <div class="two-cards">
+    {{- range . }}
+    <article class="two-cards__card">
+      {{- $imgs := first 4 (where (.images | default slice) "image" "!=" nil) }}
+      {{- with $imgs }}
+      <div class="two-cards__media two-cards__media--{{ len . }}">
+        {{- range . }}
+        {{ partial "image.html" (dict "src" .image "alt" (.alt | default "") "fill" (cond (eq (len $imgs) 1) "1200x750" "800x800") "sizes" "(min-width: 900px) 33vw, 100vw") }}
+        {{- end }}
+      </div>
+      {{- end }}
+      <div class="two-cards__body">
+        <h3>{{ .title }}</h3>
+        {{- with .text }}<p>{{ . }}</p>{{ end }}
+        {{- if and .button_label .button_link }}
+        <p class="two-cards__action"><a class="btn btn--secondary" href="{{ partial "link-url.html" .button_link }}">{{ .button_label }}</a></p>
+        {{- end }}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+</div>
+{{- end -}}
