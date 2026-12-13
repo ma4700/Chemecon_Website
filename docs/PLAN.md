@@ -305,6 +305,17 @@ or card loops. Adapted to our palette, fonts and the page-builder model:
 Still to come from the team (TODO, nothing invented): photos, stickers, SVG logos, the newsletter
 link.
 
+### Technical decisions from prompt 03
+- **Sections** are stored in front matter as `sections:`, each item with `type: <name>`
+  (Pages CMS block field with `blockKey: type`); `type` picks `layouts/partials/sections/<name>.html`.
+- **Uploads** live in `assets/uploads/` so Hugo can resize them. Pages CMS saves paths like
+  `/uploads/photo.jpg` (media `input: assets/uploads`, `output: /uploads`); `partials/image.html`
+  reads them from `assets/`. Placeholders are in `assets/uploads/placeholders/` until real photos arrive.
+- **Images** are served as WebP in several widths with `srcset`; the hero also gets a 4:5 crop for phones.
+- **FAQ answers are shown in full** (no accordion), so they read and search easily.
+- **Style guide** at `/styleguide/` is a draft page: visible only with `hugo server -D`.
+- **CSS** is bundled by `css.Build` from `assets/css/main.css`; JS by `js.Build` from `assets/js/main.js`.
+
 ## 8. Commit plan, prompts 02–09
 
 Each line is roughly one small commit; bigger ones split further when built.
