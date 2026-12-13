@@ -257,6 +257,130 @@ components:
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
+      - name: team
+        label: Ομάδα
+        fields:
+          - { name: title, label: Τίτλος, type: string }
+          - { name: intro, label: Εισαγωγή, type: text }
+          - name: show
+            label: Ποιους δείχνει
+            type: select
+            default: current
+            options:
+              values:
+                - { value: current, label: "Τα τωρινά μέλη, ανά ομάδα" }
+                - { value: alumni, label: "Τους alumni, ανά χρονιά" }
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
+      - name: chemexpo-editions
+        label: Διοργανώσεις ChemExpo
+        fields:
+          - { name: title, label: Τίτλος, type: string }
+          - { name: intro, label: Εισαγωγή, type: text }
+          - name: count
+            label: Πόσες να φαίνονται
+            type: number
+            description: Κενό = όλες, η νεότερη πρώτη.
+            options: { min: 1 }
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
+      - name: cta
+        label: Πρόσκληση (κουμπιά)
+        fields:
+          - { name: title, label: Τίτλος, type: string, required: true }
+          - { name: text, label: Κείμενο, type: text }
+          - { name: button_label, label: Κείμενο κουμπιού, type: string }
+          - { name: button_link, component: link }
+          - { name: button2_label, label: Κείμενο δεύτερου κουμπιού, type: string }
+          - { name: button2_link, component: link, label: Σύνδεσμος δεύτερου κουμπιού }
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
+      - name: video
+        label: Βίντεο
+        fields:
+          - name: url
+            label: Σύνδεσμος βίντεο
+            type: string
+            required: true
+            description: Ο σύνδεσμος από το YouTube ή το Vimeo. Το βίντεο φορτώνει μόνο όταν ο επισκέπτης πατήσει play.
+          - { name: title, label: Τίτλος, type: string }
+          - name: poster
+            label: Εικόνα πριν την αναπαραγωγή
+            type: image
+            description: Προαιρετική. Φαίνεται πίσω από το κουμπί play, οπότε είναι διακοσμητική.
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
+      - name: faq
+        label: Συχνές ερωτήσεις
+        fields:
+          - { name: title, label: Τίτλος, type: string }
+          - name: items
+            label: Ερωτήσεις
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{question}'
+            fields:
+              - { name: question, label: Ερώτηση, type: string, required: true }
+              - { name: answer, component: markdown, label: Απάντηση }
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
+      - name: timeline
+        label: Χρονολόγιο
+        fields:
+          - { name: title, label: Τίτλος, type: string }
+          - name: items
+            label: Σημεία
+            type: object
+            description: Με τη σειρά που θέλετε να φαίνονται.
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{year} {title}'
+            fields:
+              - { name: year, label: Χρονιά, type: string, description: "Π.χ. 2017 ή 2014–2017." }
+              - { name: title, label: Τίτλος, type: string }
+              - { name: text, label: Κείμενο, type: text }
+              - { name: image, label: Φωτογραφία, type: image }
+              - { name: alt, component: alt_optional }
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
+      - name: counters
+        label: Αριθμοί
+        fields:
+          - { name: title, label: Τίτλος, type: string }
+          - name: items
+            label: Αριθμοί
+            type: object
+            description: Ένας αριθμός χωρίς τιμή δεν εμφανίζεται.
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{number} {label}'
+            fields:
+              - { name: number, label: Αριθμός, type: string, description: "Π.χ. 500+." }
+              - { name: label, label: Λεζάντα, type: string }
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
+      - name: contact
+        label: Επικοινωνία
+        fields:
+          - { name: title, label: Τίτλος, type: string }
+          - name: text
+            label: Κείμενο
+            type: text
+            description: Το email και τα κοινωνικά δίκτυα έρχονται από τις Ρυθμίσεις.
+          - { name: background, component: background }
+          - { name: spacing, component: spacing }
+          - { name: anchor, component: anchor }
 content:
   - name: home
     label: Homepage
