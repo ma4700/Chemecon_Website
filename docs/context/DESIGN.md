@@ -28,9 +28,10 @@ NEVER for text: red on navy (1.2), ink on navy/red (≈1.2–1.5), white on lave
 white · cream · grey · lavender · navy (text switches to white) · red (text switches to white). Templates pick text/link colours automatically from the background.
 
 ## Typography
-- Logo uses a slab-serif, typewriter-like face. **Exact font: TBD — ask the design team.**
-- Headings: a slab serif with **Greek support** that echoes the logo (candidates to propose in PLAN.md; must be open-licence and self-hosted).
-- Body: a clean sans with full Greek support.
+- Logo uses a slab-serif, typewriter-like face (exact font unknown; the logo files are used as images).
+- Headings: **Roboto Slab** — a slab serif with Greek support that echoes the logo.
+- Body: **Roboto** — full Greek support.
+- Both open licence, woff2 with Greek + Latin subsets only. (The old site used Poppins for headings, which has no Greek glyphs.)
 - Self-host woff2 in `static/fonts/`. No Google Fonts CDN.
 
 ## Logo files (`assets/logo/`)
