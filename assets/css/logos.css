@@ -1,6 +1,6 @@
 /* Supporter logos: tiles in a grid, grouped with headings, or a slowly moving strip.
-   The strip moves only with JS on and reduced motion off, pauses on hover, focus or its
-   button, and is otherwise a plain wrapped row. */
+   The strip moves only when marquee.js says so (enough logos, reduced motion off), pauses on
+   hover, focus or its button, and is otherwise a plain wrapped row. */
 .logo-group + .logo-group {
   margin-top: var(--s-8);
 }
@@ -113,25 +113,25 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* Gap as a right margin on every item, so the two copies are exactly half the track each. */
-  .js .marquee__track {
+  .marquee.is-moving .marquee__track {
     flex-wrap: nowrap;
     gap: 0;
     width: max-content;
     animation: marquee 60s linear infinite;
   }
 
-  .js .marquee__track li {
+  .marquee.is-moving .marquee__track li {
     flex: none;
     margin-right: var(--s-4);
   }
 
-  .js .marquee__copy {
+  .marquee.is-moving .marquee__copy {
     display: block;
   }
 
-  .js .marquee:hover .marquee__track,
-  .js .marquee:focus-within .marquee__track,
-  .js .marquee.is-paused .marquee__track {
+  .marquee.is-moving:hover .marquee__track,
+  .marquee.is-moving:focus-within .marquee__track,
+  .marquee.is-paused .marquee__track {
     animation-play-state: paused;
   }
 }
