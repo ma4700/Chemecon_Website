@@ -81,9 +81,9 @@ components:
       - name: hero
         label: Hero (μεγάλη φωτογραφία)
         fields:
-          - { name: title, label: Τίτλος, type: string, required: true }
+          - { name: title, label: Τίτλος, type: string, description: Χωρίς τίτλο η ενότητα δεν εμφανίζεται. }
           - { name: subtitle, label: Υπότιτλος, type: string }
-          - { name: image, label: Φωτογραφία, type: image, required: true }
+          - { name: image, label: Φωτογραφία, type: image, description: Χωρίς φωτογραφία τα γράμματα μπαίνουν σε μπλε φόντο. }
           - { name: alt, component: alt }
           - { name: button_label, label: Κείμενο κουμπιού, type: string }
           - { name: button_link, component: link }
@@ -110,7 +110,7 @@ components:
         label: Κείμενο
         fields:
           - { name: title, label: Τίτλος, type: string }
-          - { name: body, component: markdown, required: true }
+          - { name: body, component: markdown, description: Χωρίς κείμενο η ενότητα δεν εμφανίζεται. }
           - name: width
             label: Πλάτος
             type: select
@@ -126,8 +126,8 @@ components:
         label: Κείμενο + εικόνα
         fields:
           - { name: title, label: Τίτλος, type: string }
-          - { name: body, component: markdown, required: true }
-          - { name: image, label: Φωτογραφία, type: image, required: true }
+          - { name: body, component: markdown, description: Χωρίς κείμενο η ενότητα δεν εμφανίζεται. }
+          - { name: image, label: Φωτογραφία, type: image, description: Χωρίς φωτογραφία μένει μόνο το κείμενο. }
           - { name: alt, component: alt }
           - name: image_position
             label: Θέση φωτογραφίας
@@ -163,7 +163,7 @@ components:
                 label: Εικονίδιο
                 type: image
                 description: Προαιρετικό. Χωρίς εικονίδιο μπαίνει το εξάγωνο του Chemecon. Είναι διακοσμητικό, οπότε δεν θέλει εναλλακτικό κείμενο.
-              - { name: title, label: Τίτλος, type: string, required: true }
+              - { name: title, label: Τίτλος, type: string, description: Ένα σημείο χωρίς τίτλο δεν εμφανίζεται. }
               - { name: text, label: Κείμενο, type: text }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
@@ -226,7 +226,7 @@ components:
             type: object
             list: true
             fields:
-              - { name: image, label: Φωτογραφία, type: image, required: true }
+              - { name: image, label: Φωτογραφία, type: image }
               - { name: alt, component: alt }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
@@ -323,7 +323,7 @@ components:
       - name: cta
         label: Πρόσκληση (κουμπιά)
         fields:
-          - { name: title, label: Τίτλος, type: string, required: true }
+          - { name: title, label: Τίτλος, type: string, description: Χωρίς τίτλο η ενότητα δεν εμφανίζεται. }
           - { name: text, label: Κείμενο, type: text }
           - { name: button_label, label: Κείμενο κουμπιού, type: string }
           - { name: button_link, component: link }
@@ -338,8 +338,7 @@ components:
           - name: url
             label: Σύνδεσμος βίντεο
             type: string
-            required: true
-            description: Ο σύνδεσμος από το YouTube ή το Vimeo. Το βίντεο φορτώνει μόνο όταν ο επισκέπτης πατήσει play.
+            description: Ο σύνδεσμος από το YouTube ή το Vimeo. Το βίντεο φορτώνει μόνο όταν ο επισκέπτης πατήσει play. Χωρίς σύνδεσμο η ενότητα δεν εμφανίζεται.
           - { name: title, label: Τίτλος, type: string }
           - name: poster
             label: Εικόνα πριν την αναπαραγωγή
@@ -360,7 +359,7 @@ components:
                 collapsed: true
                 summary: '{question}'
             fields:
-              - { name: question, label: Ερώτηση, type: string, required: true }
+              - { name: question, label: Ερώτηση, type: string, description: Μια ερώτηση χωρίς κείμενο δεν εμφανίζεται. }
               - { name: answer, component: markdown, label: Απάντηση }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
