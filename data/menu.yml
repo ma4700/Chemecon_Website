@@ -1,0 +1,41 @@
+# Main menu, edited in Pages CMS ("Μενού"). Links starting with / are pages of this site.
+items:
+  - label: Το Chemecon
+    link: /about/
+    children:
+      - label: About us
+        link: /about/
+      - label: Συχνές ερωτήσεις
+        link: /about/faq/
+  - label: Δράσεις
+    link: /actions/
+    children:
+      - label: Σεμινάρια
+        link: /actions/seminars/
+      - label: Επισκέψεις
+        link: /actions/visits/
+      - label: Networking Events
+        link: /actions/networking-events/
+      - label: ChemDays
+        link: /actions/chemdays/
+      - label: Podcast
+        link: /actions/podcast/
+  - label: Η ομάδα
+    link: /team/
+  - label: ChemExpo
+    link: /chemexpo/
+  - label: Υποστηρικτές
+    link: /supporters/
+    children:
+      - label: Συνεργάτες
+        link: /supporters/#partners
+      - label: Product Sponsors
+        link: /supporters/#product-sponsors
+      - label: Χορηγοί Επικοινωνίας
+        link: /supporters/#communication-sponsors
+  - label: Επικοινωνία
+    link: /contact/
+# The red button at the end of the menu.
+button:
+  label: Join us
+  link: /join/
