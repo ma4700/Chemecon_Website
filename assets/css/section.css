@@ -1,0 +1,67 @@
+/* The section box every block sits in, and the six grounds editors may pick.
+   Each ground sets the colours its text, links and buttons use (contrast pairs from DESIGN.md). */
+.section {
+  padding-block: var(--section-pad);
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.section--compact {
+  padding-block: var(--section-pad-compact);
+}
+
+.ground-white,
+.ground-cream,
+.ground-grey,
+.ground-lavender {
+  --ink: var(--color-ink);
+  --heading: var(--color-secondary);
+  --link: var(--color-primary);
+  --muted: var(--color-muted);
+  --focus: var(--color-primary);
+  --line: var(--color-line);
+}
+
+.ground-white { --ground: var(--color-bg); --card: var(--color-surface); }
+.ground-cream { --ground: var(--color-cream); --card: var(--color-bg); }
+.ground-grey { --ground: var(--color-surface); --card: var(--color-bg); }
+.ground-lavender { --ground: var(--color-accent); --card: var(--color-bg); }
+
+/* Dark grounds: white text; buttons turn white so they stand out from the ground. */
+.ground-navy,
+.ground-red {
+  --ink: #fff;
+  --heading: #fff;
+  --link: #fff;
+  --focus: #fff;
+  --line: rgb(255 255 255 / 25%);
+  --btn-ink: var(--ground);
+  --btn-bg: #fff;
+  --btn-bg-hover: var(--color-cream);
+  --btn-line: #fff;
+  --btn-tint: rgb(255 255 255 / 12%);
+}
+
+.ground-navy { --ground: var(--color-secondary); --muted: var(--color-accent); --card: rgb(255 255 255 / 8%); }
+.ground-red { --ground: var(--color-primary); --muted: var(--color-cream); --card: rgb(255 255 255 / 10%); }
+
+/* Shared section head: the h2 and an optional intro line. */
+.section__head {
+  max-width: var(--measure);
+  margin-bottom: var(--s-7);
+}
+
+.section__head > :last-child {
+  margin-bottom: 0;
+}
+
+.section__intro {
+  color: var(--muted);
+  font-size: var(--t-lead);
+}
+
+@media (max-width: 639px) {
+  .section__head {
+    margin-bottom: var(--s-6);
+  }
+}

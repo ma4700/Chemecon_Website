@@ -1,0 +1,23 @@
+{{/* Renders a page's "sections" list (front matter, built by editors in Pages CMS).
+     Each item's "type" picks layouts/partials/sections/<type>.html. Every section gets a
+     background (white/cream/grey/lavender/navy/red), spacing (normal/compact) and an optional
+     anchor id. A section whose partial outputs nothing (all fields empty) is skipped. */}}
+{{- $page := . -}}
+{{- $grounds := slice "white" "cream" "grey" "lavender" "navy" "red" -}}
+{{- range $i, $s := .Params.sections -}}
+  {{- $type := $s.type | default "" -}}
+  {{- $tpl := printf "sections/%s.html" $type -}}
+  {{- if and $type (templates.Exists (printf "partials/%s" $tpl)) -}}
+    {{- $inner := partial $tpl (dict "s" $s "page" $page "index" $i) -}}
+    {{- with strings.TrimSpace $inner -}}
+      {{- $bg := $s.background | default "white" -}}
+      {{- if not (in $grounds $bg) }}{{ $bg = "white" }}{{ end -}}
+      {{- $id := "" -}}
+      {{- with $s.anchor }}{{ $id = anchorize . }}{{ end -}}
+      <section class="section section--{{ $type }} ground-{{ $bg }}{{ if eq $s.spacing "compact" }} section--compact{{ end }}"
+        {{- with $id }} id="{{ . }}"{{ end }}>
+        {{ . | safeHTML }}
+      </section>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
