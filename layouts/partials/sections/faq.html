@@ -1,0 +1,17 @@
+{{/* FAQ: every answer shown in full (no accordion), so it reads and searches easily.
+     Fields: title, items (question, answer as rich text). Items without a question are skipped. */}}
+{{- $s := .s -}}
+{{- $items := where ($s.items | default slice) "question" "!=" nil -}}
+{{- with $items -}}
+<div class="wrap faq">
+  {{ partial "section-head.html" (dict "title" $s.title) }}
+  <div class="faq__list">
+    {{- range . }}
+    <div class="faq__item">
+      <h3 class="faq__question">{{ .question }}</h3>
+      {{- with .answer }}<div class="faq__answer prose">{{ $.page.RenderString (dict "display" "block") . }}</div>{{ end }}
+    </div>
+    {{- end }}
+  </div>
+</div>
+{{- end -}}

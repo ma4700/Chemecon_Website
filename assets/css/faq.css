@@ -1,0 +1,22 @@
+/* FAQ: question and answer pairs separated by hairlines; questions sit beside answers on wide screens. */
+.faq__list {
+  border-top: 1px solid var(--line);
+}
+
+.faq__item {
+  display: grid;
+  gap: var(--s-3);
+  padding-block: var(--s-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__question {
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .faq__item {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--s-8);
+  }
+}
