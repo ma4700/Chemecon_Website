@@ -66,12 +66,13 @@
   }
 }
 
-/* Two bands in a row on the same ground read as one, so the gap between them isn't doubled. */
-:is(.section, .page-title).ground-white + .section.ground-white,
-:is(.section, .page-title).ground-cream + .section.ground-cream,
-:is(.section, .page-title).ground-grey + .section.ground-grey,
-:is(.section, .page-title).ground-lavender + .section.ground-lavender,
-:is(.section, .page-title).ground-navy + .section.ground-navy,
-:is(.section, .page-title).ground-red + .section.ground-red {
+/* Two bands in a row on the same ground read as one, so the gap between them isn't doubled.
+   A hero is a photo, not a ground, so the band after it keeps its padding. */
+:is(.section:not(.section--hero), .page-title).ground-white + .section.ground-white,
+:is(.section:not(.section--hero), .page-title).ground-cream + .section.ground-cream,
+:is(.section:not(.section--hero), .page-title).ground-grey + .section.ground-grey,
+:is(.section:not(.section--hero), .page-title).ground-lavender + .section.ground-lavender,
+:is(.section:not(.section--hero), .page-title).ground-navy + .section.ground-navy,
+:is(.section:not(.section--hero), .page-title).ground-red + .section.ground-red {
   padding-top: 0;
 }
