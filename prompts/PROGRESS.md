@@ -8,7 +8,7 @@ The agent updates this at the end of each session (and includes it in its last c
 | 01 | Plan | done | 0a4c14e | |
 | 01b | Decisions | done | e5b8249..145ad71 | Decisions 1–16 in docs/PLAN.md section 7. |
 | 02 | Extend scaffold | done | 482315e..41c7116 | Header, menu and footer read data/site.yml and data/menu.yml (unstyled until 03). Check nested submenus in Pages CMS. |
-| 03 | Design system | todo | | |
+| 03 | Design system | done | 1ac803f..f77c57c | Tokens, fonts, header/menu/footer, 12 section partials, style guide (hugo server -D → /styleguide/). Taste gate OPEN (see session summary). Two-card auto-fill comes with actions in 04. |
 | 04 | Content types | todo | | |
 | 05 | Pages CMS | todo | | |
 | 06 | Migrate WordPress | todo | | |
