@@ -3,3 +3,4 @@
 {{- $href := .Destination -}}
 {{- if strings.HasPrefix $href "/" }}{{ $href = partial "link-url.html" $href }}{{ end -}}
 <a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /* No newline after the link, or it shows as a space before punctuation. */ -}}
