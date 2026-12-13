@@ -1,0 +1,106 @@
+/* Reset, typography, links and focus. Element defaults only; components style themselves. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Anchor jumps (e.g. /supporters/#partners) land below the fixed header. */
+  scroll-padding-top: calc(var(--nav) + var(--s-4));
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--s-4);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: -.01em;
+  color: var(--heading, var(--color-secondary));
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+h1 { font-size: var(--t-h1); font-weight: 800; }
+h2 { font-size: var(--t-h2); }
+h3 { font-size: var(--t-h3); }
+
+p,
+ul,
+ol,
+dl,
+blockquote {
+  margin: 0 0 var(--s-4);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Links in running text: red, with an underline that stays readable on any ground. */
+a {
+  color: var(--link, var(--color-primary));
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+
+/* One focus ring everywhere: visible at once, never animated. */
+:focus-visible {
+  outline: 2px solid var(--focus, var(--color-primary));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* The content column every section shares, so left and right edges line up. */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gut));
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+/* Hidden visually, still read by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
