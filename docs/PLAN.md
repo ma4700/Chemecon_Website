@@ -56,7 +56,7 @@ separate pages: one page is easier to keep in order with 150+ logos.
 | `/chemexpo/` | `/chemexpo/` | same path |
 | `/partners/` | `/supporters/` | alias |
 | `/contact/` | `/contact/` | same path |
-| old post URLs (unknown until the export arrives) | `/actions/<slug>/` | `aliases` written by the import script (prompt 06) |
+| old post URLs (read from the REST API in prompt 06) | `/actions/<slug>/` | `aliases` written by the import script (prompt 06) |
 | "test" page, comment feeds, `/feed/` | — | dropped |
 
 Aliases are Hugo's HTML redirect pages, which work on GitHub Pages and on any server. On the org's
@@ -293,17 +293,17 @@ or card loops. Adapted to our palette, fonts and the page-builder model:
 13. **Domain:** final site at the root of chemecon.org; until then GitHub Pages under
     `/Chemecon_Website/`. All links work in both.
 
-Still to come from the team (TODO, nothing invented): photos, stickers, SVG logos, the WordPress
-export, the newsletter link.
+14. **"Τι τρέχει τώρα;" card:** the two cards stay hand-edited. An empty right card fills itself from
+    the next upcoming item (earliest future event date); with none, it is hidden. The upcoming list
+    underneath leaves out the item shown in the card.
+15. **Old content source:** no WordPress export. Actions come from the old site's public REST API
+    (prompt 06). Team and alumni (name, role, team, year, photo) come only from the public page
+    https://chemecon.org/about/team/; a missing photo gets the hexagon placeholder.
+16. **ChemExpo editions** appear only on `/chemexpo/`; the ChemExpo tile on `/actions/` links there.
+    An edition with a future date counts as upcoming for the homepage card and list.
 
-### New open questions
-1. **"Τι τρέχει τώρα;" on the homepage:** I keep the two hand-edited cards and list upcoming
-   actions (future event date) under them, hidden when there are none. OK, or should the right-hand
-   card fill itself from the next upcoming action instead?
-2. **Alumni photos:** do you have the alumni photo files (they'd come with the WordPress export)?
-   Alumni without a photo get the hexagon placeholder, like current members.
-3. **ChemExpo in action lists:** I plan to show ChemExpo editions only on `/chemexpo/`, with the
-   ChemExpo tile on `/actions/` linking there, not as actions. OK?
+Still to come from the team (TODO, nothing invented): photos, stickers, SVG logos, the newsletter
+link.
 
 ## 8. Commit plan, prompts 02–09
 
@@ -343,9 +343,11 @@ Each line is roughly one small commit; bigger ones split further when built.
 - Add cms field reference (`docs/guide/`) · Update progress
 
 **06 — Migrate**
-- Add wordpress import script · Add import script readme
-- Import pages from old site · Import actions · Import ChemExpo editions · Import sponsors ·
-  Import media library (binary, own commits) · import fixes, one per problem
+- Add WordPress import script (public REST API) · Add import script readme
+- Import actions from old site · Import images from old site (binary, own commit) ·
+  import fixes, one per problem
+- Add team page import (public `/about/team/` page) · Import team and alumni ·
+  Import team photos (binary, own commit)
 - Remove sample entries · Update progress
 
 **07 — Polish**
