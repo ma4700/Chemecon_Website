@@ -1,6 +1,7 @@
 # Build plan — Chemecon website
 
-Status: DRAFT from prompt 01, waiting for the maintainer's answers to section 7.
+Status: agreed. Written in prompt 01, updated with the maintainer's decisions in prompt 01b
+(section 7).
 Sources: `CLAUDE.md`, `docs/context/*.md`, the homepage sketch, the taste skill (2.5.1).
 
 ## 1. Summary
@@ -10,8 +11,9 @@ engineering students at NTUA ("Chemical Engineers Connected", "we have good chem
 replaces a WordPress/Elementor site. It has to do four things, in this order: get students to join
 as members and volunteers, show companies what Chemecon and ChemExpo reach so they become
 sponsors, show the sponsors' logos as a thank-you, and keep "what's happening now" current. The
-site is in Greek (English brand terms kept). It is built with Hugo and our own templates, hosted on
-GitHub Pages for now, with no trackers or cookies. Non-programmer volunteers who change every year
+site is in Greek only (English brand terms kept). It is built with Hugo and our own templates,
+hosted on GitHub Pages under `/Chemecon_Website/` for now and at the root of chemecon.org later,
+with no trackers or cookies. Non-programmer volunteers who change every year
 edit it in Pages CMS: developers build the frame and a **library of sections**, and editors put
 pages together from those sections, fill in actions, team members and sponsors, and never touch
 code, Markdown or Git.
@@ -32,7 +34,6 @@ code, Markdown or Git.
 /supporters/               Υποστηρικτές: all sponsors grouped, "become a partner" call
 /contact/                  Επικοινωνία
 /join/                     Join us: membership, benefits, link to the Google Form
-/privacy/                  Privacy notice (only if the maintainer gives the text, see Q9)
 /404.html
 /sitemap.xml, /robots.txt
 ```
@@ -97,8 +98,12 @@ supporters" list), `weight`.
 `cover` + alt, `gallery`, `external_url`, body (rich text, optional).
 
 ### Site-wide data
-- `data/site.yml`: name, tagline, slogan, email, social links (each: platform, URL; empty = hidden),
-  newsletter URL, join form URL, become-partner form URL, footer text, sign-off (#Keep_Reacting).
+- `data/site.yml`: name, tagline, slogan, email (used as a `mailto:` link; there is no contact
+  form), one URL field per social network (instagram, facebook, twitter, linkedin, youtube,
+  spotify; only instagram is filled at launch, empty ones are not shown), newsletter URL (TODO),
+  join form URL, become-partner form URL, footer text, sign-off (#Keep_Reacting).
+- `i18n/el.yaml`: every fixed interface string the templates print ("Διαβάστε περισσότερα",
+  "Προηγούμενη σελίδα"…), so an English version could be added later without touching templates.
 - `data/menu.yml`: items (label, link, children), the "Join us" button (label, link).
 
 ### Changes to CONTENT_MODEL.md and why
@@ -112,8 +117,8 @@ supporters" list), `weight`.
    spelling can't drift.
 3. **`upcoming` (bool) is replaced by `event_date`.** An action is "upcoming" while its event date
    is in the future. The site rebuilds every night (prompt 02), so finished events drop off by
-   themselves and nobody has to remember to untick a box. (The homepage card "Τι τρέχει τώρα" is
-   still edited by hand; see section 5.)
+   themselves and nobody has to remember to untick a box. On the homepage, "Τι τρέχει τώρα;" keeps
+   its two hand-edited cards and lists the upcoming actions under them (section 5).
 4. **ChemExpo editions get their own pages** (`/chemexpo/<year>/`), because each has a gallery and a
    history worth keeping. `/chemexpo/` lists them. The "ChemExpo" category tile links to
    `/chemexpo/`.
@@ -143,7 +148,7 @@ with nothing filled in renders nothing.
 | 5 | Category tiles | title; items come from the categories collection | show all / pick | **automatic** from categories instead of typed items |
 | 6 | Two cards | two items: title, text, images (1–4) + alt, button label + link | — | + up to 4 images, so the Instagram card can show a few posts |
 | 7 | Gallery | title, images + alt | grid / scrolling strip | — |
-| 8 | Action list | title, source (latest / upcoming / one category), count, "see all" link | cards / compact list | renamed from "Cards"; manual picks dropped (see Q8) |
+| 8 | Action list | title, source (latest / upcoming / past / one category), count, "see all" link | cards / compact list | renamed from "Cards"; hand-picked option dropped |
 | 9 | Sponsors | title, group(s), featured only | slider / grid | — |
 | 10 | Call-to-action band | title, text, button label + link, second button | — | + optional second button (Join / Become partner) |
 | 11 | Video | YouTube/Vimeo URL\*, title, poster image + alt | — | click-to-load; caption replaced by a title (taste rule: no captions under pictures) |
@@ -152,7 +157,7 @@ with nothing filled in renders nothing.
 | 14 | Counters | items: number, label | — | renders only if at least one number is filled (old site showed zeros) |
 | 15 | **Team** | title, show current / alumni | — | **new**: grouped from the team collection |
 | 16 | **ChemExpo editions** | title, count | — | **new**: cards from the editions collection |
-| 17 | **Contact details** | title, text | — | **new**: email, socials, form/mailto from `data/site.yml` |
+| 17 | **Contact details** | title, text | — | **new**: email as a `mailto:` link and the filled-in social links, from `data/site.yml` |
 
 Pages and their sections (default content; editors can reorder, add or remove):
 
@@ -182,13 +187,16 @@ sections above, in that order, each an editable block in `content/_index.md`:
    `/actions/<category>/`. Editable: through the categories collection (image, label, order).
 4. Τι τρέχει τώρα;: two cards side by side (stacked on a phone). Left: "Instagram", 3–4 uploaded
    images + "Follow @chemecon_ntua". Right: the next big thing, e.g. "Coming soon: ChemExpo" with
-   image and button. Editable: every field of both cards; this is the section the guide teaches first.
+   image and button. Under the two cards, a compact list of actions whose event date is still in
+   the future (automatic; hidden when there are none). Editable: every field of both cards; this
+   is the section the guide teaches first.
 5. "We have good chemistry": horizontal photo strip from actions (scroll-snap, no autoplay).
    Editable: images + alt.
 6. Sponsors: CSS marquee of featured logos, pauses on hover/focus, static grid under reduced motion.
    Editable: the `featured` box on each sponsor.
-Footer (from `data/site.yml`): email, social icons, newsletter link, Join us / Become a partner
-links, #Keep_Reacting, legal line.
+Footer (from `data/site.yml`): email (mailto), social icons for the networks that have a URL
+(Instagram only at launch), newsletter link (hidden until the URL exists), Join us / Become a
+partner links, #Keep_Reacting, a copyright line. No privacy link.
 
 **Generic page** (About, FAQ, Join, Contact…): header → optional Hero (half) → the page's sections
 in order → footer. Title and description are always editable; if there's no Hero, a plain title
@@ -206,8 +214,10 @@ summary is optional and disappears when empty.
 **Team** (`/team/`): half hero → short text → current members grouped (General Coordinators
 first, then the others, in the group order of the select field), each a card with photo (or a
 hexagon placeholder with initials if there's no photo), name, role → alumni grouped by academic year,
-newest first, names and roles only, in collapsible year blocks (`<details>`) so ~120 names stay
-short. Editable: the members collection; the page text.
+newest first, each with photo, name and role (as on the old site), smaller cards in collapsible year
+blocks (`<details>`, newest year open) so ~120 people stay manageable. Every person is one entry in
+the members collection, so removing someone is one delete. Editable: the members collection; the
+page text.
 
 **Supporters** (`/supporters/`): intro → one block per group (heading with anchor, logo grid, logos
 greyscale-free, links open the sponsor's site when a URL exists) → "past supporters" per group
@@ -224,10 +234,9 @@ or card loops. Adapted to our palette, fonts and the page-builder model:
   band per page (the taste "dark-band" rhythm) and the footer, red for buttons, links and the Join us
   button only. Lavender is a soft secondary ground and tag colour. (The skill bans violet/lavender;
   DESIGN.md overrides this, and we keep lavender to grounds and tags, never accents or gradients.)
-- **Type.** Headings in **Roboto Slab** (open licence, Greek + Latin, slab like the logo); body in
-  **Commissioner** (open licence, designed by a Greek type designer, full Greek). Both
-  self-hosted woff2, Greek + Latin subsets only. Fallback pair if Q4 picks differently: Noto Serif
-  Display / Noto Sans. To confirm Greek coverage of the actual files in prompt 03. One heading scale,
+- **Type.** Headings in **Roboto Slab** (slab like the logo), body in **Roboto**. Both open licence,
+  self-hosted woff2 with Greek + Latin subsets only. (The old site's Poppins has no Greek glyphs.)
+  Prompt 03 checks the Greek coverage of the actual files. One heading scale,
   clamp()-based, big on the hero ("Chemecon, we have good chemistry" set large is the homepage's
   type moment).
 - **Photographs carry every section** where they exist: the hero is the team photo, the tiles and
@@ -255,49 +264,48 @@ or card loops. Adapted to our palette, fonts and the page-builder model:
   CSS (tokens, one file per component) rather than copying `system.css`, and use the skill's scripts
   (copy-lint, consistency, check, perf, gate) as the finish gate.
 
-## 7. Open questions for the maintainer
+## 7. Decisions (maintainer, prompt 01b)
 
-1. **Second language:** Greek only at launch, or Greek + English? If English, is it the whole site
-   or a few key pages (home, about, ChemExpo, supporters)? This must be decided before prompt 02.
-2. **Editor language:** should the CMS labels, help text and editor guide be in Greek? (I'll assume
-   Greek unless you say otherwise.)
-3. **Contact:** a plain `mailto:info@chemecon.org` button, or a form? If a form, which service
-   (e.g. Formspree, Web3Forms, Basin)? Each sends visitor data to a third party, which means a line
-   in the privacy notice.
-4. **Fonts:** has the design team named the logo font? If not, are Roboto Slab (headings) +
-   Commissioner (body) acceptable?
-5. **URLs I chose; please confirm:** `/join/` (from `/members/`), `/team/` (from `/about/team/`),
-   `/supporters/` (from `/partners/`), `/about/faq/` as its own page, `/actions/podcast/` (from
-   `/podcast/`), `/chemexpo/<year>/` pages. Or would you rather keep old paths exactly
-   (`/members/`, `/about/team/`, `/partners/`, `/podcast/`)?
-6. **Team member data:** are photos and names of current members published only with consent? Is
-   there a consent record? For the ~120 alumni, names only, or not at all?
-7. **Instagram card:** OK as editor-uploaded images + a "Follow" link (no embed), as HOMEPAGE.md
-   suggests?
-8. **Action list section:** OK to drop "manual picks" (lists are by latest / upcoming / category
-   only)? It keeps the CMS simpler. The "Two cards" section covers hand-picked highlights.
-9. **Privacy notice:** do you want a `/privacy/` page? I won't write legal text; if yes, who
-   provides it? (Recommended: the site sets no cookies, but the contact method, team photos and
-   Google Forms links are worth a short notice.)
-10. **Twitter/X:** keep the link or drop it? And the YouTube, Spotify and newsletter URLs, when
-    you have them.
-11. **Supporters menu:** is linking "Συνεργάτες / Product Sponsors / Χορηγοί Επικοινωνίας" to
-    anchors on one `/supporters/` page fine? What happens to the other five groups: shown on the page
-    but not in the menu?
-12. **Upcoming:** OK to replace the "upcoming" checkbox with an event date, as in section 3,
-    change 3?
-13. **Domain:** will the final site live at `chemecon.org` (root)? This affects canonical URLs and
-    when we switch the old WordPress off.
-14. **Uncommitted context files:** `CLAUDE.md`, `docs/context/*`, two prompts, `.gitignore`, the new
-    `HOMEPAGE.md` and the logo/palette/sketch images are changed but not committed. Should I commit
-    them (the images as a separate commit), or will you?
+1. **Language:** Greek only; no multilingual config. Interface strings live in `i18n/el.yaml`
+   so English could be added later.
+2. **Editor language:** Greek for CMS labels, help text and the editor guide.
+3. **Contact:** a `mailto:info@chemecon.org` link (address in `data/site.yml`). No form, no form service.
+4. **Fonts:** Roboto Slab (headings), Roboto (body), self-hosted woff2, Greek + Latin subsets.
+5. **Addresses:** `/join/`, `/team/`, `/supporters/`, `/about/faq/`, `/actions/podcast/`,
+   `/chemexpo/<year>/` confirmed; old paths redirect via Hugo `aliases`.
+6. **Team page:** as on the old site: current members by team with photos; alumni by year with
+   photo, name and role. One entry per person, so removing someone is easy.
+7. **Instagram card:** editor-uploaded images + "Follow @chemecon_ntua" link; no embed.
+8. **Action lists:** latest, upcoming and by category; no hand-picked option. "Two cards"
+   highlights specific things.
+9. **Privacy page:** none for now; no `/privacy/` page or link.
+10. **Social links:** Instagram only (`instagram.com/chemecon_ntua`). The other networks are empty
+    fields in `data/site.yml`; only filled ones are shown.
+11. **Supporters menu:** one `/supporters/` page; the three menu items jump to anchors on it; the
+    other five groups appear on the page only.
+12. **Event date** replaces the "upcoming" checkbox. Future dates show under "Τι τρέχει τώρα;" and
+    in upcoming lists; past ones move to past lists on the daily rebuild.
+13. **Domain:** final site at the root of chemecon.org; until then GitHub Pages under
+    `/Chemecon_Website/`. All links work in both.
+
+Still to come from the team (TODO, nothing invented): photos, stickers, SVG logos, the WordPress
+export, the newsletter link.
+
+### New open questions
+1. **"Τι τρέχει τώρα;" on the homepage:** I keep the two hand-edited cards and list upcoming
+   actions (future event date) under them, hidden when there are none. OK, or should the right-hand
+   card fill itself from the next upcoming action instead?
+2. **Alumni photos:** do you have the alumni photo files (they'd come with the WordPress export)?
+   Alumni without a photo get the hexagon placeholder, like current members.
+3. **ChemExpo in action lists:** I plan to show ChemExpo editions only on `/chemexpo/`, with the
+   ChemExpo tile on `/actions/` linking there, not as actions. OK?
 
 ## 8. Commit plan, prompts 02–09
 
 Each line is roughly one small commit; bigger ones split further when built.
 
 **02 — Scaffold**
-- Set site language and title (+ `Add English language config` only if Q1 says bilingual)
+- Set Greek language and site title · Add Greek interface strings file (`i18n/el.yaml`)
 - Add site settings data file · Add menu data file
 - Read site name from site settings · Render menu from menu data
 - Expose site settings and menu in Pages CMS
@@ -336,10 +344,10 @@ Each line is roughly one small commit; bigger ones split further when built.
 - Remove sample entries · Update progress
 
 **07 — Polish**
-- Add newsletter signup · Add contact section (per Q3) · Add seo and social metadata ·
+- Add newsletter link (when the URL exists) · Add contact section with mailto link · Add seo and social metadata ·
   Add sitemap and robots · Add organisation structured data
 - Accessibility fixes (one per issue) · Preload hero image · Optimise images and css
-- Add privacy page placeholder (if Q9) · taste-gate fixes · Update progress
+- taste-gate fixes · Update progress
 
 **08 — Guides**
 - Write editor guide (one commit per page: login, action, page, menu, images/alt text, footer,
