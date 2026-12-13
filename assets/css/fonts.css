@@ -1,0 +1,25 @@
+/* Self-hosted fonts (static/fonts/, see the README there). One variable file per style
+   covers every weight. Paths are relative to /css/, so they work under a sub-path too. */
+@font-face {
+  font-family: "Roboto Slab";
+  src: url("../fonts/roboto-slab-greek-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto-greek-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto-italic-greek-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
