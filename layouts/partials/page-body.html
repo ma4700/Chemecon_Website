@@ -1,0 +1,18 @@
+{{/* The body of any page: its sections if it has them, otherwise its Markdown text.
+     A page that doesn't start with a hero gets a title band, so it always has one h1. */}}
+{{- $sections := .Params.sections | default slice -}}
+{{- $first := index $sections 0 | default dict -}}
+{{- if ne $first.type "hero" -}}
+<div class="page-title ground-white">
+  <div class="wrap">
+    <h1>{{ .Title }}</h1>
+  </div>
+</div>
+{{- end -}}
+{{- if $sections -}}
+  {{ partial "sections.html" . }}
+{{- else if .Content -}}
+<div class="section ground-white">
+  <div class="wrap prose">{{ .Content }}</div>
+</div>
+{{- end -}}

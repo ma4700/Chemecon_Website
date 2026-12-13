@@ -1,5 +1,4 @@
-{{/* A section or list page: its title and body. */}}
+{{/* A section or list page: rendered by partials/page-body.html (sections, or Markdown text). */}}
 {{ define "main" }}
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
+  {{ partial "page-body.html" . }}
 {{ end }}

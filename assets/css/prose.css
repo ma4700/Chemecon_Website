@@ -1,0 +1,35 @@
+/* Text written by editors (rich text fields and Markdown bodies): readable line length,
+   spacing between paragraphs, lists and headings. */
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose h2,
+.prose h3 {
+  margin-top: var(--s-7);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+}
+
+.prose li + li {
+  margin-top: var(--s-2);
+}
+
+.prose a {
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.prose strong {
+  font-weight: 700;
+}

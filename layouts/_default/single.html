@@ -1,5 +1,4 @@
-{{/* A single page: its title and body. */}}
+{{/* A single page: rendered by partials/page-body.html (sections, or Markdown text). */}}
 {{ define "main" }}
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
+  {{ partial "page-body.html" . }}
 {{ end }}
