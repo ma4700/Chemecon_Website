@@ -638,12 +638,13 @@ content:
       default: { sort: name, order: asc }
     fields:
       - { name: name, label: Όνομα, type: string, required: true, description: Από αυτό γράφεται και το εναλλακτικό κείμενο του λογότυπου. }
-      - { name: logo, label: Λογότυπο, type: image, required: true, description: Κατά προτίμηση PNG με διάφανο φόντο. }
+      - { name: logo, label: Λογότυπο, type: image, description: Κατά προτίμηση PNG με διάφανο φόντο. Χωρίς λογότυπο φαίνεται το όνομα. }
       - { name: url, label: Σύνδεσμος, type: string, description: "Το site τους (https://…). Αν λείπει, το λογότυπο δεν είναι σύνδεσμος." }
       - name: group
         label: Ομάδα
         type: select
         required: true
+        description: "Υποχρεωτικό: χωρίς ομάδα ο υποστηρικτής δεν εμφανίζεται πουθενά."
         options:
           values:
             - Υποστηρικτές
