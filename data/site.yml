@@ -1,0 +1,20 @@
+# Site-wide settings, edited in Pages CMS ("Ρυθμίσεις ιστότοπου").
+# Empty values are simply not shown on the site.
+name: Chemecon
+slogan: Chemical Engineers Connected
+tagline: Από φοιτητές, για φοιτητές
+email: info@chemecon.org
+social:
+  instagram: https://www.instagram.com/chemecon_ntua/
+  facebook: ""
+  twitter: ""
+  linkedin: ""
+  youtube: ""
+  spotify: ""
+# TODO: newsletter signup link, when the team has it.
+newsletter_url: ""
+# TODO: the Google Forms links for membership and for becoming a partner.
+join_form_url: ""
+partner_form_url: ""
+footer_text: Εθελοντικός, μη κερδοσκοπικός σύλλογος φοιτητών Χημικών Μηχανικών του ΕΜΠ.
+sign_off: "#Keep_Reacting"
