@@ -12,7 +12,7 @@ disableKinds = ["taxonomy"]
   category = "categories"
 
 [permalinks.term]
-  categories = "/actions/:slug/"
+  categories = "/actions/:contentbasename/"
 
 [pagination]
   pagerSize = 12
