@@ -1,0 +1,44 @@
+/* A single action page: meta line and title, lead, a wide cover, then the text. */
+.action__head {
+  padding-top: var(--s-8);
+}
+
+.action__head h1 {
+  max-width: 22ch;
+  font-size: clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem);
+}
+
+.action__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  color: var(--color-muted);
+}
+
+.action__meta .tag {
+  text-decoration: none;
+}
+
+.action__lead {
+  max-width: var(--measure);
+  font-size: var(--t-lead);
+}
+
+.action__cover {
+  margin-top: var(--s-6);
+}
+
+.action__cover img {
+  width: 100%;
+  border-radius: var(--r-lg);
+}
+
+.action__link {
+  margin: var(--s-6) 0 0;
+}
+
+.action__head + .section,
+.action__cover + .section {
+  padding-top: var(--s-7);
+}

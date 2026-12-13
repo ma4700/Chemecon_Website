@@ -1,0 +1,52 @@
+{{/* One action: cover, category and date, title, summary as the lead, body, gallery, an
+     optional external link, then three more actions from the same category.
+     Every optional part disappears when empty. */}}
+{{ define "main" }}
+{{- $cat := "" }}{{ with .GetTerms "categories" }}{{ $cat = index . 0 }}{{ end }}
+<article class="action">
+  <header class="action__head ground-white">
+    <div class="wrap">
+      <p class="action__meta">
+        {{- with $cat }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+        <span>{{ partial "event-date.html" . }}</span>
+      </p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.summary }}<p class="action__lead">{{ . }}</p>{{ end }}
+    </div>
+  </header>
+  {{- with .Params.cover }}
+  <div class="wrap action__cover">
+    {{ partial "image.html" (dict "src" . "alt" ($.Params.cover_alt | default "") "fill" "1600x900" "eager" true "sizes" "(min-width: 1280px) 1200px, 100vw") }}
+  </div>
+  {{- end }}
+  {{- if or .Content .Params.external_link }}
+  <div class="section ground-white section--compact">
+    <div class="wrap">
+      {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+      {{- with .Params.external_link }}
+      <p class="action__link"><a class="btn btn--primary" href="{{ partial "link-url.html" . }}">{{ T "moreInfo" }}</a></p>
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+  {{- with where (.Params.gallery | default slice) "image" "!=" nil }}
+  <div class="section ground-white section--compact">
+    <div class="wrap">
+      <h2>{{ T "gallery" }}</h2>
+      <ul class="gallery">{{ range . }}<li>{{ partial "image.html" (dict "src" .image "alt" (.alt | default "") "fill" "1200x900" "sizes" "(min-width: 1024px) 33vw, 50vw") }}</li>{{ end }}</ul>
+    </div>
+  </div>
+  {{- end }}
+</article>
+{{- with $cat }}
+  {{- $more := first 3 (where .Pages "Permalink" "!=" $.Permalink).ByDate.Reverse }}
+  {{- with $more }}
+  <section class="section ground-cream">
+    <div class="wrap">
+      <h2>{{ T "moreIn" (dict "Category" $cat.LinkTitle) }}</h2>
+      <ul class="card-grid">{{ range . }}<li>{{ partial "action-card.html" . }}</li>{{ end }}</ul>
+    </div>
+  </section>
+  {{- end }}
+{{- end }}
+{{ end }}

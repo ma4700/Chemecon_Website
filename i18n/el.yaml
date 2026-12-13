@@ -18,6 +18,8 @@ actions: Δράσεις
 comingUp: Έρχονται σύντομα
 byCategory: Δράσεις ανά κατηγορία
 allActions: Όλες οι δράσεις
+moreInfo: Περισσότερες πληροφορίες
+moreIn: "Περισσότερα: {{ .Category }}"
 pagination: Σελίδες
 newer: Νεότερες
 older: Παλαιότερες
