@@ -1,0 +1,16 @@
+{{/* One team member: square photo (or the hexagon panel with their initials), name, role.
+     Param: the member's page. */}}
+{{- $p := . -}}
+{{- $name := $p.Params.name | default $p.Title -}}
+<li class="member">
+  <div class="member__photo">
+    {{- with $p.Params.photo }}
+      {{- partial "image.html" (dict "src" . "alt" ($p.Params.photo_alt | default "") "fill" "480x480" "sizes" "(min-width: 1024px) 200px, 45vw") -}}
+    {{- else }}
+      {{- $initials := "" }}{{ range first 2 (split $name " ") }}{{ $initials = printf "%s%s" $initials (substr . 0 1) }}{{ end }}
+      <span class="member__initials" aria-hidden="true">{{ $initials }}</span>
+    {{- end }}
+  </div>
+  <p class="member__name">{{ $name }}</p>
+  {{- with $p.Params.role }}<p class="member__role">{{ . }}</p>{{ end }}
+</li>

@@ -1,0 +1,32 @@
+{{/* The team, from content/team/. Fields: title, intro, show (current / alumni).
+     Current: one block per group, in the order of data/team.yml (unknown groups last), members by
+     weight then name. Alumni: one collapsible block per academic year, newest first and open. */}}
+{{- $s := .s -}}
+{{- $team := slice }}{{ with site.GetPage "/team" }}{{ $team = .Pages }}{{ end -}}
+{{- $alumni := eq $s.show "alumni" -}}
+{{- $people := where $team "Params.alumni" (cond $alumni "eq" "ne") true -}}
+{{- with $people -}}
+<div class="wrap">
+  {{ partial "section-head.html" (dict "title" $s.title "intro" $s.intro) }}
+  {{- if $alumni }}
+    {{- range $i, $g := (.GroupByParam "year" "desc") }}
+    <details class="team-year"{{ if eq $i 0 }} open{{ end }}>
+      <summary><h3>{{ $g.Key }}</h3></summary>
+      <ul class="members members--small">{{ range sort (sort $g.Pages "Params.name") "Weight" }}{{ partial "member-card.html" . }}{{ end }}</ul>
+    </details>
+    {{- end }}
+  {{- else }}
+    {{- $order := (hugo.Data.team).groups | default slice -}}
+    {{- $groups := $order -}}
+    {{- range $people }}{{ if not (in $groups .Params.group) }}{{ $groups = $groups | append .Params.group }}{{ end }}{{ end -}}
+    {{- range $groups }}
+      {{- with where $people "Params.group" . }}
+      <div class="team-group">
+        <h3>{{ (index . 0).Params.group | default (T "otherMembers") }}</h3>
+        <ul class="members">{{ range sort (sort . "Params.name") "Weight" }}{{ partial "member-card.html" . }}{{ end }}</ul>
+      </div>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+</div>
+{{- end -}}

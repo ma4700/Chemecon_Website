@@ -30,3 +30,4 @@ where: Πού
 participants: Συμμετέχοντες
 editionSite: "Ο ιστότοπος του ChemExpo {{ .Year }}"
 otherEditions: Άλλες διοργανώσεις
+otherMembers: Άλλα μέλη
