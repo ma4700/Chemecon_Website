@@ -73,7 +73,7 @@ blocks from section 4), `menu` fields handled in `data/menu.yml` (see change 6).
 
 ### Action (`content/actions/<slug>.md` → `/actions/<slug>/`)
 `title`\*, `date`\* (publish date), `event_date` (optional, when it happens), `event_end`
-(optional), `category`\* (pick one from the categories collection), `cover` + `cover_alt`\*,
+(optional), `categories`\* (one key from the categories collection; Hugo reads a taxonomy from its plural key), `cover` + `cover_alt`\*,
 `summary`\*, body (rich text), `gallery` (images, each with alt), `external_link` (optional, for
 example a registration form).
 
@@ -315,6 +315,20 @@ link.
 - **FAQ answers are shown in full** (no accordion), so they read and search easily.
 - **Style guide** at `/styleguide/` is a draft page: visible only with `hugo server -D`.
 - **CSS** is bundled by `css.Build` from `assets/css/main.css`; JS by `js.Build` from `assets/js/main.js`.
+
+### Technical decisions from prompt 04
+- **Group lists in `data/`.** Team groups (`data/team.yml`) and supporter groups with their anchors
+  (`data/supporters.yml`) set the order on the pages; the CMS select fields must list the same names.
+- **Team members and supporters have no feed** (`outputs: [html]`), so a removed person's name doesn't
+  linger in feed readers.
+- **`buildFuture = true`**: a ChemExpo edition's `date` is its first day, and editors expect a saved
+  entry to appear at once.
+- **Named button links**: a button link `join-form`, `partner-form` or `newsletter` uses the address in
+  `data/site.yml`; the button hides while it is empty. The join form URL comes from the old /members/ page.
+- **Category tiles have no alt field**: the label sits right under the picture, so the image is decorative.
+- **Members without a photo** show their initials on a plain panel.
+- **The logo strip moves only when the logos overflow the screen**, with a pause button (WCAG 2.2.2).
+- **Links in text** (`/join/`) get the base path through a render hook, so they work under the sub-folder.
 
 ## 8. Commit plan, prompts 02–09
 
