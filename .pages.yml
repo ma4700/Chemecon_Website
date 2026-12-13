@@ -633,6 +633,43 @@ content:
           message: "Γράψτε τη χρονιά έτσι: 2026-27."
       - { name: alumni, label: Alumni, type: boolean, description: Τσεκάρετε όταν το μέλος φύγει από την ομάδα. }
       - { name: weight, label: Σειρά, type: number, default: 10, description: Μικρότερος αριθμός = πιο πάνω μέσα στην ομάδα. }
+  # Supporters: one file each, no page of their own (timestamp file names). The group list must
+  # match data/supporters.yml, which also holds each group's anchor.
+  - name: supporters
+    label: Υποστηρικτές
+    type: collection
+    path: content/supporters
+    format: yaml-frontmatter
+    exclude: [_index.md]
+    subfolders: false
+    filename: 'supporter-{year}{month}{day}-{hour}{minute}{second}.md'
+    view:
+      fields: [name, group, featured, active]
+      primary: name
+      sort: [name, group]
+      search: [name]
+      default: { sort: name, order: asc }
+    fields:
+      - { name: name, label: Όνομα, type: string, required: true, description: Από αυτό γράφεται και το εναλλακτικό κείμενο του λογότυπου. }
+      - { name: logo, label: Λογότυπο, type: image, required: true, description: Κατά προτίμηση PNG με διάφανο φόντο. }
+      - { name: url, label: Σύνδεσμος, type: string, description: "Το site τους (https://…). Αν λείπει, το λογότυπο δεν είναι σύνδεσμος." }
+      - name: group
+        label: Ομάδα
+        type: select
+        required: true
+        options:
+          values:
+            - Υποστηρικτές
+            - Συνεργάτες
+            - Printed Materials
+            - Product Sponsors
+            - Φορείς
+            - Οργανισμοί
+            - Χορηγοί Εμπειρίας
+            - Χορηγοί Επικοινωνίας
+      - { name: featured, label: Προβεβλημένος, type: boolean, description: Εμφανίζεται στη λωρίδα της αρχικής. }
+      - { name: active, label: Ενεργός, type: boolean, default: true, description: Ξετσεκάρετε όταν δεν μας στηρίζει πια. Περνά στους «Παλαιότερους υποστηρικτές». }
+      - { name: weight, label: Σειρά, type: number, default: 10, description: Μικρότερος αριθμός = πιο μπροστά. }
   # Action categories: one folder each (content/categories/<key>/_index.md); the folder name is
   # the category's key and its URL (/actions/<key>/).
   - name: categories
