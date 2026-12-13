@@ -68,8 +68,9 @@
   font-size: var(--t-h1);
 }
 
+/* Smaller on a half-height hero, but always a step above the page's h2. */
 .hero--half .hero__title {
-  font-size: var(--t-h2);
+  font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
 }
 
 .hero__subtitle {
