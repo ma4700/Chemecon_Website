@@ -6,8 +6,12 @@
   background: var(--color-surface);
 }
 
-.placeholder-mark img {
+/* Two classes, so photo rules in cards and tiles (which stretch their img) don't apply. */
+.placeholder-mark .placeholder-mark__img {
   width: 30%;
   max-width: 80px;
+  height: auto;
+  object-fit: contain;
   opacity: .2;
+  transform: none;
 }
