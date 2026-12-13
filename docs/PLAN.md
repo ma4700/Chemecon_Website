@@ -338,10 +338,16 @@ link.
   since Pages CMS can only store a value from the entry's fields or path.
 - **File names**: actions ask the editor for a file name on creation (it becomes the URL; Greek titles
   don't make readable ones); ChemExpo uses the year; team and supporters use a timestamp (no URL).
-- **Academic years use a plain hyphen** (2026-27), checked by a pattern; the page shows a dash.
-- **Alt text**: required next to required images and in image lists; optional (with help text)
-  next to optional images; no alt field for decorative images (value icons, video poster, category
-  tiles, supporter logos whose alt comes from the name).
+- **Academic years use a plain hyphen** (2026-27); the template also accepts a dash and treats
+  both as one year, and shows a dash.
+- **Required only where the page can't do without**: page title; action title and date; ChemExpo
+  year (the file name) and theme; member and supporter name; supporter group (otherwise shown
+  nowhere); category key and title; site name; menu label and link. Everything else is optional,
+  because every template skips or falls back when a field is empty. Section blocks have no required
+  fields, so a deliberately empty card (the auto-filled "Τι τρέχει τώρα;" one) can be saved.
+- **Alt text is optional**, with help text asking for it when an image is set; an empty alt falls
+  back to the section, card, page or member title. No alt field for decorative images (value
+  icons, video poster, category tiles) or logos (alt made from the name).
 - **`settings.content.merge: true`** keeps developer keys the forms don't show (`aliases`,
   `cascade`, `outputs`, `build`, `sample`).
 
