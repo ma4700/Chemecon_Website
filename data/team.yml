@@ -1,0 +1,12 @@
+# The team groups, in the order the team page shows them. A member's "group" must be one of
+# these names exactly (the CMS offers them as a list). To add a group, add it here and in .pages.yml.
+groups:
+  - General Coordinators
+  - Coordinators
+  - Marketing – Design
+  - Marketing – Social Media
+  - Marketing – IT
+  - Marketing – Videography
+  - Actions
+  - Operations
+  - Fundraising
