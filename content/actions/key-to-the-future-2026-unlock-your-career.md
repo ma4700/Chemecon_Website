@@ -3,7 +3,7 @@ imported: "wordpress"
 title: "Key to the Future 2026: Unlock your career potential with BEST Athens"
 date: "2026-03-15"
 categories: "opportunities"
-cover: "/uploads/actions/unnamed.png"
+cover: "/uploads/actions/unnamed-2026-03.png"
 cover_alt: "Key to the Future 2026: Unlock your career potential with BEST Athens"
 summary: "Το Key To The Future, το εταιρικό event του BEST Athens, πραγματοποιήθηκε με μεγάλη επιτυχία την περσινή χρονιά, προσελκύοντας πλήθος φοιτητών θετικών επιστημών και εκπροσώπων της αγοράς εργασίας."
 aliases:

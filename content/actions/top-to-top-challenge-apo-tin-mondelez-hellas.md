@@ -3,7 +3,7 @@ imported: "wordpress"
 title: "Top to Top Challenge από την Mondelēz Hellas"
 date: "2023-12-11"
 categories: "opportunities"
-cover: "/uploads/actions/unnamed.png"
+cover: "/uploads/actions/unnamed-2023-12.png"
 cover_alt: "Top to Top Challenge από την Mondelēz Hellas"
 summary: "Ο διαγωνισμός Top to Top Challenge ο οποίος διεξάγεται τη Παρασκευή 15 Δεκεμβρίου 2023 δίνει την δυνατότητα σε νέους/ες με ταλέντο και διάθεση να ανακαλύψουν την εταιρεία και τα brands."
 aliases:

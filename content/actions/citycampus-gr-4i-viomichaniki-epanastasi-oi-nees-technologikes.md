@@ -3,7 +3,7 @@ imported: "wordpress"
 title: "Citycampus.gr: 4η Βιομηχανική Επανάσταση | Οι Νέες Τεχνολογικές Τάσεις"
 date: "2019-09-17"
 categories: "opportunities"
-cover: "/uploads/actions/citycampus.png"
+cover: "/uploads/actions/citycampus-2019-02.png"
 cover_alt: "Citycampus.gr: 4η Βιομηχανική Επανάσταση | Οι Νέες Τεχνολογικές Τάσεις"
 summary: "Το 1ο Συνέδριο του Citycampus.gr με θέμα «4η Βιομηχανική Επανάσταση | Οι Νέες Τεχνολογικές Τάσεις» ολοκληρώθηκε με επιτυχία, το Σάββατο 22 Ιουνίου στο Alba Graduate Business School, The American College of Greece!"
 gallery:

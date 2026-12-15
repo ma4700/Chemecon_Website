@@ -3,11 +3,11 @@ imported: "wordpress"
 title: "Η P&G σε προσκαλεί στην ημερίδα Technical Career Event"
 date: "2022-11-14"
 categories: "opportunities"
-cover: "/uploads/actions/unnamed-1.png"
+cover: "/uploads/actions/unnamed-1-2022-11.png"
 cover_alt: "Η P&G σε προσκαλεί στην ημερίδα Technical Career Event"
 summary: "Η P&G, μία κορυφαία παγκόσμια εταιρεία καταναλωτικών αγαθών της οποίας οι μάρκες χαρακτηρίζονται από την καινοτομία, διοργανώνει την ημερίδα “Technical Career Event” την Τετάρτη 14 Δεκεμβρίου 2022 και ώρα 9:00-17:00 στα γραφεία της στην Αθήνα."
 gallery:
-  - image: "/uploads/actions/unnamed.png"
+  - image: "/uploads/actions/unnamed-2022-11.png"
     alt: "Η P&G σε προσκαλεί στην ημερίδα Technical Career Event"
 aliases:
   - "/η-pg-σε-προσκαλεί-στην-ημερίδα-technical-career-event/"
