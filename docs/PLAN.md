@@ -88,7 +88,7 @@ Fundraising), `photo` + `photo_alt`, `year`\* (academic year, e.g. 2026-27), `al
 `weight` (order inside a group).
 
 ### Sponsor (`content/supporters/<slug>.md`, no page of its own)
-`name`\*, `logo`\* (alt is generated from the name), `url`, `group`\* (select: Υποστηρικτές,
+`name`\*, `logo`\* (alt is generated from the name), `website`, `group`\* (select: Υποστηρικτές,
 Συνεργάτες, Printed Materials, Product Sponsors, Φορείς, Οργανισμοί, Χορηγοί Εμπειρίας, Χορηγοί
 Επικοινωνίας), `featured` (bool, homepage slider), `active` (bool; inactive ones go to a "past
 supporters" list), `weight`.

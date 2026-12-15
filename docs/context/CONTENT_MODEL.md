@@ -42,7 +42,7 @@ Team page groups current members by team; alumni by year. (~50 current, ~120 alu
 Photos and names are personal data: only with members' consent; easy to remove.
 
 ### Sponsor (`content/supporters/<slug>.md`, no page of its own, no feed)
-name*, logo* (alt is made from the name), url, group* (one of `data/supporters.yml` groups, each with its anchor: Υποστηρικτές, Συνεργάτες, Printed Materials, Product Sponsors, Φορείς, Οργανισμοί, Χορηγοί Εμπειρίας, Χορηγοί Επικοινωνίας), featured (bool), active (bool), weight.
+name*, logo* (alt is made from the name), website, group* (one of `data/supporters.yml` groups, each with its anchor: Υποστηρικτές, Συνεργάτες, Printed Materials, Product Sponsors, Φορείς, Οργανισμοί, Χορηγοί Εμπειρίας, Χορηγοί Επικοινωνίας), featured (bool), active (bool), weight.
 Supporters page groups by group; homepage slider shows featured ones.
 
 ### ChemExpo editions (`content/chemexpo/<year>.md` → `/chemexpo/<year>/`)

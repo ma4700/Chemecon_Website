@@ -10,7 +10,7 @@
 {{- else -}}
   {{- $inner = printf `<span class="logo-tile__name">%s</span>` (htmlEscape $name) -}}
 {{- end -}}
-{{- with $p.Params.url -}}
+{{- with $p.Params.website -}}
 <a class="logo-tile" href="{{ . }}" rel="noopener">{{ $inner | safeHTML }}</a>
 {{- else -}}
 <span class="logo-tile">{{ $inner | safeHTML }}</span>
