@@ -4,3 +4,4 @@ resources/_gen/
 .DS_Store
 docs/context/assets/old-site/
 .taste-skill/
+__pycache__/
