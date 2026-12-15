@@ -43,6 +43,9 @@ def original_url(url):
     return re.sub(r"-\d+x\d+(\.\w+)$", r"\1", url)
 
 
+SAVED = {}  # file -> the old address it came from, for this run
+
+
 def download_image(url, folder):
     """Save one image under assets/uploads/<folder>/ (once) and return the path content uses,
     e.g. /uploads/actions/poster.jpg. Returns None for files on other sites or that fail."""
@@ -54,6 +57,12 @@ def download_image(url, folder):
     if ext.lower() not in ("jpg", "jpeg", "png", "gif", "webp"):
         return None
     target = UPLOADS / folder / f"{slugify(stem, 12)}.{ext.lower()}"
+    if SAVED.setdefault(target, url) != url:  # another picture has this name: add its upload month
+        month = "-".join(re.findall(r"/uploads/(\d{4})/(\d\d)/", url)[0])
+        target = target.with_stem(f"{target.stem}-{month}")
+        if SAVED.setdefault(target, url) != url:
+            print(f"  two pictures named {target.name}: {url}")
+            return None
     if not target.exists():
         quoted = urllib.parse.quote(url, safe=":/%")
         try:
