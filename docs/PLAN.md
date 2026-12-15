@@ -26,7 +26,7 @@ code, Markdown or Git.
 /about/faq/                Συχνές ερωτήσεις (FAQ)
 /actions/                  Δράσεις: category tiles + latest actions
 /actions/<category>/       one page per category, newest actions first
-    seminars/  visits/  networking-events/  chemdays/  podcast/  (+ any category editors add)
+    seminars/  visits/  networking-events/  chemdays/  podcast/  articles/  opportunities/  (+ any category editors add)
 /actions/<slug>/           one action / post
 /chemexpo/                 ChemExpo: what it is + every edition, newest first
 /chemexpo/<year>/          one edition (theme, date, venue, participants, gallery, link to its site)
@@ -301,6 +301,10 @@ or card loops. Adapted to our palette, fonts and the page-builder model:
     https://chemecon.org/about/team/; a missing photo gets the hexagon placeholder.
 16. **ChemExpo editions** appear only on `/chemexpo/`; the ChemExpo tile on `/actions/` links there.
     An edition with a future date counts as upcoming for the homepage card and list.
+17. **Old posts** (prompt 06): all are imported as actions, with two new categories, Άρθρα
+    (`articles`) and Ευκαιρίες (`opportunities`: job ads, other organisations' events). Old pages
+    about one action are imported too. Posts with people's personal e-mails are left out.
+18. **Supporters** are imported from the public page https://chemecon.org/partners/.
 
 Still to come from the team (TODO, nothing invented): photos, stickers, SVG logos, the newsletter
 link.
