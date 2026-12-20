@@ -14,6 +14,11 @@
   clear: both;
 }
 
+/* Photos from the plain "/" → Image are rounded like the snippet photos. */
+.prose img {
+  border-radius: var(--r-lg);
+}
+
 .rt-image {
   margin-block: var(--s-6);
 }
@@ -49,8 +54,10 @@
 }
 
 @media (min-width: 640px) {
+  /* clear: a second small photo goes below the first, not beside it with text squeezed between. */
   .rt-image--small-left,
   .rt-image--small-right {
+    clear: both;
     width: 16rem;
     max-width: 45%;
     margin-block: var(--s-1) var(--s-4);
