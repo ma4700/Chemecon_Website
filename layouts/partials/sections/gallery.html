@@ -1,7 +1,8 @@
 {{/* Gallery. Fields: title, images (each image + alt), layout ("grid" | "strip": one row
      you scroll sideways, snapping to each photo; no autoplay). */}}
 {{- $s := .s -}}
-{{- $imgs := where ($s.images | default slice) "image" "!=" nil -}}
+{{- $imgs := slice -}}
+{{- range $s.images | default slice }}{{ if partial "image-exists.html" .image }}{{ $imgs = $imgs | append . }}{{ end }}{{ end -}}
 {{- with $imgs -}}
 {{- $strip := eq $s.layout "strip" -}}
 <div class="wrap">

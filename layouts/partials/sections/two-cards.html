@@ -28,7 +28,8 @@
     {{- range . }}
     {{- $card := . }}
     <article class="two-cards__card">
-      {{- $imgs := first 4 (where (.images | default slice) "image" "!=" nil) }}
+      {{- $imgs := slice }}{{ range .images | default slice }}{{ if partial "image-exists.html" .image }}{{ $imgs = $imgs | append . }}{{ end }}{{ end }}
+      {{- $imgs = first 4 $imgs }}
       {{- with $imgs }}
       <div class="two-cards__media two-cards__media--{{ len . }}">
         {{- range . }}

@@ -15,7 +15,7 @@
     <li>
       <a class="tile" href="{{ $href }}">
         <span class="tile__media">
-          {{- with .Params.tile_image }}{{ partial "image.html" (dict "src" . "alt" "" "fill" "600x600" "sizes" "(min-width: 1024px) 180px, 40vw") }}{{ else }}{{ partial "placeholder-mark.html" . }}{{ end -}}
+          {{- if partial "image-exists.html" .Params.tile_image }}{{ partial "image.html" (dict "src" .Params.tile_image "alt" "" "fill" "600x600" "sizes" "(min-width: 1024px) 180px, 40vw") }}{{ else }}{{ partial "placeholder-mark.html" . }}{{ end -}}
         </span>
         <span class="tile__label">{{ .Title }}</span>
       </a>

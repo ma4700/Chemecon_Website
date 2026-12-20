@@ -1,0 +1,4 @@
+{{/* True when an editor's image path points to a real file in assets/ (e.g. "/uploads/a.jpg").
+     Lists and grids use it to leave out a missing picture instead of keeping an empty slot. */}}
+{{- $path := strings.TrimPrefix "/" (. | default "" | string) -}}
+{{- return (and $path (resources.Get $path) | default false | not | not) -}}
