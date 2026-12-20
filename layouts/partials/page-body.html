@@ -2,7 +2,8 @@
      A page that doesn't start with a hero gets a title band, so it always has one h1. */}}
 {{- $sections := .Params.sections | default slice -}}
 {{- $first := index $sections 0 | default dict -}}
-{{- if ne $first.type "hero" -}}
+{{- /* A hero without a title renders nothing, so it doesn't count. */ -}}
+{{- if not (and (eq $first.type "hero") $first.title) -}}
 <div class="page-title ground-white">
   <div class="wrap">
     <h1>{{ .Title }}</h1>
