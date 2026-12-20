@@ -8,9 +8,17 @@
   color: #fff;
 }
 
+/* minmax(0, 1fr) and overflow-wrap let the e-mail and the sign-off wrap when text is
+   enlarged on a phone, instead of pushing the page sideways. */
 .site-footer__top {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-7);
+}
+
+.site-footer a,
+.site-footer__sign-off {
+  overflow-wrap: anywhere;
 }
 
 .site-footer__logo {
@@ -46,6 +54,7 @@
 
 .site-footer__cols {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-6);
 }
 
