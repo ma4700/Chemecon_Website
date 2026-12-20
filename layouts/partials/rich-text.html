@@ -1,0 +1,54 @@
+{{/* Finishes text written in a rich-text field (rendered HTML in, HTML out). Photos uploaded in
+     the text become resized WebP files, and the snippets from .pages.yml (wrappers with an rt-
+     class, saved by Pages CMS as one line of HTML) get working links. Their images and links are
+     HTML, not Markdown, so Hugo's render hooks never see them. */}}
+{{- $html := string . -}}
+{{- /* What the image snippets insert until the editor adds a photo; must match .pages.yml. */ -}}
+{{- $prompt := "Replace this line with a photo: type / and choose Image." -}}
+{{- /* Per image snippet: the largest file needed, the display width (for sizes) and an optional crop. */ -}}
+{{- $kinds := dict
+  "rt-image--small-left" (dict "maxw" 800 "sizes" "(min-width: 640px) 16rem, 45vw")
+  "rt-image--small-right" (dict "maxw" 800 "sizes" "(min-width: 640px) 16rem, 45vw")
+  "rt-image--medium" (dict "maxw" 1200 "sizes" "(min-width: 640px) 30rem, 100vw")
+  "rt-image--full" (dict "maxw" 1600 "sizes" "(min-width: 640px) 62ch, 100vw")
+  "rt-image--pair" (dict "maxw" 800 "fill" "1200x900" "sizes" "(min-width: 640px) 31ch, 50vw") -}}
+{{- $plain := dict "maxw" 1600 "sizes" "(min-width: 640px) 62ch, 100vw" -}}
+
+{{- range findRE `(?s)<(?:div|aside) class="rt-[^"]*">.*?</(?:div|aside)>` $html -}}
+  {{- $old := . -}}
+  {{- $new := replace $old (printf "<p>%s</p>" $prompt) "" -}}
+  {{- $class := "" }}{{ with findRESubmatch `class="([^"]*)"` $old 1 }}{{ $class = index . 0 1 }}{{ end -}}
+  {{- $opts := dict -}}
+  {{- range $k, $v := $kinds }}{{ if in (split $class " ") $k }}{{ $opts = $v }}{{ end }}{{ end -}}
+  {{- /* Links: same rules as the button links in sections (site paths, join-form, …). */ -}}
+  {{- range findRESubmatch `href="([^"]*)"` $new -}}
+    {{- $m := . -}}
+    {{- with partial "link-url.html" (htmlUnescape (index $m 1)) }}{{ $new = replace $new (index $m 0) (printf "href=\"%s\"" (htmlEscape .)) }}{{ end -}}
+  {{- end -}}
+  {{- /* Images: resized for this snippet's width. */ -}}
+  {{- range findRE `<img [^>]*>` $new -}}
+    {{- $tag := . -}}
+    {{- $src := "" }}{{ with findRESubmatch `src="([^"]*)"` $tag 1 }}{{ $src = index . 0 1 }}{{ end -}}
+    {{- $alt := "" }}{{ with findRESubmatch `alt="([^"]*)"` $tag 1 }}{{ $alt = index . 0 1 }}{{ end -}}
+    {{- if hasPrefix $src "/uploads/" -}}
+      {{- $img := partial "image.html" (merge $plain $opts (dict "src" (htmlUnescape $src) "alt" (htmlUnescape $alt))) -}}
+      {{- $new = replace $new $tag (string $img) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- /* An image snippet without a photo (or whose file is gone) would be an empty frame. */ -}}
+  {{- if and (hasPrefix $class "rt-image") (not (in $new "<img")) }}{{ $new = "" }}{{ end -}}
+  {{- $html = replace $html $old $new -}}
+{{- end -}}
+
+{{- /* Photos saved as HTML outside a snippet (e.g. pasted). Markdown photos go through render-image.html. */ -}}
+{{- range findRE `<img [^>]*>` $html -}}
+  {{- $tag := . -}}
+  {{- if not (in $tag "srcset=") -}}
+    {{- $src := "" }}{{ with findRESubmatch `src="([^"]*)"` $tag 1 }}{{ $src = index . 0 1 }}{{ end -}}
+    {{- $alt := "" }}{{ with findRESubmatch `alt="([^"]*)"` $tag 1 }}{{ $alt = index . 0 1 }}{{ end -}}
+    {{- if hasPrefix $src "/uploads/" -}}
+      {{- $html = replace $html $tag (string (partial "image.html" (merge $plain (dict "src" (htmlUnescape $src) "alt" (htmlUnescape $alt))))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $html | safeHTML -}}

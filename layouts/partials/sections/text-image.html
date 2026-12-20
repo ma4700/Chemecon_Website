@@ -5,7 +5,7 @@
 <div class="wrap text-image{{ if eq $s.image_position "left" }} text-image--left{{ end }}">
   <div class="text-image__text">
     {{- with $s.title }}<h2>{{ . }}</h2>{{ end }}
-    <div class="prose">{{ $.page.RenderString (dict "display" "block") . }}</div>
+    <div class="prose">{{ partial "rich-text.html" ($.page.RenderString (dict "display" "block") .) }}</div>
   </div>
   {{- with $s.image }}
   <div class="text-image__media">

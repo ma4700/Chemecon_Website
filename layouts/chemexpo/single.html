@@ -27,7 +27,7 @@
   {{- if or .Content .Params.external_url }}
   <div class="section ground-white section--compact">
     <div class="wrap">
-      {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+      {{- with .Content }}<div class="prose">{{ partial "rich-text.html" . }}</div>{{ end }}
       {{- with .Params.external_url }}
       <p class="action__link"><a class="btn btn--primary" href="{{ . }}">{{ T "editionSite" (dict "Year" $.Params.year) }}</a></p>
       {{- end }}

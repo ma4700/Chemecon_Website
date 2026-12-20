@@ -4,7 +4,7 @@
 <div class="wrap">
   <div class="text-block{{ if eq $s.width "wide" }} text-block--wide{{ end }}">
     {{- with $s.title }}<h2>{{ . }}</h2>{{ end }}
-    <div class="prose">{{ $.page.RenderString (dict "display" "block") . }}</div>
+    <div class="prose">{{ partial "rich-text.html" ($.page.RenderString (dict "display" "block") .) }}</div>
   </div>
 </div>
 {{- end -}}

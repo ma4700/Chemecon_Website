@@ -14,6 +14,6 @@
   {{ partial "sections.html" . }}
 {{- else if .Content -}}
 <div class="section ground-white">
-  <div class="wrap prose">{{ .Content }}</div>
+  <div class="wrap prose">{{ partial "rich-text.html" .Content }}</div>
 </div>
 {{- end -}}
