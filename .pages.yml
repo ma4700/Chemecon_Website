@@ -232,185 +232,185 @@ components:
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: sponsors
-        label: Χορηγοί
+        label: Sponsors
         fields:
-          - { name: title, label: Τίτλος, type: string }
-          - { name: intro, label: Εισαγωγή, type: text }
+          - { name: title, label: Title, type: string }
+          - { name: intro, label: Introduction, type: text }
           - name: groups
-            label: Ομάδες
+            label: Groups
             type: select
-            description: Ποιες ομάδες να φανούν, με αυτή τη σειρά. Κενό = όλες.
+            description: Which groups to show, in this order. Empty = all.
             options:
               multiple: true
               values:
-                - Υποστηρικτές
-                - Συνεργάτες
-                - Printed Materials
-                - Product Sponsors
-                - Φορείς
-                - Οργανισμοί
-                - Χορηγοί Εμπειρίας
-                - Χορηγοί Επικοινωνίας
-          - { name: featured_only, label: Μόνο οι προβεβλημένοι, type: boolean }
+                - { value: Υποστηρικτές, label: Supporters }
+                - { value: Συνεργάτες, label: Partners }
+                - { value: Printed Materials, label: Printed Materials }
+                - { value: Product Sponsors, label: Product Sponsors }
+                - { value: Φορείς, label: Institutions }
+                - { value: Οργανισμοί, label: Organisations }
+                - { value: Χορηγοί Εμπειρίας, label: Experience Sponsors }
+                - { value: Χορηγοί Επικοινωνίας, label: Media Sponsors }
+          - { name: featured_only, label: Featured only, type: boolean }
           - name: layout
-            label: Διάταξη
+            label: Layout
             type: select
             default: grid
             options:
               values:
-                - { value: grid, label: Πλέγμα ανά ομάδα }
-                - { value: slider, label: Κυλιόμενη λωρίδα }
+                - { value: grid, label: Grid by group }
+                - { value: slider, label: Scrolling strip }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: action-list
-        label: Λίστα δράσεων
+        label: Action list
         fields:
-          - { name: title, label: Τίτλος, type: string }
-          - { name: intro, label: Εισαγωγή, type: text }
+          - { name: title, label: Title, type: string }
+          - { name: intro, label: Introduction, type: text }
           - name: source
-            label: Ποιες δράσεις
+            label: Which actions
             type: select
             default: latest
             options:
               values:
-                - { value: latest, label: Οι πιο πρόσφατες }
-                - { value: upcoming, label: Όσες έρχονται (και το ChemExpo) }
-                - { value: past, label: Όσες έγιναν }
-                - { value: category, label: Μιας κατηγορίας }
+                - { value: latest, label: Most recent }
+                - { value: upcoming, label: Upcoming (including ChemExpo) }
+                - { value: past, label: Past }
+                - { value: category, label: From one category }
           - name: category
-            label: Κατηγορία
+            label: Category
             type: reference
-            description: Μόνο αν διαλέξατε «Μιας κατηγορίας».
+            description: Only if you chose "From one category".
             options:
               collection: categories
               value: '{fields.key}'
               label: '{fields.title}'
               search: title
-          - { name: count, label: Πόσες, type: number, default: 6, options: { min: 1 } }
+          - { name: count, label: How many, type: number, default: 6, options: { min: 1 } }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: team
-        label: Ομάδα
+        label: Team
         fields:
-          - { name: title, label: Τίτλος, type: string }
-          - { name: intro, label: Εισαγωγή, type: text }
+          - { name: title, label: Title, type: string }
+          - { name: intro, label: Introduction, type: text }
           - name: show
-            label: Ποιους δείχνει
+            label: Who to show
             type: select
             default: current
             options:
               values:
-                - { value: current, label: "Τα τωρινά μέλη, ανά ομάδα" }
-                - { value: alumni, label: "Τους alumni, ανά χρονιά" }
+                - { value: current, label: "Current members, by team" }
+                - { value: alumni, label: "Alumni, by year" }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: chemexpo-editions
-        label: Διοργανώσεις ChemExpo
+        label: ChemExpo editions
         fields:
-          - { name: title, label: Τίτλος, type: string }
-          - { name: intro, label: Εισαγωγή, type: text }
+          - { name: title, label: Title, type: string }
+          - { name: intro, label: Introduction, type: text }
           - name: count
-            label: Πόσες να φαίνονται
+            label: How many to show
             type: number
-            description: Κενό = όλες, η νεότερη πρώτη.
+            description: Empty = all, newest first.
             options: { min: 1 }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: cta
-        label: Πρόσκληση (κουμπιά)
+        label: Call to action (buttons)
         fields:
-          - { name: title, label: Τίτλος, type: string, description: Χωρίς τίτλο η ενότητα δεν εμφανίζεται. }
-          - { name: text, label: Κείμενο, type: text }
-          - { name: button_label, label: Κείμενο κουμπιού, type: string }
+          - { name: title, label: Title, type: string, description: Without a title the section is not shown. }
+          - { name: text, label: Text, type: text }
+          - { name: button_label, label: Button text, type: string }
           - { name: button_link, component: link }
-          - { name: button2_label, label: Κείμενο δεύτερου κουμπιού, type: string }
-          - { name: button2_link, component: link, label: Σύνδεσμος δεύτερου κουμπιού }
+          - { name: button2_label, label: Second button text, type: string }
+          - { name: button2_link, component: link, label: Second button link }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: video
-        label: Βίντεο
+        label: Video
         fields:
           - name: url
-            label: Σύνδεσμος βίντεο
+            label: Video link
             type: string
-            description: Ο σύνδεσμος από το YouTube ή το Vimeo. Το βίντεο φορτώνει μόνο όταν ο επισκέπτης πατήσει play. Χωρίς σύνδεσμο η ενότητα δεν εμφανίζεται.
-          - { name: title, label: Τίτλος, type: string }
+            description: The link from YouTube or Vimeo. The video only loads when the visitor presses play. Without a link the section is not shown.
+          - { name: title, label: Title, type: string }
           - name: poster
-            label: Εικόνα πριν την αναπαραγωγή
+            label: Image before playback
             type: image
-            description: Προαιρετική. Φαίνεται πίσω από το κουμπί play, οπότε είναι διακοσμητική.
+            description: Optional. Shown behind the play button, so it is decorative.
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: faq
-        label: Συχνές ερωτήσεις
+        label: FAQ
         fields:
-          - { name: title, label: Τίτλος, type: string }
+          - { name: title, label: Title, type: string }
           - name: items
-            label: Ερωτήσεις
+            label: Questions
             type: object
             list:
               collapsible:
                 collapsed: true
                 summary: '{question}'
             fields:
-              - { name: question, label: Ερώτηση, type: string, description: Μια ερώτηση χωρίς κείμενο δεν εμφανίζεται. }
-              - { name: answer, component: markdown, label: Απάντηση }
+              - { name: question, label: Question, type: string, description: A question without text is not shown. }
+              - { name: answer, component: markdown, label: Answer }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: timeline
-        label: Χρονολόγιο
+        label: Timeline
         fields:
-          - { name: title, label: Τίτλος, type: string }
+          - { name: title, label: Title, type: string }
           - name: items
-            label: Σημεία
+            label: Items
             type: object
-            description: Με τη σειρά που θέλετε να φαίνονται.
+            description: In the order you want them shown.
             list:
               collapsible:
                 collapsed: true
                 summary: '{year} {title}'
             fields:
-              - { name: year, label: Χρονιά, type: string, description: "Π.χ. 2017 ή 2014–2017." }
-              - { name: title, label: Τίτλος, type: string }
-              - { name: text, label: Κείμενο, type: text }
-              - { name: image, label: Φωτογραφία, type: image }
+              - { name: year, label: Year, type: string, description: "E.g. 2017 or 2014–2017." }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: image, label: Photo, type: image }
               - { name: alt, component: alt }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: counters
-        label: Αριθμοί
+        label: Numbers
         fields:
-          - { name: title, label: Τίτλος, type: string }
+          - { name: title, label: Title, type: string }
           - name: items
-            label: Αριθμοί
+            label: Numbers
             type: object
-            description: Ένας αριθμός χωρίς τιμή δεν εμφανίζεται.
+            description: A number without a value is not shown.
             list:
               collapsible:
                 collapsed: true
                 summary: '{number} {label}'
             fields:
-              - { name: number, label: Αριθμός, type: string, description: "Π.χ. 500+." }
-              - { name: label, label: Λεζάντα, type: string }
+              - { name: number, label: Number, type: string, description: "E.g. 500+." }
+              - { name: label, label: Caption, type: string }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: contact
-        label: Επικοινωνία
+        label: Contact
         fields:
-          - { name: title, label: Τίτλος, type: string }
+          - { name: title, label: Title, type: string }
           - name: text
-            label: Κείμενο
+            label: Text
             type: text
-            description: Το email και τα κοινωνικά δίκτυα έρχονται από τις Ρυθμίσεις.
+            description: The email and social media links come from Settings.
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
