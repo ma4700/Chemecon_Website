@@ -167,3 +167,48 @@ supporters also the `sponsors` block's `groups` options).
 - The standard (non-extended) build is enough: CSS is plain (css.Build), WebP encoding is built in.
   CLAUDE.md still says "Hugo (extended)".
 - Image processing is cached in `resources/_gen/` (ignored); delete it if images look stale.
+
+## Working with the agent (Claude Code)
+
+- `CLAUDE.md` (repo root): the rules the agent reads every session. Stack, editor-friendliness
+  rules, code style, commit style, what to ask about. Change it when the rules change.
+- `prompts/NN-*.md`: one prompt per build step (00 hello world … 09 pre-launch review).
+  Run one with "Run prompts/NN-….md". `prompts/PROGRESS.md` records status, commit ranges and
+  open items; the agent updates it at the end of each session. It also holds a reusable
+  "fix-up" prompt.
+- **Always `git pull` first:** editors commit to `main` through the CMS, so the local copy goes
+  stale. Every prompt says so.
+- **Push is blocked:** `.claude/settings.json` denies `git push`, `git remote set-url`,
+  `git reset --hard`, `git rebase` (Bash and PowerShell). The agent commits locally; the maintainer
+  reviews `git log` and pushes. Keep it that way.
+- **Design skills:** authority order is `docs/context/DESIGN.md` > taste skill
+  (`design-taste-frontend`, layout and finish gate) > impeccable (critique, audit, polish).
+  Never `/impeccable init` or `/impeccable document`, no live mode, no second DESIGN.md or
+  PRODUCT.md. impeccable is vendored in `.claude/skills/impeccable/` with its agents in
+  `.claude/agents/`. Its design hook is **off** (`.impeccable/config.json` → `hook.enabled: false`);
+  that file also ignores the "overused font: roboto" rule, because Roboto is the brand font.
+- Commit style is part of the documentation: small commits, plain imperative subjects ≤ 50 chars,
+  no prefixes; images and imported content in their own commits.
+- Before every commit: `hugo --gc --minify` with zero warnings.
+
+## Reading the git history
+
+`git log --reverse --oneline`. Commit ranges per prompt are in `prompts/PROGRESS.md`; each prompt
+ends with an "Update progress" commit, and decisions are recorded in `docs/PLAN.md` in commits
+named "Record … decisions".
+
+| Range | What |
+|---|---|
+| 81860d4..983785f | Project notes, CLAUDE.md, hello-world site, deploy workflow, first `.pages.yml` (prompt 00) |
+| 0a4c14e..145ad71 | Build plan, sitemap, decisions (01, 01b) |
+| 482315e..41c7116 | Scaffold: header, menu, footer from `data/` (02) |
+| 1ac803f..f77c57c | Design system: tokens, fonts, section partials, style guide (03) |
+| fd59240..7f3020e | Content types: actions, categories, ChemExpo, team, supporters, pages (04) |
+| 95f2723..dc64b8b | Pages CMS configuration in Greek (05) |
+| acc6337..07e80ad | WordPress import: scripts first, then images and content in separate commits (06) |
+| 38ae132..9fc146f | Links, SEO, accessibility, speed, audit fixes (07) |
+| after e474643 | These notes (08) |
+
+Commits titled "Update … (via Pages CMS)" are editors' saves.
+To see why a line is the way it is: `git log -L <start>,<end>:<file>` or `git blame`, then read
+that commit's body.
