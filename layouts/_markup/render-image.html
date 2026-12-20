@@ -1,0 +1,8 @@
+{{/* Photos inserted in text with the editor's "/" → Image. An upload (/uploads/…) becomes resized
+     WebP files at the text's width; a missing upload shows nothing; any other address stays as written. */}}
+{{- $src := .Destination -}}
+{{- if hasPrefix $src "/uploads/" -}}
+  {{- partial "image.html" (dict "src" $src "alt" .PlainText "maxw" 1600 "sizes" "(min-width: 640px) 62ch, 100vw") -}}
+{{- else -}}
+  <img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}
