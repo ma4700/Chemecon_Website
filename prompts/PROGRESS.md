@@ -12,7 +12,7 @@ The agent updates this at the end of each session (and includes it in its last c
 | 04 | Content types | done | fd59240..7f3020e | Actions + categories, ChemExpo editions, team, supporters; all menu pages and the homepage from sections; 404. Samples marked `sample: true` (prompt 06 replaces them). TODOs: partner form URL, ChemExpo 2026 title, real photos. |
 | 05 | Pages CMS | done | 95f2723..dc64b8b | Media library, one `sections` page builder (17 blocks), pages, actions, categories, ChemExpo, team, supporters, settings + menu, all in Greek. Cross-checked against content, archetypes and partials. Not yet tried in the Pages CMS web app: see the session summary for the steps. |
 | 06 | Migrate WordPress | done | acc6337..07e80ad | 109 actions, 174 people, 240 supporters, from tools/wp-import. Open: consent for names and photos before pushing; 6 posts left out for personal e-mails; about 35 older actions exist only as cards on the old category pages; 3 sample actions kept because nothing replaces them. |
-| 07 | Integrations, SEO, a11y | todo | | |
+| 07 | Integrations, SEO, a11y | done | 38ae132..9fc146f | Links all resolve; SEO head, favicons, robots.txt, Organization data; a11y, speed, impeccable audit/critique and editor stress tests fixed (session summary). Open: which sponsors to feature (homepage slider was removed in the CMS on 14 Dec), partner form + newsletter URLs, two job-post files still on the old WordPress server, ChemExpo 2026 title. |
 | 08 | Guides | todo | | |
 | 09 | Pre-launch review | todo | | |
 
