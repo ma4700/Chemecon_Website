@@ -1,0 +1,104 @@
+/* Snippets editors insert in rich text with "/" (defined in .pages.yml, finished by
+   layouts/partials/rich-text.html): photo layouts, a note box. The button snippet uses the
+   primary button in button.css. Colours come from the section's ground, so all work on any ground. */
+
+/* Floated small photos never stick out under the end of the text. */
+.prose::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.prose h2,
+.prose h3 {
+  clear: both;
+}
+
+.rt-image {
+  margin-block: var(--s-6);
+}
+
+.rt-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-lg);
+}
+
+/* Any text left in a photo snippet reads as its caption. */
+.rt-image p {
+  margin: var(--s-2) 0 0;
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: var(--lh-snug);
+}
+
+.rt-image--medium {
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+/* Small photos: on phones a narrower block on their side; from 640px the text wraps round them. */
+.rt-image--small-left,
+.rt-image--small-right {
+  max-width: 60%;
+}
+
+.rt-image--small-right {
+  margin-inline-start: auto;
+}
+
+@media (min-width: 640px) {
+  .rt-image--small-left,
+  .rt-image--small-right {
+    width: 16rem;
+    max-width: 45%;
+    margin-block: var(--s-1) var(--s-4);
+  }
+
+  .rt-image--small-left {
+    float: left;
+    margin-inline-end: var(--s-5);
+  }
+
+  .rt-image--small-right {
+    float: right;
+    margin-inline-start: var(--s-5);
+  }
+}
+
+/* Two photos side by side, cropped to the same 4:3 shape so their edges line up. */
+.rt-image--pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.rt-image--pair p {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.rt-button {
+  margin-block: var(--s-5);
+}
+
+.rt-button p {
+  margin: 0;
+}
+
+.rt-note {
+  margin-block: var(--s-6);
+  padding: var(--s-5);
+  border-inline-start: 4px solid var(--link);
+  border-radius: var(--r-md);
+  background: var(--card);
+}
+
+.rt-note > :first-child {
+  margin-top: 0;
+}
+
+.rt-note > :last-child {
+  margin-bottom: 0;
+}
