@@ -34,7 +34,7 @@ Facts, not a tutorial. Editor-facing notes (Greek) are in `docs/guide/EDITOR_NOT
 | Path | What |
 |---|---|
 | `hugo.toml` | Config: Greek, `buildFuture = true`, categories taxonomy served at `/actions/<key>/` (taxonomy list page disabled), 12 per page |
-| `.pages.yml` | Pages CMS: media library, the `sections` block list (17 blocks), every collection and settings file, all labels in Greek |
+| `.pages.yml` | Pages CMS: media library, the `sections` block list (17 blocks), every collection and settings file. Labels and help text in English; content stays Greek |
 | `content/_index.md`, `content/about/`, `contact.md`, `join.md` | Pages built from `sections:` front matter |
 | `content/actions/` | Actions (one file each, URL = file name). `_index.md` = the /actions/ page |
 | `content/categories/<key>/_index.md` | Action categories (taxonomy term pages). `chemexpo` has `build.render: never` and a `link` |
@@ -85,7 +85,7 @@ All in one commit (CLAUDE.md: partial + CMS block + guide, together or not at al
    Top comment: what it is and its fields.
 2. `assets/css/<type>.css` (mobile-first, tokens only, no `!important`) and an `@import` in `main.css`.
 3. `.pages.yml` → `components.sections.blocks`: a block whose `name` is exactly `<type>`, field
-   names exactly as the partial reads them, Greek labels and descriptions, and the three shared
+   names exactly as the partial reads them, English labels and descriptions, and the three shared
    fields `{ name: background, component: background }`, `spacing`, `anchor`.
 4. `docs/guide/sections.md` (table row) and `docs/guide/EDITOR_NOTES.md` (section table).
 5. A sample in `content/styleguide.md`; check `/styleguide/` with `hugo server -D`.
@@ -100,9 +100,9 @@ No change is needed in `sections.html`: it finds the partial by name.
    of their own, copy the `cascade` / `outputs` block from `content/team/_index.md`.
 3. Templates: `layouts/<type>/single.html` (and `list.html` if the list isn't built from sections),
    plus a card partial or section partial that lists them.
-4. `.pages.yml`: a `collection` (path, `exclude: [_index.md]`, `filename`, `view`, fields with Greek
+4. `.pages.yml`: a `collection` (path, `exclude: [_index.md]`, `filename`, `view`, fields with English
    labels and help text; required `alt` next to every image) and a `file` entry for the list page
-   under «Σελίδες».
+   under «Pages».
 5. Menu entry in `data/menu.yml` if it needs one.
 6. Guide page in `docs/guide/` and a section in `EDITOR_NOTES.md`, same commit as the field changes.
 7. Read the matching pagescms.org/docs page before writing new `.pages.yml` syntax.
