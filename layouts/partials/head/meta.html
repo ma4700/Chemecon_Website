@@ -1,0 +1,7 @@
+{{/* Description and canonical URL for search engines. The description is the page's own
+     "description", else an action's summary, else the site's footer text, so it is never empty. */}}
+{{- $s := hugo.Data.site | default dict -}}
+{{- $desc := .Description | default .Params.summary | default $s.footer_text | default $s.slogan -}}
+{{- $desc = $desc | plainify | htmlUnescape | strings.TrimSpace | truncate 160 -}}
+{{- with $desc }}<meta name="description" content="{{ . }}">{{ end }}
+{{- if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
