@@ -101,7 +101,8 @@ No change is needed in `sections.html`: it finds the partial by name.
 3. Templates: `layouts/<type>/single.html` (and `list.html` if the list isn't built from sections),
    plus a card partial or section partial that lists them.
 4. `.pages.yml`: a `collection` (path, `exclude: [_index.md]`, `filename`, `view`, fields with English
-   labels and help text; required `alt` next to every image) and a `file` entry for the list page
+   labels and help text; an optional `alt` field next to every non-decorative image, since
+   templates fall back to the title) and a `file` entry for the list page
    under «Pages».
 5. Menu entry in `data/menu.yml` if it needs one.
 6. Guide page in `docs/guide/` and a section in `EDITOR_NOTES.md`, same commit as the field changes.
