@@ -2,8 +2,9 @@
      presses play. Fields: url (YouTube or Vimeo, required), title, poster (decorative, behind the play button).
      Without JavaScript the play button is a plain link to the video. */}}
 {{- $s := .s -}}
-{{- with $s.url -}}
-{{- $url := . -}}
+{{- /* Anything that isn't a web address (a typo, a pasted title) shows nothing, not a dead button. */ -}}
+{{- $url := strings.TrimSpace ($s.url | default "") -}}
+{{- if or (hasPrefix $url "https://") (hasPrefix $url "http://") -}}
 {{- $embed := "" -}}
 {{- with findRESubmatch `(?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/)|youtu\.be/)([\w-]{11})` $url 1 -}}
   {{- $embed = printf "https://www.youtube-nocookie.com/embed/%s?autoplay=1" (index (index . 0) 1) -}}
