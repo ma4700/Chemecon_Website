@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.classList.replace("no-js", "js")</script>
   {{- $name := hugo.Data.site.name | default site.Title }}
-  <title>{{ if .IsHome }}{{ $name }}{{ else }}{{ .Title }} | {{ $name }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ $name }}{{ with hugo.Data.site.slogan }} | {{ . }}{{ end }}{{ else }}{{ .Title }} | {{ $name }}{{ end }}</title>
   {{ partial "head/meta.html" . }}
   {{ partial "head/social.html" . }}
   {{ partial "head/fonts.html" . }}
