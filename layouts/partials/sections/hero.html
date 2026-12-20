@@ -1,6 +1,6 @@
 {{/* Hero. Fields: image + alt, title (required), subtitle, button_label + button_link,
      overlay ("dark": photo dimmed under the words | "none": words on a solid panel),
-     height ("full" | "half"). The first section of a page uses h1, later ones h2.
+     height ("full" | "half"), image_focus (crop anchor and object-position). The first section of a page uses h1, later ones h2.
      Phones get a portrait crop of the photo; tablets a wider file, since the box crops its sides. */}}
 {{- $s := .s -}}
 {{- with $s.title -}}
@@ -8,7 +8,8 @@
 <div class="hero hero--{{ cond (eq $s.height "half") "half" "full" }} hero--{{ $overlay }}" data-enter>
   {{- with $s.image }}
   <div class="hero__media">
-    {{ partial "image.html" (merge (partial "image-opts.html" "hero") (dict "src" . "alt" ($s.alt | default $s.title) "eager" (eq $.index 0))) }}
+    {{- $focus := partial "image-choice.html" (dict "focus" $s.image_focus) }}
+    {{ partial "image.html" (merge (partial "image-opts.html" "hero") $focus (dict "src" . "alt" ($s.alt | default $s.title) "eager" (eq $.index 0))) }}
   </div>
   {{- end }}
   <div class="wrap hero__inner">

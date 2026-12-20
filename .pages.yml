@@ -142,6 +142,7 @@ components:
           - { name: subtitle, label: Subtitle, type: string }
           - { name: image, label: Photo, type: image, description: Without a photo the text sits on a blue background. }
           - { name: alt, component: alt }
+          - { name: image_focus, component: image_focus, description: "Which part of the photo stays in view: the hero fills the screen width, and phones show a tall crop. Empty = chosen automatically." }
           - { name: button_label, label: Button text, type: string }
           - { name: button_link, component: link }
           - name: overlay
