@@ -556,33 +556,33 @@ content:
       sort: [date, year]
       default: { sort: date, order: desc }
     fields:
-      - { name: year, label: Χρονιά, type: number, required: true, description: "Υποχρεωτικό: γίνεται το όνομα του αρχείου και η διεύθυνση /chemexpo/<χρονιά>/." }
-      - { name: title, label: Θέμα, type: string, required: true, description: "Π.χ. Pioneering the Future." }
+      - { name: year, label: Year, type: number, required: true, description: "Required: becomes the file name and the address /chemexpo/<year>/." }
+      - { name: title, label: Theme, type: string, required: true, description: "E.g. Pioneering the Future." }
       - name: date
-        label: Ημερομηνία
+        label: Date
         type: date
-        description: Η πρώτη μέρα. Όσο είναι στο μέλλον, η διοργάνωση φαίνεται στο «Τι τρέχει τώρα;».
+        description: The first day. While it is in the future, the edition appears under "Τι τρέχει τώρα;" on the site.
         options: { format: yyyy-MM-dd }
-      - { name: date_end, label: Τελευταία μέρα, type: date, default: "", description: Μόνο αν κρατά πάνω από μία μέρα., options: { format: yyyy-MM-dd } }
-      - { name: venue, label: Χώρος, type: string }
-      - { name: participants, label: Συμμετέχοντες, type: string, description: "Π.χ. 500+." }
-      - { name: logo, label: Λογότυπο της χρονιάς, type: image }
-      - { name: logo_alt, component: alt, description: "Π.χ. ChemExpo 2027. Αν μείνει κενό, γράφεται «ChemExpo» και η χρονιά." }
-      - { name: cover, label: Εξώφυλλο, type: image }
+      - { name: date_end, label: Last day, type: date, default: "", description: Only if it lasts more than one day., options: { format: yyyy-MM-dd } }
+      - { name: venue, label: Venue, type: string }
+      - { name: participants, label: Participants, type: string, description: "E.g. 500+." }
+      - { name: logo, label: Logo of the year, type: image }
+      - { name: logo_alt, component: alt, description: "E.g. ChemExpo 2027. If left empty, \"ChemExpo\" and the year are used." }
+      - { name: cover, label: Cover image, type: image }
       - { name: cover_alt, component: alt }
       - name: gallery
-        label: Φωτογραφίες
+        label: Photos
         type: object
         list: true
         fields:
-          - { name: image, label: Φωτογραφία, type: image }
+          - { name: image, label: Photo, type: image }
           - { name: alt, component: alt }
-      - { name: external_url, label: Ιστότοπος της διοργάνωσης, type: string, description: "Ολόκληρη η διεύθυνση (https://…). Γίνεται κουμπί." }
+      - { name: external_url, label: Edition website, type: string, description: "The full address (https://…). Becomes a button." }
       - { name: body, component: markdown }
   # Team members: one file each, no page of their own. The file name is just a timestamp, since
   # members have no URL. The group list must match data/team.yml.
   - name: team
-    label: Ομάδα
+    label: Team
     type: collection
     path: content/team
     format: yaml-frontmatter
@@ -596,12 +596,12 @@ content:
       search: [name, role]
       default: { sort: name, order: asc }
     fields:
-      - { name: name, label: Όνομα, type: string, required: true, description: Όπως θέλει το μέλος να φαίνεται. Μόνο με τη συγκατάθεσή του. }
-      - { name: role, label: Ρόλος, type: string, description: "Π.χ. Team Leader." }
+      - { name: name, label: Name, type: string, required: true, description: As the member wants it shown. Only with their consent. }
+      - { name: role, label: Role, type: string, description: "E.g. Team Leader." }
       - name: group
-        label: Ομάδα
+        label: Team group
         type: select
-        description: Χωρίς ομάδα, το μέλος φαίνεται στο «Άλλα μέλη».
+        description: Without a group, the member appears under "Άλλα μέλη" on the site.
         options:
           values:
             - General Coordinators
@@ -613,18 +613,18 @@ content:
             - Actions
             - Operations
             - Fundraising
-      - { name: photo, label: Φωτογραφία, type: image, description: Χωρίς φωτογραφία φαίνονται τα αρχικά του ονόματος. }
+      - { name: photo, label: Photo, type: image, description: "Without a photo, the name's initials are shown." }
       - { name: photo_alt, component: alt }
       - name: year
-        label: Ακαδημαϊκή χρονιά
+        label: Academic year
         type: string
-        description: "Π.χ. 2026-27. Με αυτήν ομαδοποιούνται οι alumni· χωρίς χρονιά πάνε στο «Χωρίς χρονιά»."
-      - { name: alumni, label: Alumni, type: boolean, description: Τσεκάρετε όταν το μέλος φύγει από την ομάδα. }
-      - { name: weight, label: Σειρά, type: number, default: 10, description: Μικρότερος αριθμός = πιο πάνω μέσα στην ομάδα. }
+        description: "E.g. 2026-27. Alumni are grouped by this; without a year they go under \"Χωρίς χρονιά\"."
+      - { name: alumni, label: Alumni, type: boolean, description: Tick when the member leaves the team. }
+      - { name: weight, label: Order, type: number, default: 10, description: Lower number = higher up within the group. }
   # Supporters: one file each, no page of their own (timestamp file names). The group list must
   # match data/supporters.yml, which also holds each group's anchor.
   - name: supporters
-    label: Υποστηρικτές
+    label: Supporters
     type: collection
     path: content/supporters
     format: yaml-frontmatter
@@ -638,27 +638,27 @@ content:
       search: [name]
       default: { sort: name, order: asc }
     fields:
-      - { name: name, label: Όνομα, type: string, required: true, description: Από αυτό γράφεται και το εναλλακτικό κείμενο του λογότυπου. }
-      - { name: logo, label: Λογότυπο, type: image, description: Κατά προτίμηση PNG με διάφανο φόντο. Χωρίς λογότυπο φαίνεται το όνομα. }
-      - { name: website, label: Σύνδεσμος, type: string, description: "Το site τους (https://…). Αν λείπει, το λογότυπο δεν είναι σύνδεσμος." }
+      - { name: name, label: Name, type: string, required: true, description: Also used as the logo's alt text. }
+      - { name: logo, label: Logo, type: image, description: Preferably a PNG with a transparent background. Without a logo the name is shown. }
+      - { name: website, label: Link, type: string, description: "Their website (https://…). If missing, the logo is not a link." }
       - name: group
-        label: Ομάδα
+        label: Group
         type: select
         required: true
-        description: "Υποχρεωτικό: χωρίς ομάδα ο υποστηρικτής δεν εμφανίζεται πουθενά."
+        description: "Required: without a group the supporter is not shown anywhere."
         options:
           values:
-            - Υποστηρικτές
-            - Συνεργάτες
-            - Printed Materials
-            - Product Sponsors
-            - Φορείς
-            - Οργανισμοί
-            - Χορηγοί Εμπειρίας
-            - Χορηγοί Επικοινωνίας
-      - { name: featured, label: Προβεβλημένος, type: boolean, description: Εμφανίζεται στη λωρίδα της αρχικής. }
-      - { name: active, label: Ενεργός, type: boolean, default: true, description: Ξετσεκάρετε όταν δεν μας στηρίζει πια. Περνά στους «Παλαιότερους υποστηρικτές». }
-      - { name: weight, label: Σειρά, type: number, default: 10, description: Μικρότερος αριθμός = πιο μπροστά. }
+            - { value: Υποστηρικτές, label: Supporters }
+            - { value: Συνεργάτες, label: Partners }
+            - { value: Printed Materials, label: Printed Materials }
+            - { value: Product Sponsors, label: Product Sponsors }
+            - { value: Φορείς, label: Institutions }
+            - { value: Οργανισμοί, label: Organisations }
+            - { value: Χορηγοί Εμπειρίας, label: Experience Sponsors }
+            - { value: Χορηγοί Επικοινωνίας, label: Media Sponsors }
+      - { name: featured, label: Featured, type: boolean, description: Shown in the homepage strip. }
+      - { name: active, label: Active, type: boolean, default: true, description: Untick when they no longer support us. They move to "Παλαιότεροι υποστηρικτές" on the site. }
+      - { name: weight, label: Order, type: number, default: 10, description: Lower number = further forward. }
   # Action categories: one folder each (content/categories/<key>/_index.md); the folder name is
   # the category's key and its URL (/actions/<key>/).
   - name: categories
