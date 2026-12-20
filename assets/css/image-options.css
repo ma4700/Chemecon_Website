@@ -1,0 +1,30 @@
+/* The image options editors pick in sections (Size, Focus; see layouts/partials/image-choice.html).
+   Size caps a photo's width inside its place in the layout; Focus also moves the crop that CSS
+   does when a photo covers a box (hero). Shape needs no CSS: the file itself is cropped. */
+.img-size--small {
+  max-width: min(100%, 16rem);
+}
+
+.img-size--medium {
+  max-width: min(100%, 24rem);
+}
+
+.img-size--large {
+  max-width: min(100%, 36rem);
+}
+
+.img-size--full {
+  max-width: 100%;
+}
+
+.img-focus--top {
+  object-position: 50% 0;
+}
+
+.img-focus--center {
+  object-position: 50% 50%;
+}
+
+.img-focus--bottom {
+  object-position: 50% 100%;
+}

@@ -1,0 +1,22 @@
+{{/* Turns an editor's image options (Size, Shape, Focus in .pages.yml) into image.html params.
+     Params: fill (the section's usual crop, e.g. "1200x900", or "" for none), size (small | medium |
+     large | full), shape (original | square | 16x9 | 4x3), focus (top | center | bottom), class.
+     Empty options keep the section's usual crop and smart focus, so old content looks the same. */}}
+{{- $fill := .fill | default "" -}}
+{{- $width := 1200 -}}
+{{- with $fill }}{{ $width = int (index (split . "x") 0) }}{{ end -}}
+{{- $shapes := dict "square" (printf "%dx%d" $width $width) "16x9" (printf "%dx%d" $width (div (mul $width 9) 16)) "4x3" (printf "%dx%d" $width (div (mul $width 3) 4)) "original" "" -}}
+{{- if isset $shapes (.shape | default "") }}{{ $fill = index $shapes .shape }}{{ end -}}
+{{- $out := dict "fill" $fill -}}
+{{- $classes := slice -}}
+{{- with .class }}{{ $classes = $classes | append . }}{{ end -}}
+{{- with index (dict "top" "Top" "center" "Center" "bottom" "Bottom") (.focus | default "") -}}
+  {{- $out = merge $out (dict "anchor" .) -}}
+  {{- $classes = $classes | append (printf "img-focus--%s" (lower .)) -}}
+{{- end -}}
+{{- with index (dict "small" 800 "medium" 1200 "large" 1600 "full" 2000) (.size | default "") -}}
+  {{- $out = merge $out (dict "maxw" .) -}}
+  {{- $classes = $classes | append (printf "img-size--%s" $.size) -}}
+{{- end -}}
+{{- with $classes }}{{ $out = merge $out (dict "class" (delimit . " ")) }}{{ end -}}
+{{- return $out -}}
