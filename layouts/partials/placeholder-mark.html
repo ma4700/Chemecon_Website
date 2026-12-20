@@ -1,5 +1,6 @@
 {{/* Shown where an optional photo is missing (an action without a cover, a member without a
      photo): a flat panel with the real hexagon mark, faint and decorative. */}}
-{{- with resources.Get "images/logo/mark-hexagon-black.png" -}}{{- with .Resize "160x webp" -}}
-<span class="placeholder-mark" aria-hidden="true"><img class="placeholder-mark__img" src="{{ .RelPermalink }}" alt="" width="80" height="{{ div .Height 2 }}" loading="lazy" decoding="async"></span>
-{{- end -}}{{- end -}}
+{{- with resources.Get "images/logo/mark-hexagon-black.png" -}}
+{{- $x1 := .Resize "80x webp" }}{{ $x2 := .Resize "160x webp" -}}
+<span class="placeholder-mark" aria-hidden="true"><img class="placeholder-mark__img" src="{{ $x2.RelPermalink }}" srcset="{{ $x1.RelPermalink }} 1x, {{ $x2.RelPermalink }} 2x" alt="" width="80" height="{{ div $x2.Height 2 }}" loading="lazy" decoding="async"></span>
+{{- end -}}

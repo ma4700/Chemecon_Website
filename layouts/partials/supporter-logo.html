@@ -3,10 +3,11 @@
 {{- $p := . -}}
 {{- $name := $p.Params.name | default $p.Title -}}
 {{- $img := "" -}}
-{{- with $p.Params.logo }}{{ with resources.Get (strings.TrimPrefix "/" .) }}{{ $img = .Resize "x128 webp" }}{{ end }}{{ end -}}
+{{- $img1x := "" -}}
+{{- with $p.Params.logo }}{{ with resources.Get (strings.TrimPrefix "/" .) }}{{ $img = .Resize "x128 webp" }}{{ $img1x = .Resize "x64 webp" }}{{ end }}{{ end -}}
 {{- $inner := "" -}}
 {{- if $img -}}
-  {{- $inner = printf `<img src="%s" alt="%s" width="%d" height="64" loading="lazy" decoding="async">` $img.RelPermalink (htmlEscape (T "logoOf" (dict "Name" $name))) (div $img.Width 2) -}}
+  {{- $inner = printf `<img src="%s" srcset="%s 1x, %s 2x" alt="%s" width="%d" height="64" loading="lazy" decoding="async">` $img.RelPermalink $img1x.RelPermalink $img.RelPermalink (htmlEscape (T "logoOf" (dict "Name" $name))) (div $img.Width 2) -}}
 {{- else -}}
   {{- $inner = printf `<span class="logo-tile__name">%s</span>` (htmlEscape $name) -}}
 {{- end -}}
