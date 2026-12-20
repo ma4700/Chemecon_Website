@@ -1,6 +1,8 @@
-/* The one button pair: .btn--primary (filled red) and .btn--secondary (outline).
+/* The one button pair: .btn--primary (filled red) and .btn--secondary (outline). The "Button link"
+   snippet in rich text (.rt-button a) is a primary button the editor can't add a class to.
    On navy and red grounds the section sets --btn-* so the colours stay readable. */
-.btn {
+.btn,
+.rt-button a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -25,7 +27,8 @@
     transform var(--m-out) var(--ease);
 }
 
-.btn--primary {
+.btn--primary,
+.rt-button a {
   background: var(--btn-bg, var(--color-primary));
   color: var(--btn-ink, #fff);
 }
@@ -37,12 +40,14 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn:hover {
+  .btn:hover,
+  .rt-button a:hover {
     transform: translateY(-1px);
     transition-duration: var(--m-in);
   }
 
-  .btn--primary:hover {
+  .btn--primary:hover,
+  .rt-button a:hover {
     background: var(--btn-bg-hover, var(--color-primary-hover));
   }
 
@@ -51,7 +56,8 @@
   }
 }
 
-.btn:active {
+.btn:active,
+.rt-button a:active {
   transform: translateY(1px) scale(.985);
   transition-duration: var(--m-press);
 }
