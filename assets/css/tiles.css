@@ -43,7 +43,10 @@
   transition: transform 400ms var(--ease);
 }
 
+/* Capped at the tile's width so a long category name wraps instead of running into its neighbours. */
 .tile__label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-family: var(--font-heading);
   font-size: 1.125rem;
   font-weight: 700;

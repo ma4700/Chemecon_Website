@@ -43,6 +43,8 @@
 }
 
 .logo-tile__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--heading);
   font-family: var(--font-heading);
   font-weight: 700;
