@@ -117,7 +117,7 @@ Delete)· το περιεχόμενο του site μένει ελληνικό. �
 | Call to action (buttons) | Title, Text, 2 κουμπιά (Button text + Button link, Second button text + Second button link) | το 2ο κουμπί είναι περίγραμμα | έχει Title |
 | Video | Video link, Title, Image before playback | YouTube ή Vimeo· φορτώνει μόνο με το play | ο σύνδεσμος ξεκινά με `http(s)://` |
 | FAQ | Title, Questions (Question, Answer) | όλες οι απαντήσεις ανοιχτές | μία ερώτηση έχει κείμενο |
-| Timeline | Title, Items (Year, Title, Text, Photo, Alt text) | σειρά όπως γράφτηκαν, χωρίς ταξινόμηση | ένα Item έχει Year ή Title |
+| Timeline | Title, Items (Year, Title, Text, Photo, Alt text, Size, Shape, Focus) | σειρά όπως γράφτηκαν, χωρίς ταξινόμηση | ένα Item έχει Year ή Title |
 | Numbers | Title, Numbers (Number, Caption) | — | ένα Number δεν είναι κενό ή 0 |
 | Contact | Title, Text | email και δίκτυα από τα «Settings» | υπάρχει email ή δίκτυο στα «Settings» |
 
@@ -141,6 +141,7 @@ Delete)· το περιεχόμενο του site μένει ελληνικό. �
 | Ενότητα | Επιλογές | Κενό σχήμα = |
 |---|---|---|
 | Text + image | Size, Shape, Focus | 4:3 |
+| Timeline (σε κάθε σημείο) | Size, Shape, Focus | 3:2 |
 
 **Το μενού «/» σε κάθε «Text» (κείμενο με μορφοποίηση)**
 

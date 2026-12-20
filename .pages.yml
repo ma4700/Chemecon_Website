@@ -443,6 +443,9 @@ components:
               - { name: text, label: Text, type: text }
               - { name: image, label: Photo, type: image }
               - { name: alt, component: alt }
+              - { name: image_size, component: image_size }
+              - { name: image_shape, component: image_shape, description: "How the photo is cropped. Empty = 3:2." }
+              - { name: image_focus, component: image_focus }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }

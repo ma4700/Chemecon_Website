@@ -1,4 +1,5 @@
-{{/* Timeline (e.g. the association's history). Fields: title, items (year, title, text, image + alt).
+{{/* Timeline (e.g. the association's history). Fields: title, items (year, title, text, image + alt,
+     image_size / image_shape / image_focus: see image-choice.html).
      Items need a year or a title; the newest goes wherever the editor puts it (no sorting). */}}
 {{- $s := .s -}}
 {{- $items := slice -}}
@@ -14,7 +15,10 @@
         {{- with .title }}<h3>{{ . }}</h3>{{ end }}
         {{- with .text }}<p>{{ . }}</p>{{ end }}
         {{- $it := . }}
-        {{- with .image }}{{ partial "image.html" (dict "src" . "alt" ($it.alt | default $it.title | default $s.title | default "") "fill" "960x640" "sizes" "(min-width: 1024px) 480px, 100vw" "class" "timeline__img") }}{{ end }}
+        {{- with .image }}
+          {{- $opts := partial "image-choice.html" (dict "fill" "960x640" "class" "timeline__img" "size" $it.image_size "shape" $it.image_shape "focus" $it.image_focus) }}
+          {{- partial "image.html" (merge (dict "src" . "alt" ($it.alt | default $it.title | default $s.title | default "") "sizes" "(min-width: 1024px) 480px, 100vw") $opts) }}
+        {{- end }}
       </div>
     </li>
     {{- end }}
