@@ -55,7 +55,7 @@ Delete)· το περιεχόμενο του site μένει ελληνικό. �
 - Το «σήμερα» μετριέται όταν χτίζεται το site: σε κάθε αποθήκευση και κάθε βράδυ στις 03:00 UTC
   (05:00/06:00 ώρα Ελλάδας). Μια δράση που τελείωσε φεύγει από τις επερχόμενες το επόμενο πρωί.
 - Πού φαίνονται: σελίδα «Δράσεις» του site (μπλοκ «Έρχονται σύντομα», μόνο στην 1η σελίδα), ενότητα
-  «Action list» με «Upcoming», και η ενότητα «Two cards» της αρχικής.
+  «Action list» με «Upcoming (including ChemExpo)», και η ενότητα «Two cards ("What's on now")» της αρχικής.
 - Ενότητα «Two cards ("What's on now")», κανόνας **μίας κάρτας**:
   - Με **1 κάρτα** στη λίστα «Cards»: η 2η θέση γεμίζει μόνη της με την πιο κοντινή επερχόμενη
     δράση ή ChemExpo (τίτλος, ημερομηνία, εξώφυλλο, σύνοψη ή χώρος, κουμπί «Διαβάστε περισσότερα»). Αν δεν έρχεται τίποτα, μένει μόνο η δική σας κάρτα.
@@ -103,12 +103,12 @@ Delete)· το περιεχόμενο του site μένει ελληνικό. �
 
 | Ενότητα (όπως στο CMS) | Πεδία | Επιλογές | Φαίνεται όταν |
 |---|---|---|---|
-| Hero (large photo) | Title, Subtitle, Photo, Alt text, Button text, Button link | Style: Text on the darkened photo / Text in a box. Height: Full screen / Half screen (προεπιλογή Half) | έχει Title. Χωρίς φωτογραφία: μπλε φόντο |
+| Hero (large photo) | Title, Subtitle, Photo, Alt text, Button text, Button link | Style: Text on the darkened photo (προεπιλογή) / Text in a box, photo without a filter. Height: Full screen / Half screen (προεπιλογή Half screen) | έχει Title. Χωρίς φωτογραφία: μπλε φόντο |
 | Text | Title, Text | Width: Normal / Wide (two columns) | έχει Text |
 | Text + image | Title, Text, Photo, Alt text | Photo position: Right / Left | έχει Text. Χωρίς φωτογραφία: μόνο κείμενο |
 | Values / icons | Title, Introduction, Items (Icon, Title, Text) | Columns: 2, 3, 4 (προεπιλογή 4) | ένα Item έχει Title. Χωρίς εικονίδιο: εξάγωνο |
 | Category tiles | Title, Introduction | — (τα πλακίδια έρχονται από τα «Action categories») | υπάρχει κατηγορία |
-| Two cards ("What's on now") | Title, Cards (1–2: Title, Text, Photos 1–4, κουμπί) | κανόνας μίας κάρτας, ενότητα 2 | υπάρχει κάρτα ή επερχόμενη δράση |
+| Two cards ("What's on now") | Title, Cards (1–2: Title, Text, Photos 1–4 (Photo, Alt text), Button text, Button link) | κανόνας μίας κάρτας, ενότητα 2 | υπάρχει κάρτα ή επερχόμενη δράση |
 | Photo gallery | Title, Photos (Photo, Alt text) | Layout: Grid / Horizontally scrolling strip | έχει φωτογραφία που υπάρχει |
 | Sponsors | Title, Introduction, Groups, Featured only | Layout: Grid by group / Scrolling strip. Groups κενό = όλες | υπάρχει υποστηρικτής στις ομάδες |
 | Action list | Title, Introduction, Which actions, Category, How many (προεπιλογή 6) | Most recent / Upcoming (including ChemExpo) / Past / From one category | υπάρχει δράση που ταιριάζει |
@@ -141,7 +141,7 @@ Delete)· το περιεχόμενο του site μένει ελληνικό. �
 - «Contact email»: υποσέλιδο και ενότητα «Contact», ως σύνδεσμος email. Κενό = κρύβεται.
 - «Social media»: Instagram, Facebook, X (Twitter), LinkedIn, YouTube, Spotify. Ολόκληρη
   διεύθυνση `https://…`. Κενό = κρύβεται.
-- «Newsletter sign-up link», «Member sign-up form», «New partner form»:
+- «Newsletter sign-up link», «Member sign-up form (Google Form)», «New partner form (Google Form)»:
   υποσέλιδο (στήλη «Συμμετοχή») και κουμπιά με `newsletter` / `join-form` /
   `partner-form`. Κενό = ο σύνδεσμος και τα κουμπιά κρύβονται. Σήμερα κενά: newsletter, συνεργάτες.
 - «Footer text» (έως 300 χαρακτήρες), «Footer sign-off» (#Keep_Reacting).
@@ -150,7 +150,7 @@ Delete)· το περιεχόμενο του site μένει ελληνικό. �
 - «Menu items»: κάθε στοιχείο «Text» + «Link» (υποχρεωτικά) και προαιρετικό «Submenu»
   (ίδια πεδία, ένα επίπεδο). Σειρά με σύρσιμο.
 - Σύνδεσμοι σελίδων με `/` (π.χ. `/team/`), σε ενότητα με άγκυρα (`/supporters/#partners`).
-- «"Join us" button»: το κόκκινο κουμπί στο τέλος. Κενό = δεν εμφανίζεται.
+- «"Join us" button» («Text» + «Link»): το κόκκινο κουμπί στο τέλος. Κενό = δεν εμφανίζεται.
 
 ## 5. Ομάδα και alumni
 
@@ -243,7 +243,7 @@ Delete)· το περιεχόμενο του site μένει ελληνικό. �
 
 - **Κενό στοιχείο λίστας δεν αποθηκεύεται** (κάρτα, σημείο, ερώτηση, φωτογραφία χωρίς τίποτα).
   Σβήστε το αντί να το αφήσετε κενό.
-- «Two cards»: η 2η κάρτα σβήνεται για να γυρίσει στο αυτόματο (ενότητα 2).
+- «Two cards ("What's on now")»: η 2η κάρτα σβήνεται για να γυρίσει στο αυτόματο (ενότητα 2).
 - **Επικόλληση από Word / Google Docs:** κρατάει έντονα, λίστες, συνδέσμους. Χρώματα, γραμματοσειρές,
   μεγέθη χάνονται (το κείμενο αποθηκεύεται ως Markdown). Πίνακες και HTML από το Word: καλύτερα
   επικόλληση ως απλό κείμενο (Ctrl+Shift+V) και μορφοποίηση μέσα στο CMS (να δοκιμαστεί).
