@@ -21,7 +21,7 @@
 
 ## Languages
 - **Greek** site, with English brand terms kept as they are (Networking Events, ChemExpo, ChemDays, "We have good chemistry"). **Greek only**; no second language for now. Interface strings are kept in `i18n/el.yaml` so English could be added later.
-- Editor interface + editor guide: **Greek**.
+- CMS interface (Pages CMS labels and help text): **English**. Site content: **Greek**. Editor guide: Greek.
 
 ## Editors
 - Volunteer team (~50 people, changes every academic year), Marketing/IT/Design subteams do most edits. Non-programmers.

@@ -273,7 +273,9 @@ or card loops. Adapted to our palette, fonts and the page-builder model:
 
 1. **Language:** Greek only; no multilingual config. Interface strings live in `i18n/el.yaml`
    so English could be added later.
-2. **Editor language:** Greek for CMS labels, help text and the editor guide.
+2. **Editor language:** the CMS interface (labels, help text, section and option names) is
+   **English**; site content stays **Greek**, and so does the editor guide. Changed from Greek
+   CMS labels on 2026-12-20. Only labels changed: field names and stored values did not.
 3. **Contact:** a `mailto:info@chemecon.org` link (address in `data/site.yml`). No form, no form service.
 4. **Fonts:** Roboto Slab (headings), Roboto (body), self-hosted woff2, Greek + Latin subsets.
 5. **Addresses:** `/join/`, `/team/`, `/supporters/`, `/about/faq/`, `/actions/podcast/`,
@@ -337,7 +339,7 @@ link.
 ### Technical decisions from prompt 05 (Pages CMS)
 - **One `sections` block list** (component in `.pages.yml`, `blockKey: type`) used by every page;
   each block is named after its partial and lists exactly the fields that partial reads.
-- **Pages are fixed file entries** under «Σελίδες»; a new page also needs a menu link, so a developer adds it.
+- **Pages are fixed file entries** under «Pages»; a new page also needs a menu link, so a developer adds it.
 - **Category picker**: a reference field stores the category's `key` field (equal to its folder name),
   since Pages CMS can only store a value from the entry's fields or path.
 - **File names**: actions ask the editor for a file name on creation (it becomes the URL; Greek titles
