@@ -662,7 +662,7 @@ content:
   # Action categories: one folder each (content/categories/<key>/_index.md); the folder name is
   # the category's key and its URL (/actions/<key>/).
   - name: categories
-    label: Κατηγορίες δράσεων
+    label: Action categories
     type: collection
     path: content/categories
     format: yaml-frontmatter
@@ -674,55 +674,55 @@ content:
       primary: title
     fields:
       - name: key
-        label: Κλειδί
+        label: Key
         type: string
         required: true
-        description: Μία λέξη με λατινικά, π.χ. workshops. Γίνεται η διεύθυνση /actions/workshops/. Δεν αλλάζει αφού δημιουργηθεί η κατηγορία.
+        description: One word in Latin letters, e.g. workshops. Becomes the address /actions/workshops/. Don't change it once the category exists.
         pattern:
           regex: '^[a-z0-9-]+$'
-          message: Μόνο πεζά λατινικά, αριθμοί και παύλες.
-      - { name: title, label: Τίτλος, type: string, required: true }
-      - { name: description, label: Περιγραφή, type: text, description: Φαίνεται στην κορυφή της σελίδας της κατηγορίας. }
+          message: Only lowercase Latin letters, numbers and hyphens.
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Description, type: text, description: Shown at the top of the category's page. }
       - name: tile_image
-        label: Φωτογραφία πλακιδίου
+        label: Tile photo
         type: image
-        description: Φαίνεται στρογγυλή, με τον τίτλο από κάτω, οπότε δεν θέλει εναλλακτικό κείμενο.
-      - { name: weight, label: Σειρά, type: number, description: Μικρότερος αριθμός = πιο μπροστά. }
+        description: Shown as a circle with the title below, so it needs no alt text.
+      - { name: weight, label: Order, type: number, description: Lower number = further forward. }
       - name: link
         component: link
-        label: Σύνδεσμος πλακιδίου
-        description: Προαιρετικό. Αν συμπληρωθεί, το πλακίδιο πάει εκεί αντί για τη σελίδα της κατηγορίας (όπως το ChemExpo → /chemexpo/).
+        label: Tile link
+        description: Optional. If filled in, the tile links here instead of to the category's page (like ChemExpo → /chemexpo/).
   # Site-wide settings: contact details, social links, forms, footer, and the menu.
   - name: settings
-    label: Ρυθμίσεις
+    label: Settings
     type: group
     items:
       - name: site
-        label: Ρυθμίσεις ιστότοπου
+        label: Site settings
         type: file
         path: data/site.yml
         fields:
           - name: name
-            label: Όνομα
+            label: Name
             type: string
             required: true
-            description: Εμφανίζεται στην κεφαλίδα, στον τίτλο της καρτέλας και στο υποσέλιδο.
+            description: Shown in the header, the browser tab title and the footer.
           - name: slogan
-            label: Σύνθημα
+            label: Slogan
             type: string
-            description: Για τις κοινοποιήσεις σε κοινωνικά δίκτυα (θα χρησιμοποιηθεί σύντομα).
+            description: For social media shares (will be used soon).
           - name: tagline
-            label: Υπότιτλος
+            label: Tagline
             type: string
-            description: Για τις μηχανές αναζήτησης (θα χρησιμοποιηθεί σύντομα).
+            description: For search engines (will be used soon).
           - name: email
-            label: Email επικοινωνίας
+            label: Contact email
             type: string
-            description: Οι επισκέπτες το πατούν για να σας στείλουν email. Αν μείνει κενό, δεν εμφανίζεται.
+            description: Visitors click it to send you an email. If left empty, it is not shown.
           - name: social
-            label: Κοινωνικά δίκτυα
+            label: Social media
             type: object
-            description: Ολόκληρη η διεύθυνση (https://…). Ό,τι μείνει κενό δεν εμφανίζεται.
+            description: The full address (https://…). Anything left empty is not shown.
             fields:
               - { name: instagram, label: Instagram, type: string }
               - { name: facebook, label: Facebook, type: string }
@@ -731,73 +731,73 @@ content:
               - { name: youtube, label: YouTube, type: string }
               - { name: spotify, label: Spotify, type: string }
           - name: newsletter_url
-            label: Σύνδεσμος εγγραφής στο newsletter
+            label: Newsletter sign-up link
             type: string
-            description: Αν μείνει κενό, ο σύνδεσμος δεν εμφανίζεται.
+            description: If left empty, the link is not shown.
           - name: join_form_url
-            label: Φόρμα εγγραφής μέλους (Google Form)
+            label: Member sign-up form (Google Form)
             type: string
-            description: Αν μείνει κενό, ο σύνδεσμος δεν εμφανίζεται.
+            description: If left empty, the link is not shown.
           - name: partner_form_url
-            label: Φόρμα για νέους συνεργάτες (Google Form)
+            label: New partner form (Google Form)
             type: string
-            description: Αν μείνει κενό, ο σύνδεσμος δεν εμφανίζεται.
+            description: If left empty, the link is not shown.
           - name: footer_text
-            label: Κείμενο υποσέλιδου
+            label: Footer text
             type: text
             options:
               maxlength: 300
           - name: sign_off
-            label: Υπογραφή υποσέλιδου
+            label: Footer sign-off
             type: string
-            description: Π.χ. #Keep_Reacting
+            description: E.g. #Keep_Reacting
       - name: menu
-        label: Μενού
+        label: Menu
         type: file
         path: data/menu.yml
         fields:
           - name: items
-            label: Στοιχεία μενού
+            label: Menu items
             type: object
-            description: Σύρετε για αλλαγή σειράς. Οι σύνδεσμοι σελίδων ξεκινούν με / (π.χ. /team/).
+            description: Drag to reorder. Links to pages start with / (e.g. /team/).
             list:
               collapsible:
                 collapsed: true
                 summary: '{label}'
             fields:
               - name: label
-                label: Κείμενο
+                label: Text
                 type: string
                 required: true
               - name: link
-                label: Σύνδεσμος
+                label: Link
                 type: string
                 required: true
               - name: children
-                label: Υπομενού
+                label: Submenu
                 type: object
-                description: Προαιρετικό. Εμφανίζεται κάτω από αυτό το στοιχείο.
+                description: Optional. Shown under this item.
                 list:
                   collapsible:
                     collapsed: true
                     summary: '{label}'
                 fields:
                   - name: label
-                    label: Κείμενο
+                    label: Text
                     type: string
                     required: true
                   - name: link
-                    label: Σύνδεσμος
+                    label: Link
                     type: string
                     required: true
           - name: button
-            label: Κουμπί "Join us"
+            label: '"Join us" button'
             type: object
-            description: Το κόκκινο κουμπί στο τέλος του μενού. Αν μείνει κενό, δεν εμφανίζεται.
+            description: The red button at the end of the menu. If left empty, it is not shown.
             fields:
               - name: label
-                label: Κείμενο
+                label: Text
                 type: string
               - name: link
-                label: Σύνδεσμος
+                label: Link
                 type: string
