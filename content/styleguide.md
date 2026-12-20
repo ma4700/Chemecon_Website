@@ -15,6 +15,7 @@ sections:
     button_link: /join/
     overlay: dark
     height: half
+    image_focus: top
   - type: text
     title: Ενότητα κειμένου
     body: |
@@ -23,6 +24,43 @@ sections:
       - Σεμινάρια και workshops
       - Επισκέψεις σε εταιρείες
       - Networking Events
+  - type: text
+    title: Τα κομμάτια του «/» στο κείμενο
+    body: |
+      Κάθε κομμάτι όπως το αποθηκεύει το Pages CMS (μία γραμμή HTML). Πρώτα μια απλή φωτογραφία από το «Image»:
+
+      ![Απλή φωτογραφία σε όλο το πλάτος του κειμένου](/uploads/placeholders/placeholder-action-1.jpg)
+
+      <div class="rt-image rt-image--small-left"><img src="/uploads/placeholders/placeholder-action-2.jpg" alt="Μικρή φωτογραφία αριστερά"><p>Λεζάντα κάτω από τη μικρή φωτογραφία.</p></div>
+
+      Small image left: το κείμενο τυλίγεται γύρω από τη φωτογραφία από τα 640px και πάνω. Δείγμα κειμένου για να φανεί η αναδίπλωση γύρω από τη φωτογραφία, σε αρκετές γραμμές, όπως σε ένα πραγματικό άρθρο για μια δράση του συλλόγου. Μια δεύτερη πρόταση, ώστε το κείμενο να φτάνει κάτω από τη φωτογραφία και τη λεζάντα της, όπως συνήθως σε ένα άρθρο με αρκετό κείμενο ανάμεσα στις φωτογραφίες.
+
+      <div class="rt-image rt-image--small-right"><img src="/uploads/placeholders/placeholder-action-3.jpg" alt="Μικρή φωτογραφία δεξιά"></div>
+
+      Small image right: το ίδιο από την άλλη πλευρά. Δείγμα κειμένου για να φανεί η αναδίπλωση γύρω από τη φωτογραφία, σε αρκετές γραμμές, όπως σε ένα πραγματικό άρθρο.
+
+      ## Επόμενος τίτλος
+
+      <div class="rt-image rt-image--medium"><img src="/uploads/placeholders/placeholder-action-4.jpg" alt="Μεσαία φωτογραφία στο κέντρο"></div>
+
+      <div class="rt-image rt-image--full"><img src="/uploads/placeholders/placeholder-action-5.jpg" alt="Φωτογραφία σε όλο το πλάτος"><p>Full-width image με λεζάντα.</p></div>
+
+      <div class="rt-image rt-image--pair"><img src="/uploads/placeholders/placeholder-action-6.jpg" alt="Πρώτη από δύο"><img src="/uploads/placeholders/placeholder-action-1.jpg" alt="Δεύτερη από δύο"></div>
+
+      <div class="rt-image rt-image--medium"><p>Replace this line with a photo: type / and choose Image.</p></div>
+
+      Η γραμμή από πάνω είναι κομμάτι φωτογραφίας χωρίς φωτογραφία: δεν εμφανίζεται.
+
+      <div class="rt-button"><p><a href="/join/">Γίνε μέλος</a></p></div>
+
+      <aside class="rt-note"><p>Note box: σημείωση με <strong>έμφαση</strong> και <a href="/about/">σύνδεσμο</a>.</p></aside>
+  - type: text
+    background: navy
+    title: Κομμάτια σε σκούρο φόντο
+    body: |
+      <aside class="rt-note"><p>Note box σε μπλε φόντο, με <a href="/about/">σύνδεσμο</a>.</p></aside>
+
+      <div class="rt-button"><p><a href="join-form">Φόρμα εγγραφής</a></p></div>
   - type: text-image
     background: cream
     title: Κείμενο με φωτογραφία
@@ -30,6 +68,15 @@ sections:
     image: /uploads/placeholders/placeholder-action-2.jpg
     alt: Προσωρινή εικόνα στη θέση φωτογραφίας δράσης
     image_position: right
+  - type: text-image
+    title: Κείμενο με μικρή τετράγωνη φωτογραφία
+    body: "Size: Small, Shape: Square, Focus: Top."
+    image: /uploads/placeholders/placeholder-hero-team.jpg
+    alt: Προσωρινή εικόνα
+    image_position: left
+    image_size: small
+    image_shape: square
+    image_focus: top
   - type: values
     title: Chemical Engineers Connected
     intro: Δείγμα εισαγωγής για τους στόχους.
@@ -65,6 +112,7 @@ sections:
         images:
           - image: /uploads/placeholders/placeholder-action-4.jpg
             alt: Προσωρινή εικόνα
+            image_focus: bottom
         button_label: Μάθετε για το ChemExpo
         button_link: /chemexpo/
   - type: gallery
@@ -81,6 +129,7 @@ sections:
         alt: Προσωρινή εικόνα 4
       - image: /uploads/placeholders/placeholder-action-5.jpg
         alt: Προσωρινή εικόνα 5
+        image_focus: bottom
   - type: counters
     background: lavender
     title: Με αριθμούς
@@ -104,10 +153,24 @@ sections:
         text: Δείγμα κειμένου για ένα σημείο της ιστορίας.
         image: /uploads/placeholders/placeholder-action-6.jpg
         alt: Προσωρινή εικόνα
+      - year: "2020"
+        title: "Size: Medium, Shape: 16:9, Focus: Bottom"
+        image: /uploads/placeholders/placeholder-hero-team.jpg
+        alt: Προσωρινή εικόνα
+        image_size: medium
+        image_shape: 16x9
+        image_focus: bottom
+      - year: "2024"
+        title: "Shape: Original (no crop)"
+        image: /uploads/placeholders/placeholder-hero-team.jpg
+        alt: Προσωρινή εικόνα
+        image_shape: original
   - type: video
     background: navy
     title: Βίντεο
     url: https://www.youtube.com/watch?v=aaaaaaaaaaa
+    poster: /uploads/placeholders/placeholder-hero-team.jpg
+    poster_focus: top
   - type: faq
     title: Συχνές ερωτήσεις
     items:
