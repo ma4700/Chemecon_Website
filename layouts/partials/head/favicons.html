@@ -1,0 +1,7 @@
+{{/* Browser tab and home-screen icons, all made from the red round badge in assets/images/logo/.
+     The Apple icon is a JPEG on white because iOS paints transparent corners black. */}}
+{{- with resources.Get "images/logo/logo-badge-red-circle.png" -}}
+<link rel="icon" href="{{ (.Resize "32x32 png").RelPermalink }}" sizes="32x32" type="image/png">
+<link rel="icon" href="{{ (.Resize "192x192 png").RelPermalink }}" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="{{ (.Process "resize 180x180 jpg q90 #FFFFFF").RelPermalink }}">
+{{- end }}
