@@ -12,6 +12,8 @@
 {{- $pag := .Paginate .Pages.ByDate.Reverse }}
 <section class="section ground-white">
   <div class="wrap">
+    {{- /* Hidden heading so the cards' h3 titles don't skip a level after the h1. */}}
+    <h2 class="visually-hidden">{{ T "allActions" }}</h2>
     {{- with $pag.Pages }}
     <ul class="card-grid">{{ range . }}<li>{{ partial "action-card.html" . }}</li>{{ end }}</ul>
     {{- else }}
