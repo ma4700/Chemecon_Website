@@ -23,3 +23,8 @@ buildFuture = true
 
 [pagination]
   pagerSize = 12
+
+# The rich-text snippets (note box, image layouts, button) are saved by Pages CMS as HTML inside
+# the Markdown, so Hugo must output it. Pages CMS strips scripts, iframes and inline styles first.
+[markup.goldmark.renderer]
+  unsafe = true
