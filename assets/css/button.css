@@ -6,6 +6,7 @@
   justify-content: center;
   gap: var(--s-2);
   min-height: 44px;
+  max-width: 100%;
   padding: 0 var(--s-5);
   border: 2px solid transparent;
   border-radius: var(--r-sm);
@@ -15,6 +16,7 @@
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition:
     background-color var(--m-out) var(--ease),
