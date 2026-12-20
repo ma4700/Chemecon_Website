@@ -1,4 +1,4 @@
-{{/* Gallery. Fields: title, images (each image + alt), layout ("grid" | "strip": one row
+{{/* Gallery. Fields: title, images (each image + alt + image_focus), layout ("grid" | "strip": one row
      you scroll sideways, snapping to each photo; no autoplay). */}}
 {{- $s := .s -}}
 {{- $imgs := slice -}}
@@ -12,7 +12,8 @@
   <ul class="gallery{{ if $strip }} gallery--strip{{ end }}"
     {{- if $strip }} tabindex="0" aria-label="{{ $s.title | default (T "gallery") }}"{{ end }}>
     {{- range . }}
-    <li>{{ partial "image.html" (dict "src" .image "alt" (.alt | default $s.title | default "") "fill" "1200x900" "sizes" (cond $strip "(min-width: 1024px) 30vw, 80vw" "(min-width: 1024px) 33vw, 50vw")) }}</li>
+    {{- $opts := partial "image-choice.html" (dict "fill" "1200x900" "focus" .image_focus) }}
+    <li>{{ partial "image.html" (merge (dict "src" .image "alt" (.alt | default $s.title | default "") "sizes" (cond $strip "(min-width: 1024px) 30vw, 80vw" "(min-width: 1024px) 33vw, 50vw")) $opts) }}</li>
     {{- end }}
   </ul>
 </div>

@@ -108,14 +108,14 @@ Delete)· το περιεχόμενο του site μένει ελληνικό. �
 | Text + image | Title, Text, Photo, Alt text, Size, Shape, Focus | Photo position: Right / Left | έχει Text. Χωρίς φωτογραφία: μόνο κείμενο |
 | Values / icons | Title, Introduction, Items (Icon, Title, Text) | Columns: 2, 3, 4 (προεπιλογή 4) | ένα Item έχει Title. Χωρίς εικονίδιο: εξάγωνο |
 | Category tiles | Title, Introduction | — (τα πλακίδια έρχονται από τα «Action categories») | υπάρχει κατηγορία |
-| Two cards ("What's on now") | Title, Cards (1–2: Title, Text, Photos 1–4 (Photo, Alt text), Button text, Button link) | κανόνας μίας κάρτας, ενότητα 2 | υπάρχει κάρτα ή επερχόμενη δράση |
-| Photo gallery | Title, Photos (Photo, Alt text) | Layout: Grid / Horizontally scrolling strip | έχει φωτογραφία που υπάρχει |
+| Two cards ("What's on now") | Title, Cards (1–2: Title, Text, Photos 1–4 (Photo, Alt text, Focus), Button text, Button link) | κανόνας μίας κάρτας, ενότητα 2 | υπάρχει κάρτα ή επερχόμενη δράση |
+| Photo gallery | Title, Photos (Photo, Alt text, Focus) | Layout: Grid / Horizontally scrolling strip | έχει φωτογραφία που υπάρχει |
 | Sponsors | Title, Introduction, Groups, Featured only | Layout: Grid by group / Scrolling strip. Groups κενό = όλες | υπάρχει υποστηρικτής στις ομάδες |
 | Action list | Title, Introduction, Which actions, Category, How many (προεπιλογή 6) | Most recent / Upcoming (including ChemExpo) / Past / From one category | υπάρχει δράση που ταιριάζει |
 | Team | Title, Introduction, Who to show | Current members, by team / Alumni, by year | υπάρχουν μέλη |
 | ChemExpo editions | Title, Introduction, How many to show | κενό = όλες, νεότερη πρώτη | υπάρχει διοργάνωση |
 | Call to action (buttons) | Title, Text, 2 κουμπιά (Button text + Button link, Second button text + Second button link) | το 2ο κουμπί είναι περίγραμμα | έχει Title |
-| Video | Video link, Title, Image before playback | YouTube ή Vimeo· φορτώνει μόνο με το play | ο σύνδεσμος ξεκινά με `http(s)://` |
+| Video | Video link, Title, Image before playback, Focus | YouTube ή Vimeo· φορτώνει μόνο με το play | ο σύνδεσμος ξεκινά με `http(s)://` |
 | FAQ | Title, Questions (Question, Answer) | όλες οι απαντήσεις ανοιχτές | μία ερώτηση έχει κείμενο |
 | Timeline | Title, Items (Year, Title, Text, Photo, Alt text, Size, Shape, Focus) | σειρά όπως γράφτηκαν, χωρίς ταξινόμηση | ένα Item έχει Year ή Title |
 | Numbers | Title, Numbers (Number, Caption) | — | ένα Number δεν είναι κενό ή 0 |
@@ -143,6 +143,13 @@ Delete)· το περιεχόμενο του site μένει ελληνικό. �
 | Hero (large photo) | Focus | — (γεμίζει την οθόνη· στο κινητό κάθετο 4:5) |
 | Text + image | Size, Shape, Focus | 4:3 |
 | Timeline (σε κάθε σημείο) | Size, Shape, Focus | 3:2 |
+| Two cards (σε κάθε φωτογραφία κάρτας) | Focus | 16:10 με μία φωτογραφία, τετράγωνο με 2–4 |
+| Photo gallery (σε κάθε φωτογραφία) | Focus | 4:3 |
+| Video («Image before playback») | Focus | 16:9 |
+
+«Size» και «Shape» υπάρχουν μόνο όπου η φωτογραφία στέκεται μόνη της. Στο Hero, στις κάρτες, στη
+συλλογή και στο βίντεο η θέση έχει σταθερό σχήμα (αλλιώς χαλάει η σειρά), οπότε μόνο «Focus».
+Τα εικονίδια του «Values / icons» δεν έχουν επιλογές (μικρά, διακοσμητικά).
 
 **Το μενού «/» σε κάθε «Text» (κείμενο με μορφοποίηση)**
 

@@ -1,5 +1,5 @@
 {{/* Two cards side by side ("Τι τρέχει τώρα;"). Fields: title, cards (1 or 2: title, text,
-     images (1–4, each image + alt), button_label + button_link).
+     images (1–4, each image + alt + image_focus), button_label + button_link).
      With 2 cards both show as entered. With only 1 (or none), the second slot fills itself from the
      next upcoming action or ChemExpo edition, or stays hidden if there is none; the other upcoming
      items are listed under the cards. A card is decided by count, not by empty fields, because
@@ -33,7 +33,8 @@
       {{- with $imgs }}
       <div class="two-cards__media two-cards__media--{{ len . }}">
         {{- range . }}
-        {{ partial "image.html" (dict "src" .image "alt" (.alt | default $card.title | default $s.title | default "") "fill" (cond (eq (len $imgs) 1) "1200x750" "800x800") "sizes" (index (dict "1" "(min-width: 900px) 45vw, 100vw" "2" "(min-width: 900px) 23vw, 50vw" "3" "(min-width: 900px) 15vw, 33vw" "4" "(min-width: 900px) 23vw, 50vw") (string (len $imgs)))) }}
+        {{- $opts := partial "image-choice.html" (dict "fill" (cond (eq (len $imgs) 1) "1200x750" "800x800") "focus" .image_focus) }}
+        {{ partial "image.html" (merge (dict "src" .image "alt" (.alt | default $card.title | default $s.title | default "") "sizes" (index (dict "1" "(min-width: 900px) 45vw, 100vw" "2" "(min-width: 900px) 23vw, 50vw" "3" "(min-width: 900px) 15vw, 33vw" "4" "(min-width: 900px) 23vw, 50vw") (string (len $imgs)))) $opts) }}
         {{- end }}
       </div>
       {{- end }}

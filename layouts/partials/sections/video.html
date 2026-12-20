@@ -1,5 +1,6 @@
 {{/* Video, click to load: nothing is fetched from YouTube/Vimeo (no cookies) until the visitor
-     presses play. Fields: url (YouTube or Vimeo, required), title, poster (decorative, behind the play button).
+     presses play. Fields: url (YouTube or Vimeo, required), title, poster (decorative, behind the play button),
+     poster_focus (crop anchor).
      Without JavaScript the play button is a plain link to the video. */}}
 {{- $s := .s -}}
 {{- /* Anything that isn't a web address (a typo, a pasted title) shows nothing, not a dead button. */ -}}
@@ -18,7 +19,7 @@
   <div class="video">
     <a class="video__poster" href="{{ $url }}"{{ with $embed }} data-video-embed="{{ . }}"{{ end }}
       data-video-title="{{ $s.title | default (T "video") }}"{{ with $s.title }} aria-label="{{ T "playVideo" }}: {{ . }}"{{ end }}>
-      {{- with $s.poster }}{{ partial "image.html" (dict "src" . "alt" "" "fill" "1600x900" "sizes" "(min-width: 1280px) 1200px, 100vw") }}{{ end }}
+      {{- with $s.poster }}{{ partial "image.html" (merge (dict "src" . "alt" "" "sizes" "(min-width: 1280px) 1200px, 100vw") (partial "image-choice.html" (dict "fill" "1600x900" "focus" $s.poster_focus))) }}{{ end }}
       <span class="video__play"><span class="video__icon" aria-hidden="true"></span>{{ T "playVideo" }}</span>
     </a>
     {{- with $embed }}<p class="video__note">{{ T "videoNote" }}</p>{{ end }}

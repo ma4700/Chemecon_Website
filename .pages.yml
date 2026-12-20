@@ -266,6 +266,7 @@ components:
                 fields:
                   - { name: image, label: Photo, type: image }
                   - { name: alt, component: alt }
+                  - { name: image_focus, component: image_focus }
               - { name: button_label, label: Button text, type: string }
               - { name: button_link, component: link }
           - { name: background, component: background }
@@ -290,6 +291,7 @@ components:
             fields:
               - { name: image, label: Photo, type: image }
               - { name: alt, component: alt }
+              - { name: image_focus, component: image_focus }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
@@ -406,6 +408,7 @@ components:
             label: Image before playback
             type: image
             description: Optional. Shown behind the play button, so it is decorative.
+          - { name: poster_focus, component: image_focus }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
