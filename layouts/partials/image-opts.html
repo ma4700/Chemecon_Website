@@ -1,0 +1,6 @@
+{{/* Crop and sizes for the two "lead" images, kept in one place because the <head> preload
+     must ask for exactly the files the page shows. Param: "hero" or "cover". */}}
+{{- $opts := dict
+  "hero" (dict "phone_fill" "4x5" "sizes" "(max-width: 1023px) 160vw, 100vw")
+  "cover" (dict "fill" "1600x900" "sizes" "(min-width: 1280px) 1200px, 100vw") -}}
+{{- return (index $opts . | default dict) -}}

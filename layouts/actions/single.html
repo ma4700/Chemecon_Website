@@ -16,7 +16,7 @@
   </header>
   {{- with .Params.cover }}
   <div class="wrap action__cover">
-    {{ partial "image.html" (dict "src" . "alt" ($.Params.cover_alt | default $.Title) "fill" "1600x900" "eager" true "sizes" "(min-width: 1280px) 1200px, 100vw") }}
+    {{ partial "image.html" (merge (partial "image-opts.html" "cover") (dict "src" . "alt" ($.Params.cover_alt | default $.Title) "eager" true)) }}
   </div>
   {{- end }}
   {{- if or .Content .Params.external_link }}
