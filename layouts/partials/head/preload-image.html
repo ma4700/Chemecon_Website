@@ -1,0 +1,23 @@
+{{/* Preloads the page's first big picture (the opening hero, or an action/edition cover) so the
+     browser fetches it before the CSS is read. Same files as the image tag: see image-opts.html.
+     imagesrcset is printed as a whole attribute: Go's templates would URL-escape its spaces. */}}
+{{- $src := "" -}}
+{{- $kind := "" -}}
+{{- if and .IsPage (in (slice "actions" "chemexpo") .Section) .Params.cover -}}
+  {{- $src = .Params.cover }}{{ $kind = "cover" -}}
+{{- else -}}
+  {{- with index (.Params.sections | default slice) 0 -}}
+    {{- if and (eq .type "hero") .title .image }}{{ $src = .image }}{{ $kind = "hero" }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $src -}}
+  {{- $o := partial "image-opts.html" $kind -}}
+  {{- with partial "image-data.html" (merge $o (dict "src" .)) -}}
+    {{- if .phone_srcset -}}
+<link rel="preload" as="image" {{ printf `imagesrcset="%s"` (htmlEscape .phone_srcset) | safeHTMLAttr }} imagesizes="100vw" media="(max-width: 639px)" fetchpriority="high">
+<link rel="preload" as="image" {{ printf `imagesrcset="%s"` (htmlEscape .srcset) | safeHTMLAttr }} imagesizes="{{ $o.sizes }}" media="(min-width: 640px)" fetchpriority="high">
+    {{- else -}}
+<link rel="preload" as="image" {{ printf `imagesrcset="%s"` (htmlEscape .srcset) | safeHTMLAttr }} imagesizes="{{ $o.sizes }}" fetchpriority="high">
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
