@@ -2,6 +2,7 @@
    images shows them as a small grid (e.g. recent Instagram photos). */
 .two-cards {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-5);
 }
 
@@ -87,8 +88,10 @@
 .upcoming__list a {
   display: inline-flex;
   align-items: center;
+  min-width: 0;
   min-height: 44px;
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
 .upcoming__list span {

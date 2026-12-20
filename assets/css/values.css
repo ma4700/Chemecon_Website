@@ -2,6 +2,7 @@
    phones, 2 on tablets, the chosen 2/3/4 on wide screens. Icons are decorative (alt=""). */
 .values {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-7) var(--s-6);
   margin: 0;
   padding: 0;

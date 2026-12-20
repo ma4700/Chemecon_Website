@@ -8,6 +8,7 @@
 .timeline__item {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-2);
   padding: 0 0 var(--s-7) var(--s-6);
   border-left: 2px solid var(--line);

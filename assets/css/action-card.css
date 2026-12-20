@@ -3,6 +3,7 @@
    a flat panel with the hexagon outline, never an empty box. */
 .card-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-5);
   margin: 0;
   padding: 0;
@@ -82,8 +83,10 @@
   margin: 0;
 }
 
+/* max-width lets a long category name wrap inside its card instead of widening it. */
 .tag {
   display: inline-block;
+  max-width: 100%;
   padding: 2px var(--s-2);
   border-radius: var(--r-sm);
   background: var(--color-accent);
