@@ -208,7 +208,8 @@ named "Record … decisions".
 | 95f2723..dc64b8b | Pages CMS configuration in Greek (05) |
 | acc6337..07e80ad | WordPress import: scripts first, then images and content in separate commits (06) |
 | 38ae132..9fc146f | Links, SEO, accessibility, speed, audit fixes (07) |
-| after e474643 | These notes (08) |
+| 6ed9c0b..6d72a9f | These notes (08) |
+| 3e60d89..f031ef8 | Pages CMS labels switched to English; content stays Greek |
 
 Commits titled "Update … (via Pages CMS)" are editors' saves.
 To see why a line is the way it is: `git log -L <start>,<end>:<file>` or `git blame`, then read
