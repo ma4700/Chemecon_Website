@@ -3,6 +3,18 @@ settings:
   content:
     # Keep keys the form doesn't describe, instead of deleting them on save.
     merge: true
+  # pagescms.org/docs/configuration/settings/. The repo is public, so commits stay under the
+  # Pages CMS app (identity: app, the default), never the editor's own name and email. The editor
+  # is named in the message instead: {userName} is the name set in their Pages CMS profile.
+  commit:
+    identity: app
+    # Decided: editors can't write their own messages, so every message follows the templates.
+    allowCustomMessage: false
+    templates:
+      create: 'Add {filename} ({userName})'
+      update: 'Update {filename} ({userName})'
+      delete: 'Delete {filename} ({userName})'
+      rename: 'Rename {oldPath} to {newPath} ({userName})'
 # Uploads go to assets/uploads so Hugo can resize them; content stores /uploads/<file>,
 # which layouts/partials/image.html maps back to assets/uploads. Images only, URL-safe names.
 media:

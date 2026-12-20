@@ -211,6 +211,7 @@ named "Record … decisions".
 | 6ed9c0b..6d72a9f | These notes (08) |
 | 3e60d89..f031ef8 | Pages CMS labels switched to English; content stays Greek |
 
-Commits titled "Update … (via Pages CMS)" are editors' saves.
+Editors' saves are titled "Add / Update / Delete / Rename <file> (<editor name>)" (`commit.templates`
+in `.pages.yml`); older ones end in "(via Pages CMS)".
 To see why a line is the way it is: `git log -L <start>,<end>:<file>` or `git blame`, then read
 that commit's body.
