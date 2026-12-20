@@ -39,6 +39,14 @@ spacing, imagery and the finish gate. Two adaptations:
 It's a nonprofit, not a tech product: no shaders, no scroll-jacking, no
 gratuitous animation. Respect `prefers-reduced-motion`.
 
+## Design skills
+- Authority: `docs/context/DESIGN.md` > taste skill (layout) > impeccable
+  (critique, audit, polish).
+- Never run `/impeccable init` or `/impeccable document`; never create
+  `PRODUCT.md` or a second `DESIGN.md`. Context lives in `docs/context/`.
+- Never use impeccable's live mode.
+- If skills disagree, follow DESIGN.md and say so in the session summary.
+
 ## Editor-friendliness rules
 - Pages are built by editors from a **section library** (CONTENT_MODEL.md). Every section
   type = one partial in `layouts/partials/sections/`, one block in `.pages.yml`, one page in
