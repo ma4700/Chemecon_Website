@@ -60,7 +60,8 @@ Facts, not a tutorial. Editor-facing notes (Greek) are in `docs/guide/EDITOR_NOT
 | `assets/js/` | `main.js` (bundle entry), `menu.js`, `marquee.js`, `video.js`. Site works without JS |
 | `assets/uploads/` | Editor uploads (Pages CMS media `input`); content stores `/uploads/…` |
 | `assets/uploads/placeholders/` | Marked placeholder photos; delete once nothing uses them |
-| `static/` | Fonts, favicons (copied as-is) |
+| `assets/images/logo/` | Logos; favicons are resized from `logo-badge-red-circle.png` (`head/favicons.html`) |
+| `static/fonts/` | Self-hosted Roboto / Roboto Slab (woff2, Greek + Latin) and their licences |
 | `tools/wp-import/` | One-off Python scripts that imported the old WordPress site (see its README) |
 | `docs/context/` | Brief, DESIGN.md (palette/type, overrides design skills), homepage, content model, old site |
 | `docs/PLAN.md` | Plan, sitemap, old→new URLs, decisions per prompt |
@@ -109,3 +110,60 @@ No change is needed in `sections.html`: it finds the partial by name.
 Adding a team or supporter **group**: add it to `data/team.yml` / `data/supporters.yml` (with an
 `anchor` for supporters) and to the select list in `.pages.yml` (collection field, and for
 supporters also the `sponsors` block's `groups` options).
+
+## Deploy pipeline
+
+`.github/workflows/deploy.yml`, adapted from Hugo's GitHub Pages guide.
+- Triggers: push to `main` (every CMS Save), `schedule` daily at 03:00 UTC, `workflow_dispatch`
+  (Actions tab → "Build and deploy" → Run workflow).
+- Jobs: `build` (checkout with full history, configure-pages, download Hugo `HUGO_VERSION` from
+  GitHub releases, `hugo build --gc --minify --baseURL <configure-pages base_url>/`, upload
+  `./public`) → `deploy` (deploy-pages, environment `github-pages`).
+- Repo setting needed: Settings → Pages → Source = GitHub Actions.
+- `concurrency: { group: pages, cancel-in-progress: false }`: runs queue one after another; a new
+  push waits for the running deploy instead of cancelling it.
+- **Why the nightly build:** "upcoming" is decided at build time (`now` in `upcoming-items.html`,
+  `action-list.html`). Without a rebuild, a finished event stays "upcoming" until the next Save.
+  GitHub disables scheduled workflows after 60 days without commits; re-enable in the Actions tab.
+- A failed build leaves the previous site online.
+
+### When Pages deploys hang
+
+(The repo has no record of the incident; write what actually happened here.) What to check:
+- Actions tab: runs stuck "Queued" or a `deploy` job waiting. Because of the `pages` concurrency
+  group, one stuck run blocks every later one. Cancel the stuck run(s), then run the latest again
+  (Re-run, or Run workflow on `main`). The newest commit's build is the only one that matters.
+- Settings → Environments → `github-pages`: a pending deployment or protection rule waiting.
+- githubstatus.com: Pages / Actions incidents. If GitHub is degraded, wait; don't push repeatedly
+  (each push adds another queued run).
+- A run that rebuilt nothing new can be cancelled safely: every build is from scratch.
+
+## Moving hosts (org's own server, or chemecon.org)
+
+- The built site is the folder `public/`: plain static files. Any web server can serve it.
+- Build for the new address:
+  `hugo build --gc --minify --baseURL https://chemecon.org/`. `hugo.toml` has `baseURL = "/"` and
+  the workflow overrides it; the absolute URL matters for canonical links, Open Graph, sitemap and
+  robots.txt.
+- Custom domain on GitHub Pages instead: Settings → Pages → Custom domain. `configure-pages` then
+  returns the domain as `base_url`; no code change.
+- Own server via CI: replace the `upload-pages-artifact` / `deploy` steps with an upload of
+  `public/` (rsync/SFTP, secrets in repo settings), set `--baseURL`, keep the nightly schedule
+  (or run `hugo` from cron on the server). Pages CMS keeps working: it only commits to GitHub.
+- **Redirects:** old WordPress URLs are `aliases:` in front matter (122 of them, see `docs/PLAN.md`
+  section 2). Hugo writes each as a small HTML page with a meta refresh and a canonical link, so
+  they work on any static host. For real 301s on your own server, generate server rules from
+  the aliases and drop the HTML ones (`disableAliases = true`).
+- Check after moving: links under the new root, `sitemap.xml`, `robots.txt`, favicons, the 404
+  page (`layouts/404.html` → `404.html`; configure the server to use it).
+
+## Updating Hugo
+
+- Version is pinned once: `HUGO_VERSION` in `deploy.yml` (now 0.171.0). Keep local Hugo the same.
+- Steps: read the release notes for deprecations between versions → install the new version
+  locally → `hugo --gc --minify` must have zero warnings (deprecations show as warnings) →
+  `hugo server`, look at home, an action, a category, ChemExpo, team, supporters, /styleguide/
+  (`-D`) → change `HUGO_VERSION` in the same commit as any template fixes.
+- The standard (non-extended) build is enough: CSS is plain (css.Build), WebP encoding is built in.
+  CLAUDE.md still says "Hugo (extended)".
+- Image processing is cached in `resources/_gen/` (ignored); delete it if images look stale.
