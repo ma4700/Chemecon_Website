@@ -418,59 +418,59 @@ content:
   # The site's pages, one entry each. New pages also need a menu link, so they are added by
   # the developer; editors change their texts and sections here.
   - name: pages
-    label: Σελίδες
+    label: Pages
     type: group
     items:
       - name: home
-        label: Αρχική
+        label: Home
         type: file
         path: content/_index.md
         format: yaml-frontmatter
         fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
       - name: about
-        label: Το Chemecon
+        label: About Chemecon
         type: file
         path: content/about/_index.md
         format: yaml-frontmatter
         fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
       - name: faq
-        label: Συχνές ερωτήσεις
+        label: FAQ
         type: file
         path: content/about/faq.md
         format: yaml-frontmatter
         fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
       - name: actions-page
-        label: Δράσεις (σελίδα)
+        label: Actions (page)
         type: file
         path: content/actions/_index.md
         format: yaml-frontmatter
         fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
       - name: chemexpo-page
-        label: ChemExpo (σελίδα)
+        label: ChemExpo (page)
         type: file
         path: content/chemexpo/_index.md
         format: yaml-frontmatter
         fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
       - name: team-page
-        label: Η ομάδα (σελίδα)
+        label: Team (page)
         type: file
         path: content/team/_index.md
         format: yaml-frontmatter
         fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
       - name: supporters-page
-        label: Υποστηρικτές (σελίδα)
+        label: Supporters (page)
         type: file
         path: content/supporters/_index.md
         format: yaml-frontmatter
         fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
       - name: contact
-        label: Επικοινωνία
+        label: Contact
         type: file
         path: content/contact.md
         format: yaml-frontmatter
         fields: [{ name: title, component: page_title }, { name: description, component: page_description }, { name: sections, component: sections }]
       - name: join
-        label: Γίνε μέλος
+        label: Join us
         type: file
         path: content/join.md
         format: yaml-frontmatter
@@ -478,7 +478,7 @@ content:
   # Actions: one file each in content/actions/, served at /actions/<file name>/. The editor types
   # the file name on creation, because a Greek title doesn't make a readable URL.
   - name: actions
-    label: Δράσεις
+    label: Actions
     type: collection
     path: content/actions
     format: yaml-frontmatter
@@ -494,53 +494,53 @@ content:
       search: [title, summary]
       default: { sort: date, order: desc }
     fields:
-      - { name: title, label: Τίτλος, type: string, required: true }
+      - { name: title, label: Title, type: string, required: true }
       - name: date
-        label: Ημερομηνία δημοσίευσης
+        label: Publish date
         type: date
         required: true
-        description: Με αυτήν ταξινομούνται οι δράσεις, η νεότερη πρώτη.
+        description: Actions are sorted by this date, newest first.
         options: { format: yyyy-MM-dd }
       - name: event_date
-        label: Ημερομηνία δράσης
+        label: Event date
         type: date
         default: ""
-        description: Πότε γίνεται. Όσο είναι στο μέλλον, η δράση φαίνεται στο «Τι τρέχει τώρα;» και στο «Έρχονται σύντομα».
+        description: When it takes place. While this date is in the future, the action appears under "Τι τρέχει τώρα;" and "Έρχονται σύντομα" on the site.
         options: { format: yyyy-MM-dd }
       - name: event_end
-        label: Τελευταία μέρα
+        label: Last day
         type: date
         default: ""
-        description: Μόνο για δράσεις πολλών ημερών.
+        description: Only for actions that last several days.
         options: { format: yyyy-MM-dd }
       - name: categories
-        label: Κατηγορία
+        label: Category
         type: reference
-        description: Χωρίς κατηγορία η δράση φαίνεται μόνο στη λίστα «Όλες οι δράσεις».
+        description: Without a category the action only appears in the "Όλες οι δράσεις" list on the site.
         options:
           collection: categories
           value: '{fields.key}'
           label: '{fields.title}'
           search: title
-      - { name: cover, label: Εξώφυλλο, type: image, description: Χωρίς φωτογραφία φαίνεται το εξάγωνο του Chemecon. }
+      - { name: cover, label: Cover image, type: image, description: Without a photo the Chemecon hexagon is shown. }
       - { name: cover_alt, component: alt }
       - name: summary
-        label: Σύνοψη
+        label: Summary
         type: text
-        description: Μία-δύο προτάσεις για την κάρτα της δράσης.
+        description: One or two sentences for the action's card.
         options: { maxlength: 300 }
       - { name: body, component: markdown }
       - name: gallery
-        label: Φωτογραφίες
+        label: Photos
         type: object
         list: true
         fields:
-          - { name: image, label: Φωτογραφία, type: image }
+          - { name: image, label: Photo, type: image }
           - { name: alt, component: alt }
       - name: external_link
-        label: Εξωτερικός σύνδεσμος
+        label: External link
         type: string
-        description: Π.χ. φόρμα εγγραφής ή το επεισόδιο στο Spotify (https://…). Γίνεται κουμπί «Περισσότερες πληροφορίες».
+        description: E.g. a sign-up form or the Spotify episode (https://…). Becomes a "Περισσότερες πληροφορίες" (More information) button.
   # ChemExpo editions: content/chemexpo/<year>.md, served at /chemexpo/<year>/.
   - name: chemexpo
     label: ChemExpo
