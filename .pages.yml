@@ -53,9 +53,36 @@ components:
   markdown:
     label: Text
     type: rich-text
+    description: Type / for headings, lists, photos, tables and the layouts below (photo sizes, button, note box).
     options:
-      # Save Markdown, not HTML: Hugo hides raw HTML in content by default.
+      # Saved as Markdown; the snippets below stay HTML inside it (hugo.toml lets Hugo output it).
+      # Their classes are styled in assets/css/rich-text.css and finished by
+      # layouts/partials/rich-text.html, which also removes the photo prompt line. Keep the three in step.
       format: markdown
+      html:
+        keep: [div.rt-image, div.rt-button, aside.rt-note]
+      snippets:
+        - label: Small image left
+          format: html
+          source: '<div class="rt-image rt-image--small-left"><p>Replace this line with a photo: type / and choose Image.</p></div>'
+        - label: Small image right
+          format: html
+          source: '<div class="rt-image rt-image--small-right"><p>Replace this line with a photo: type / and choose Image.</p></div>'
+        - label: Medium image centered
+          format: html
+          source: '<div class="rt-image rt-image--medium"><p>Replace this line with a photo: type / and choose Image.</p></div>'
+        - label: Full-width image
+          format: html
+          source: '<div class="rt-image rt-image--full"><p>Replace this line with a photo: type / and choose Image.</p></div>'
+        - label: Two images side by side
+          format: html
+          source: '<div class="rt-image rt-image--pair"><p>Replace this line with a photo: type / and choose Image.</p><p>Replace this line with a photo: type / and choose Image.</p></div>'
+        - label: Button link
+          format: html
+          source: '<div class="rt-button"><p><a href="/join/">Button text</a></p></div>'
+        - label: Note box
+          format: html
+          source: '<aside class="rt-note"><p>Note text.</p></aside>'
   page_title:
     label: Title
     type: string
@@ -109,7 +136,7 @@ components:
         label: Text
         fields:
           - { name: title, label: Title, type: string }
-          - { name: body, component: markdown, description: Without text the section is not shown. }
+          - { name: body, component: markdown, description: "Without text the section is not shown. Type / for photos, a button or a note box." }
           - name: width
             label: Width
             type: select
@@ -125,7 +152,7 @@ components:
         label: Text + image
         fields:
           - { name: title, label: Title, type: string }
-          - { name: body, component: markdown, description: Without text the section is not shown. }
+          - { name: body, component: markdown, description: "Without text the section is not shown. Type / for photos, a button or a note box." }
           - { name: image, label: Photo, type: image, description: Without a photo only the text is shown. }
           - { name: alt, component: alt }
           - name: image_position
