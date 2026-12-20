@@ -13,7 +13,7 @@ The agent updates this at the end of each session (and includes it in its last c
 | 05 | Pages CMS | done | 95f2723..dc64b8b | Media library, one `sections` page builder (17 blocks), pages, actions, categories, ChemExpo, team, supporters, settings + menu, all in Greek. Cross-checked against content, archetypes and partials. Not yet tried in the Pages CMS web app: see the session summary for the steps. |
 | 06 | Migrate WordPress | done | acc6337..07e80ad | 109 actions, 174 people, 240 supporters, from tools/wp-import. Open: consent for names and photos before pushing; 6 posts left out for personal e-mails; about 35 older actions exist only as cards on the old category pages; 3 sample actions kept because nothing replaces them. |
 | 07 | Integrations, SEO, a11y | done | 38ae132..9fc146f | Links all resolve; SEO head, favicons, robots.txt, Organization data; a11y, speed, impeccable audit/critique and editor stress tests fixed (session summary). Open: which sponsors to feature (homepage slider was removed in the CMS on 14 Dec), partner form + newsletter URLs, two job-post files still on the old WordPress server, ChemExpo 2026 title. |
-| 08 | Guides | todo | | |
+| 08 | Guides | done | 6ed9c0b..46ff294 | Reference notes: docs/guide/EDITOR_NOTES.md (Greek), docs/MAINTAINING.md, short README. Open: write up the Pages deploy queue incident (no record in the repo); items marked «(να ελεγχθεί)» to confirm in the CMS; SVG uploads break the build. 1cc66ec also carries the rewritten prompt 08. |
 | 09 | Pre-launch review | todo | | |
 
 ## Fix-up prompt (reuse any time)
