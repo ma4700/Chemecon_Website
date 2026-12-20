@@ -1,0 +1,15 @@
+{{/* Organization structured data for search engines, on the homepage only. Name, e-mail and
+     social profiles come from data/site.yml, so they follow what editors set in Site settings. */}}
+{{- if .IsHome -}}
+{{- $s := hugo.Data.site | default dict -}}
+{{- $org := dict "@context" "https://schema.org" "@type" "Organization" "name" ($s.name | default site.Title) "url" site.Home.Permalink -}}
+{{- with $s.slogan }}{{ $org = merge $org (dict "slogan" .) }}{{ end -}}
+{{- with $s.email }}{{ $org = merge $org (dict "email" .) }}{{ end -}}
+{{- with resources.Get "images/logo/logo-badge-red-circle.png" -}}
+  {{- $org = merge $org (dict "logo" (.Resize "512x512 png").Permalink) -}}
+{{- end -}}
+{{- $profiles := slice -}}
+{{- range $k, $v := $s.social | default dict }}{{ with $v }}{{ $profiles = $profiles | append . }}{{ end }}{{ end -}}
+{{- with $profiles }}{{ $org = merge $org (dict "sameAs" .) }}{{ end -}}
+<script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
+{{- end -}}
