@@ -1,0 +1,40 @@
+{{/* Open Graph and Twitter card tags, for the preview shown when a page is shared.
+     The picture is the page's cover or hero photo, else the white logo on navy. */}}
+{{- $s := hugo.Data.site | default dict -}}
+{{- $name := $s.name | default site.Title -}}
+{{- $title := cond .IsHome $name .Title -}}
+{{- $desc := .Description | default .Params.summary | default $s.footer_text | default "" -}}
+{{- $desc = $desc | plainify | htmlUnescape | strings.TrimSpace | truncate 200 -}}
+
+{{- /* The page's own picture: an action or edition cover, else the first hero section. */ -}}
+{{- $src := .Params.cover | default "" -}}
+{{- if not $src -}}
+  {{- range .Params.sections -}}
+    {{- if and (not $src) (eq .type "hero") }}{{ $src = .image | default "" }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $img := "" -}}
+{{- with and $src (resources.Get (strings.TrimPrefix "/" $src)) -}}
+  {{- $img = .Fill "1200x630 jpg q80 Smart" -}}
+{{- end -}}
+{{- if not $img -}}
+  {{- with resources.Get "images/logo/logo-horizontal-white.png" -}}
+    {{- $logo := .Resize "720x png" -}}
+    {{- $v := div (sub 630 $logo.Height) 2 -}}
+    {{- $img = $logo | images.Filter (images.Padding $v 240 (sub 630 (add $logo.Height $v)) 240 "#173149") -}}
+    {{- $img = $img.Process "jpg q85 #173149" -}}
+  {{- end -}}
+{{- end -}}
+
+<meta property="og:type" content="{{ if eq .Section "actions" | and .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:site_name" content="{{ $name }}">
+<meta property="og:locale" content="el_GR">
+<meta property="og:title" content="{{ $title }}">
+{{- with $desc }}<meta property="og:description" content="{{ . }}">{{ end }}
+{{- if ne .Kind "404" }}<meta property="og:url" content="{{ .Permalink }}">{{ end }}
+{{- with $img }}
+<meta property="og:image" content="{{ .Permalink }}">
+<meta property="og:image:width" content="{{ .Width }}">
+<meta property="og:image:height" content="{{ .Height }}">
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">

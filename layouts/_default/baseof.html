@@ -8,6 +8,7 @@
   {{- $name := hugo.Data.site.name | default site.Title }}
   <title>{{ if .IsHome }}{{ $name }}{{ else }}{{ .Title }} | {{ $name }}{{ end }}</title>
   {{ partial "head/meta.html" . }}
+  {{ partial "head/social.html" . }}
   {{ partial "head/fonts.html" . }}
   {{ partial "head/css.html" . }}
 </head>
