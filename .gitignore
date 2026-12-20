@@ -5,3 +5,11 @@ resources/_gen/
 docs/context/assets/old-site/
 .taste-skill/
 __pycache__/
+# Impeccable: personal overrides, engine binary and caches stay local
+.impeccable/config.local.json
+.impeccable/live/
+.impeccable/history/
+**/.impeccable/hook.cache.json
+**/.impeccable/hook.pending.json
+**/skills/impeccable/scripts/bin/
+**/skills/impeccable/scripts/config.json
