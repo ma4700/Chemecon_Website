@@ -1,0 +1,5 @@
+{{- /* Lets every search engine in and points it to the sitemap (absolute URL, as robots.txt needs). */ -}}
+User-agent: *
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}

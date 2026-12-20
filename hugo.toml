@@ -8,6 +8,9 @@ defaultContentLanguage = "el"
 # served at /actions/<category>/ to keep the old site's paths; there is no /categories/ list.
 disableKinds = ["taxonomy"]
 
+# Writes robots.txt from layouts/robots.txt, which points search engines to the sitemap.
+enableRobotsTXT = true
+
 # Build pages dated in the future: a ChemExpo edition's date is the day it happens, and editors
 # expect a saved entry to appear, not to wait for its date.
 buildFuture = true
