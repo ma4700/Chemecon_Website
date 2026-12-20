@@ -19,6 +19,6 @@ Before committing: `hugo --gc --minify` must build with zero warnings.
 - [docs/MAINTAINING.md](docs/MAINTAINING.md): architecture, where things live, adding section and
   content types, deploys, moving hosts, updating Hugo, working with the agent.
 - [docs/guide/EDITOR_NOTES.md](docs/guide/EDITOR_NOTES.md): what editors can do in Pages CMS
-  (Greek). The per-topic editor guides are in [docs/guide/](docs/guide/).
+  (notes in Greek; the CMS screens are in English, site content in Greek). The per-topic editor guides are in [docs/guide/](docs/guide/).
 - [docs/PLAN.md](docs/PLAN.md): plan, sitemap, old → new URLs and decisions.
 - [CLAUDE.md](CLAUDE.md) and [prompts/](prompts/): rules and build steps for the coding agent.
