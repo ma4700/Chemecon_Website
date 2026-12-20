@@ -105,7 +105,7 @@ Delete)· το περιεχόμενο του site μένει ελληνικό. �
 |---|---|---|---|
 | Hero (large photo) | Title, Subtitle, Photo, Alt text, Button text, Button link | Style: Text on the darkened photo (προεπιλογή) / Text in a box, photo without a filter. Height: Full screen / Half screen (προεπιλογή Half screen) | έχει Title. Χωρίς φωτογραφία: μπλε φόντο |
 | Text | Title, Text | Width: Normal / Wide (two columns) | έχει Text |
-| Text + image | Title, Text, Photo, Alt text | Photo position: Right / Left | έχει Text. Χωρίς φωτογραφία: μόνο κείμενο |
+| Text + image | Title, Text, Photo, Alt text, Size, Shape, Focus | Photo position: Right / Left | έχει Text. Χωρίς φωτογραφία: μόνο κείμενο |
 | Values / icons | Title, Introduction, Items (Icon, Title, Text) | Columns: 2, 3, 4 (προεπιλογή 4) | ένα Item έχει Title. Χωρίς εικονίδιο: εξάγωνο |
 | Category tiles | Title, Introduction | — (τα πλακίδια έρχονται από τα «Action categories») | υπάρχει κατηγορία |
 | Two cards ("What's on now") | Title, Cards (1–2: Title, Text, Photos 1–4 (Photo, Alt text), Button text, Button link) | κανόνας μίας κάρτας, ενότητα 2 | υπάρχει κάρτα ή επερχόμενη δράση |
@@ -128,6 +128,19 @@ Delete)· το περιεχόμενο του site μένει ελληνικό. �
   οι μη ενεργοί μπαίνουν σε κλειστό «Παλαιότεροι υποστηρικτές». Σε λωρίδα: μόνο οι ενεργοί· κινείται
   μόνο αν δεν χωράνε, με κουμπί παύσης.
 - «Action list» «From one category»: χωρίς «Category» δεν δείχνει τίποτα.
+
+**Επιλογές φωτογραφίας στις ενότητες («Size», «Shape», «Focus»)**
+
+Όλες προαιρετικές. **Κενό = όπως πριν**: οι φωτογραφίες που υπάρχουν δεν αλλάζουν.
+- «Size»: Small / Medium / Large / Full width. Πόσο πλατιά είναι η φωτογραφία μέσα στη θέση της
+  (Small ≈ 16rem, Medium ≈ 24rem, Large ≈ 36rem, ποτέ πλατύτερη από τη θέση). Κενό = όλο το πλάτος.
+- «Shape»: Original (no crop) / Square / 16:9 / 4:3. Πώς κόβεται. Κενό = το συνηθισμένο σχήμα της ενότητας.
+- «Focus»: Top / Center / Bottom. Ποιο κομμάτι μένει όταν κόβεται (π.χ. Top για πρόσωπα ψηλά
+  στη φωτογραφία). Κενό = αυτόματα (το πιο «ενδιαφέρον» σημείο).
+
+| Ενότητα | Επιλογές | Κενό σχήμα = |
+|---|---|---|
+| Text + image | Size, Shape, Focus | 4:3 |
 
 **Το μενού «/» σε κάθε «Text» (κείμενο με μορφοποίηση)**
 

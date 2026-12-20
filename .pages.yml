@@ -50,6 +50,37 @@ components:
     label: Alt text
     type: string
     description: Needed when you add a photo. One sentence on what it shows, for people who can't see it. If left empty, the title is used.
+  # Image options for section photos; templates read them through layouts/partials/image-choice.html.
+  # No defaults on purpose: empty means "as before", so saved content never changes look.
+  image_size:
+    label: Size
+    type: select
+    description: How wide the photo is in its place. Empty = as wide as its place.
+    options:
+      values:
+        - { value: small, label: Small }
+        - { value: medium, label: Medium }
+        - { value: large, label: Large }
+        - { value: full, label: Full width }
+  image_shape:
+    label: Shape
+    type: select
+    description: How the photo is cropped. Empty = the section's usual shape.
+    options:
+      values:
+        - { value: original, label: Original (no crop) }
+        - { value: square, label: Square }
+        - { value: 16x9, label: "16:9" }
+        - { value: 4x3, label: "4:3" }
+  image_focus:
+    label: Focus
+    type: select
+    description: Which part of the photo stays when it is cropped. Empty = chosen automatically.
+    options:
+      values:
+        - { value: top, label: Top }
+        - { value: center, label: Center }
+        - { value: bottom, label: Bottom }
   markdown:
     label: Text
     type: rich-text
@@ -155,6 +186,9 @@ components:
           - { name: body, component: markdown, description: "Without text the section is not shown. Type / for photos, a button or a note box." }
           - { name: image, label: Photo, type: image, description: Without a photo only the text is shown. }
           - { name: alt, component: alt }
+          - { name: image_size, component: image_size }
+          - { name: image_shape, component: image_shape, description: "How the photo is cropped. Empty = 4:3." }
+          - { name: image_focus, component: image_focus }
           - name: image_position
             label: Photo position
             type: select

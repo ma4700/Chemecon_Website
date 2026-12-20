@@ -1,5 +1,6 @@
 {{/* Text with a photo beside it. Fields: title, body (rich text, required), image + alt
-     (required), image_position ("left" | "right"). Without an image it falls back to text only. */}}
+     (required), image_position ("left" | "right"), image_size / image_shape / image_focus
+     (see image-choice.html). Without an image it falls back to text only. */}}
 {{- $s := .s -}}
 {{- with $s.body -}}
 <div class="wrap text-image{{ if eq $s.image_position "left" }} text-image--left{{ end }}">
@@ -9,7 +10,8 @@
   </div>
   {{- with $s.image }}
   <div class="text-image__media">
-    {{ partial "image.html" (dict "src" . "alt" ($s.alt | default $s.title | default "") "fill" "1200x900" "sizes" "(min-width: 1024px) 50vw, 100vw") }}
+    {{- $opts := partial "image-choice.html" (dict "fill" "1200x900" "size" $s.image_size "shape" $s.image_shape "focus" $s.image_focus) }}
+    {{ partial "image.html" (merge (dict "src" . "alt" ($s.alt | default $s.title | default "") "sizes" "(min-width: 1024px) 50vw, 100vw") $opts) }}
   </div>
   {{- end }}
 </div>

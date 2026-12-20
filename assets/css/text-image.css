@@ -13,6 +13,7 @@
 
 .text-image__media img {
   width: 100%;
+  margin-inline: auto; /* a photo set to a smaller Size sits in the middle of its column */
   border-radius: var(--r-lg);
 }
 
