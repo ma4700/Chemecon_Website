@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "createdAt": "2026-12-20T00:00:00.000Z",
+        "reason": "Brand body font, set in docs/context/DESIGN.md, which outranks impeccable"
+      }
+    ]
+  }
+}
