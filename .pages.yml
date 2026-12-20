@@ -16,61 +16,61 @@ media:
 # layouts/partials/sections/ and its fields are the names that partial reads.
 components:
   background:
-    label: Φόντο
+    label: Background
     type: select
-    description: Το χρώμα της ενότητας. Τα γράμματα αλλάζουν χρώμα μόνα τους.
+    description: The section's colour. The text colour adjusts by itself.
     default: white
     options:
       values:
-        - { value: white, label: Λευκό }
-        - { value: cream, label: Κρεμ }
-        - { value: grey, label: Γκρι }
-        - { value: lavender, label: Λεβάντα }
-        - { value: navy, label: Μπλε σκούρο }
-        - { value: red, label: Κόκκινο }
+        - { value: white, label: White }
+        - { value: cream, label: Cream }
+        - { value: grey, label: Grey }
+        - { value: lavender, label: Lavender }
+        - { value: navy, label: Navy }
+        - { value: red, label: Red }
   spacing:
-    label: Απόσταση
+    label: Spacing
     type: select
     default: normal
     options:
       values:
-        - { value: normal, label: Κανονική }
-        - { value: compact, label: Μικρότερη }
+        - { value: normal, label: Normal }
+        - { value: compact, label: Compact }
   # No pattern check: the template turns any text into a safe id (anchorize), and a pattern on an
   # empty field may be what made unrelated sections show as invalid in the CMS.
   anchor:
-    label: Άγκυρα
+    label: Anchor
     type: string
-    description: Προαιρετικό. Μία λέξη με λατινικά (π.χ. partners), ώστε ένας σύνδεσμος /σελίδα/#partners να πηγαίνει εδώ.
+    description: Optional. One word in Latin letters (e.g. partners), so a link to /page/#partners jumps here.
   link:
-    label: Σύνδεσμος κουμπιού
+    label: Button link
     type: string
-    description: Σελίδα του site (/join/), άλλο site (https://…), email (mailto:…) ή join-form / partner-form / newsletter για τις φόρμες των Ρυθμίσεων.
+    description: A page of this site (/join/), another site (https://…), an email (mailto:…), or join-form / partner-form / newsletter for the forms in Settings.
   alt:
-    label: Εναλλακτικό κείμενο
+    label: Alt text
     type: string
-    description: Χρειάζεται όταν βάλετε φωτογραφία. Τι δείχνει, σε μία πρόταση, για όσους δεν τη βλέπουν. Αν μείνει κενό, χρησιμοποιείται ο τίτλος.
+    description: Needed when you add a photo. One sentence on what it shows, for people who can't see it. If left empty, the title is used.
   markdown:
-    label: Κείμενο
+    label: Text
     type: rich-text
     options:
       # Save Markdown, not HTML: Hugo hides raw HTML in content by default.
       format: markdown
   page_title:
-    label: Τίτλος
+    label: Title
     type: string
     required: true
-    description: Ο τίτλος της σελίδας και της καρτέλας του browser.
+    description: The title of the page and of the browser tab.
   page_description:
-    label: Περιγραφή
+    label: Description
     type: text
-    description: Μία πρόταση για τις μηχανές αναζήτησης και τις κοινοποιήσεις.
+    description: One sentence for search engines and social media shares.
     options:
       maxlength: 155
   sections:
-    label: Ενότητες
+    label: Sections
     type: block
-    description: Οι ενότητες της σελίδας, από πάνω προς τα κάτω. Σύρετε για αλλαγή σειράς. Δείτε τον οδηγό «Ενότητες».
+    description: The page's sections, top to bottom. Drag to reorder. See the editor guide "Ενότητες σελίδων".
     blockKey: type
     list:
       collapsible:
