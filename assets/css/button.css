@@ -45,7 +45,7 @@
   }
 
   .btn--secondary:hover {
-    background: var(--btn-tint, rgb(23 49 73 / 8%));
+    background: var(--btn-tint, color-mix(in srgb, var(--color-secondary) 8%, transparent));
   }
 }
 
