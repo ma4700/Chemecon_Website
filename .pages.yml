@@ -78,80 +78,80 @@ components:
         summary: '{index}. {title}'
     blocks:
       - name: hero
-        label: Hero (μεγάλη φωτογραφία)
+        label: Hero (large photo)
         fields:
-          - { name: title, label: Τίτλος, type: string, description: Χωρίς τίτλο η ενότητα δεν εμφανίζεται. }
-          - { name: subtitle, label: Υπότιτλος, type: string }
-          - { name: image, label: Φωτογραφία, type: image, description: Χωρίς φωτογραφία τα γράμματα μπαίνουν σε μπλε φόντο. }
+          - { name: title, label: Title, type: string, description: Without a title the section is not shown. }
+          - { name: subtitle, label: Subtitle, type: string }
+          - { name: image, label: Photo, type: image, description: Without a photo the text sits on a blue background. }
           - { name: alt, component: alt }
-          - { name: button_label, label: Κείμενο κουμπιού, type: string }
+          - { name: button_label, label: Button text, type: string }
           - { name: button_link, component: link }
           - name: overlay
-            label: Εμφάνιση
+            label: Style
             type: select
             default: dark
             options:
               values:
-                - { value: dark, label: Γράμματα πάνω στη σκουρεμένη φωτογραφία }
-                - { value: none, label: "Γράμματα σε πλαίσιο, φωτογραφία χωρίς φίλτρο" }
+                - { value: dark, label: Text on the darkened photo }
+                - { value: none, label: "Text in a box, photo without a filter" }
           - name: height
-            label: Ύψος
+            label: Height
             type: select
             default: half
             options:
               values:
-                - { value: full, label: Όλη η οθόνη }
-                - { value: half, label: Μισή οθόνη }
+                - { value: full, label: Full screen }
+                - { value: half, label: Half screen }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: text
-        label: Κείμενο
+        label: Text
         fields:
-          - { name: title, label: Τίτλος, type: string }
-          - { name: body, component: markdown, description: Χωρίς κείμενο η ενότητα δεν εμφανίζεται. }
+          - { name: title, label: Title, type: string }
+          - { name: body, component: markdown, description: Without text the section is not shown. }
           - name: width
-            label: Πλάτος
+            label: Width
             type: select
             default: normal
             options:
               values:
-                - { value: normal, label: Κανονικό }
-                - { value: wide, label: Φαρδύ (δύο στήλες) }
+                - { value: normal, label: Normal }
+                - { value: wide, label: Wide (two columns) }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: text-image
-        label: Κείμενο + εικόνα
+        label: Text + image
         fields:
-          - { name: title, label: Τίτλος, type: string }
-          - { name: body, component: markdown, description: Χωρίς κείμενο η ενότητα δεν εμφανίζεται. }
-          - { name: image, label: Φωτογραφία, type: image, description: Χωρίς φωτογραφία μένει μόνο το κείμενο. }
+          - { name: title, label: Title, type: string }
+          - { name: body, component: markdown, description: Without text the section is not shown. }
+          - { name: image, label: Photo, type: image, description: Without a photo only the text is shown. }
           - { name: alt, component: alt }
           - name: image_position
-            label: Θέση φωτογραφίας
+            label: Photo position
             type: select
             default: right
             options:
               values:
-                - { value: right, label: Δεξιά }
-                - { value: left, label: Αριστερά }
+                - { value: right, label: Right }
+                - { value: left, label: Left }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: values
-        label: Αξίες / εικονίδια
+        label: Values / icons
         fields:
-          - { name: title, label: Τίτλος, type: string }
-          - { name: intro, label: Εισαγωγή, type: text }
+          - { name: title, label: Title, type: string }
+          - { name: intro, label: Introduction, type: text }
           - name: columns
-            label: Στήλες
+            label: Columns
             type: select
             default: 4
             options:
               values: [2, 3, 4]
           - name: items
-            label: Σημεία
+            label: Items
             type: object
             list:
               collapsible:
@@ -159,33 +159,33 @@ components:
                 summary: '{title}'
             fields:
               - name: icon
-                label: Εικονίδιο
+                label: Icon
                 type: image
-                description: Προαιρετικό. Χωρίς εικονίδιο μπαίνει το εξάγωνο του Chemecon. Είναι διακοσμητικό, οπότε δεν θέλει εναλλακτικό κείμενο.
-              - { name: title, label: Τίτλος, type: string, description: Ένα σημείο χωρίς τίτλο δεν εμφανίζεται. }
-              - { name: text, label: Κείμενο, type: text }
+                description: Optional. Without an icon the Chemecon hexagon is used. It is decorative, so it needs no alt text.
+              - { name: title, label: Title, type: string, description: An item without a title is not shown. }
+              - { name: text, label: Text, type: text }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: category-tiles
-        label: Πλακίδια κατηγοριών
+        label: Category tiles
         fields:
-          - { name: title, label: Τίτλος, type: string }
+          - { name: title, label: Title, type: string }
           - name: intro
-            label: Εισαγωγή
+            label: Introduction
             type: text
-            description: Τα πλακίδια βγαίνουν μόνα τους από τις Κατηγορίες δράσεων.
+            description: The tiles come automatically from Action categories.
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: two-cards
-        label: Δύο κάρτες («Τι τρέχει τώρα;»)
+        label: Two cards ("What's on now")
         fields:
-          - { name: title, label: Τίτλος, type: string }
+          - { name: title, label: Title, type: string }
           - name: cards
-            label: Κάρτες
+            label: Cards
             type: object
-            description: Άφησε μόνο μία κάρτα για να εμφανίζεται αυτόματα η επόμενη δράση. Με δύο κάρτες φαίνονται και οι δύο όπως τις γράψατε.
+            description: Keep only one card to show the next upcoming action automatically. With two cards, both are shown as you wrote them.
             list:
               min: 1
               max: 2
@@ -193,40 +193,40 @@ components:
                 collapsed: true
                 summary: '{index}. {title}'
             fields:
-              - { name: title, label: Τίτλος, type: string }
-              - { name: text, label: Κείμενο, type: text }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
               - name: images
-                label: Φωτογραφίες
+                label: Photos
                 type: object
-                description: 1 έως 4.
+                description: 1 to 4.
                 list:
                   max: 4
                 fields:
-                  - { name: image, label: Φωτογραφία, type: image }
+                  - { name: image, label: Photo, type: image }
                   - { name: alt, component: alt }
-              - { name: button_label, label: Κείμενο κουμπιού, type: string }
+              - { name: button_label, label: Button text, type: string }
               - { name: button_link, component: link }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
       - name: gallery
-        label: Φωτογραφίες
+        label: Photo gallery
         fields:
-          - { name: title, label: Τίτλος, type: string }
+          - { name: title, label: Title, type: string }
           - name: layout
-            label: Διάταξη
+            label: Layout
             type: select
             default: grid
             options:
               values:
-                - { value: grid, label: Πλέγμα }
-                - { value: strip, label: Λωρίδα που κυλάει οριζόντια }
+                - { value: grid, label: Grid }
+                - { value: strip, label: Horizontally scrolling strip }
           - name: images
-            label: Φωτογραφίες
+            label: Photos
             type: object
             list: true
             fields:
-              - { name: image, label: Φωτογραφία, type: image }
+              - { name: image, label: Photo, type: image }
               - { name: alt, component: alt }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
