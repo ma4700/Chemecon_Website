@@ -26,6 +26,7 @@
   --t-small: .9375rem;  /* 15px */
   --t-label: .8125rem;  /* 13px, never smaller */
   --lh-tight: 1.15;
+  --lh-snug: 1.4; /* short labels that wrap, e.g. a member's role */
   --lh-body: 1.65;
   --measure: 62ch;
 
