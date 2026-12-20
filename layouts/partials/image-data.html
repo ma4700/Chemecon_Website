@@ -1,23 +1,25 @@
 {{/* Works out the resized files for an editor upload, without printing anything, so the image
      tag (image.html) and the hero preload in <head> ask for exactly the same files.
-     Params: src, fill, phone_fill (see image.html). Returns a dict (img, width, height, srcset,
+     Params: src, fill, phone_fill, anchor, maxw (see image.html). Returns a dict (img, width, height, srcset,
      phone_srcset), or an empty dict when the file is missing. */}}
 {{- $out := dict -}}
+{{- $anchor := .anchor | default "Smart" -}}
+{{- $maxw := .maxw | default 2000 -}}
 {{- $path := strings.TrimPrefix "/" (.src | default "") -}}
 {{- with and $path (resources.Get $path) -}}
   {{- $source := . -}}
   {{- $orig := . -}}
-  {{- if $.fill -}}{{ $orig = .Fill (printf "%s webp q78 Smart" $.fill) }}{{- end -}}
+  {{- if $.fill -}}{{ $orig = .Fill (printf "%s webp q78 %s" $.fill $anchor) }}{{- end -}}
   {{- $set := slice -}}
   {{- $fallback := "" -}}
   {{- range $w := slice 480 800 1200 1600 2000 -}}
-    {{- if le $w $orig.Width -}}
+    {{- if and (le $w $orig.Width) (le $w $maxw) -}}
       {{- $r := $orig.Resize (printf "%dx webp q78" $w) -}}
       {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $w) -}}
       {{- if or (not $fallback) (le $w 1200) }}{{ $fallback = $r }}{{ end -}}
     {{- end -}}
   {{- end -}}
-  {{- if not $fallback }}{{ $fallback = $orig.Resize (printf "%dx webp q78" $orig.Width) }}{{ $set = slice (printf "%s %dw" $fallback.RelPermalink $orig.Width) }}{{ end -}}
+  {{- if not $fallback }}{{ $fw := cond (lt $maxw $orig.Width) $maxw $orig.Width }}{{ $fallback = $orig.Resize (printf "%dx webp q78" $fw) }}{{ $set = slice (printf "%s %dw" $fallback.RelPermalink $fw) }}{{ end -}}
   {{- /* Optional phone crop: same photo, cut to a portrait ratio so a tall phone box isn't
          filled by blowing up the middle of a wide image. */ -}}
   {{- $phoneSet := slice -}}
@@ -26,7 +28,7 @@
     {{- range $w := slice 640 960 1280 -}}
       {{- $h := div (mul $w (int (index $ratio 1))) (int (index $ratio 0)) -}}
       {{- if and (le $w $source.Width) (le $h $source.Height) -}}
-        {{- $r := $source.Fill (printf "%dx%d webp q78 Smart" $w $h) -}}
+        {{- $r := $source.Fill (printf "%dx%d webp q78 %s" $w $h $anchor) -}}
         {{- $phoneSet = $phoneSet | append (printf "%s %dw" $r.RelPermalink $w) -}}
       {{- end -}}
     {{- end -}}

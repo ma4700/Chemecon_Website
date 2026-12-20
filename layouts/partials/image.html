@@ -2,6 +2,7 @@
      "/uploads/photo.jpg", read from assets/uploads/), alt (required; empty = decorative),
      sizes, fill (optional crop, e.g. "1600x900"), eager (true for the hero), class,
      phone_fill (optional portrait crop for phones under 640px, e.g. "4x5", for the hero).
+     anchor (crop focus: Top, Center or Bottom; default Smart), maxw (largest file width made).
      Missing or unknown files render nothing, so a section never shows a broken image.
      The resizing itself is in image-data.html. */}}
 {{- with partial "image-data.html" . -}}
