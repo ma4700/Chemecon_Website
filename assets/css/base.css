@@ -19,6 +19,9 @@ body {
   font-family: var(--font-body);
   font-size: var(--t-body);
   line-height: var(--lh-body);
+  /* A word too long for its box (a long surname, enlarged text on a phone) breaks
+     instead of pushing the page sideways. */
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
